@@ -24,6 +24,12 @@ export function safetyRepoFromContext(context: string | null | undefined): strin
   return repo && !repo.split("/").some(part => /^\.+$/.test(part)) ? repo : undefined;
 }
 
+/** The site when a pass was bought to unlock its lock-down SQL ("safe:host"), so the buyer can run the check again. */
+export function safeHostFromContext(context: string | null | undefined): string | undefined {
+  const host = /^safe:([a-z0-9.-]{1,253})$/i.exec(context ?? "")?.[1]?.toLowerCase();
+  return host && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(host) ? host : undefined;
+}
+
 /**
  * The checkout.session.completed event the confirm route applies itself when the buyer is back before the webhook.
  * Its own id keeps it apart from the real event, and dating it to the session's creation means every real event
