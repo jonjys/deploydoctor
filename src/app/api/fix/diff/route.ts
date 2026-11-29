@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { boundedBody } from "@/lib/bounded-body";
+import { boundedBody, requestBodyError } from "@/lib/bounded-body";
 import { PatchError } from "@/lib/patch/case-patch";
 import { signingSecret } from "@/lib/session-token";
 import { sameOrigin, stripeClient } from "@/lib/stripe";
@@ -38,6 +38,8 @@ export async function POST(request: Request) {
     return Response.json({ filename: "deploydoctor-fix.patch", patch: patch.patch }, { headers: noStore });
   } catch (error) {
     if (error instanceof PatchError) return Response.json({ error: error.message, code: error.code }, { status: error.status, headers: noStore });
+    const bad = requestBodyError(error, noStore);
+    if (bad) return bad;
     return Response.json({ error: "The diff could not be released." }, { status: 503, headers: noStore });
   }
 }
