@@ -32,6 +32,7 @@ test("the SQL turns RLS on everywhere, gives owners their rows, and leaves other
   assert.match(sql, /drop policy if exists "Owners use their own orders" on public\."orders";/, "running it twice does not fail");
   assert.match(sql, /= "id"\)/, "profiles use their own id");
   assert.match(sql, /\n-- create policy "Anyone can read products" on public\."products" for select using \(true\);/, "a public read is offered, commented out");
+  assert.match(sql, /\n-- create policy "Anyone can read orders" on public\."orders" for select using \(true\);/, "owner tables can be made public on purpose");
   assert.ok(!/\ncreate policy "Anyone can read/.test(sql), "nothing is reopened by default");
   assert.ok(!sql.includes("drop table"), "a table name that is not an identifier is left out");
 });

@@ -32,7 +32,8 @@ export function lockdownSql(tables: TableShape[]): string {
   const lines = [
     `-- Locks down ${safe.length} table${safe.length === 1 ? "" : "s"} that anyone could read with your public Supabase key.`,
     "-- Supabase: SQL Editor > New query > paste > Run. It runs as one transaction: all of it applies, or none of it.",
-    "-- Afterwards, sign in to your app and use it once: anything that stops working was reading data it should not have.",
+    "-- Read each table's note first: tables everyone should see (products, published posts) have a public line to switch on.",
+    "-- Afterwards, use your app signed in and signed out. A public page that goes empty needs its \"Anyone can read\" line.",
     "",
     "begin;",
   ];
@@ -47,6 +48,10 @@ export function lockdownSql(tables: TableShape[]): string {
         `-- Each signed-in user reads and changes only the rows where ${owner} is their own id.`,
         `drop policy if exists ${policy} on ${table};`,
         `create policy ${policy} on ${table} for all to authenticated using (${match}) with check (${match});`,
+        "-- If everyone should still see these rows (published posts, public profiles), remove the two dashes on the next lines;",
+        "-- only owners can still change them.",
+        `-- drop policy if exists ${quote(`Anyone can read ${shape.table}`.slice(0, 63))} on ${table};`,
+        `-- create policy ${quote(`Anyone can read ${shape.table}`.slice(0, 63))} on ${table} for select using (true);`,
       );
     } else {
       const policy = quote(`Anyone can read ${shape.table}`.slice(0, 63));
