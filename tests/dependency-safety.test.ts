@@ -77,3 +77,44 @@ test("malware means CWE-506 or a malware title, not a flaw that mentions a malic
   assert.equal(isMalware({ title: "Malicious Package in x" }), true);
   assert.equal(isMalware({ title: "Vitest allows Remote Code Execution when accessing a malicious website", cwe: ["CWE-1385"] }), false);
 });
+
+test("workspace folders are not packages, aliases use their real name, and partial means a package was left out", () => {
+  const lock = JSON.stringify({ lockfileVersion: 3, packages: {
+    "": { name: "mono" },
+    "packages/web": { name: "web", version: "1.0.0" },
+    "node_modules/web": { link: true },
+    "node_modules/my-react": { name: "react", version: "18.3.1" },
+  } });
+  const parsed = dependencyPackages(JSON.stringify({ dependencies: { "my-react": "npm:react@18.3.1" } }), lock);
+  assert.deepEqual(parsed.packages.map(p => `${p.name}@${p.version}${p.direct ? " direct" : ""}`), ["react@18.3.1 direct"]);
+  assert.equal(parsed.partial, false);
+  const exactly = Object.fromEntries(Array.from({ length: 2500 }, (_, i) => [`node_modules/pkg${i}`, { version: "1.0.0" }]));
+  assert.equal(dependencyPackages("{}", JSON.stringify({ lockfileVersion: 3, packages: exactly })).partial, false, "2,500 packages, none left out");
+  const over = { ...exactly, "node_modules/one-more": { version: "1.0.0" } };
+  assert.equal(dependencyPackages("{}", JSON.stringify({ lockfileVersion: 3, packages: over })).partial, true);
+});
+
+test("when npm does not answer, the report says what was not checked instead of looking clean", async () => {
+  const { packages, ...meta } = dependencyPackages(manifest, lockV3);
+  const down = async () => new Response("busy", { status: 503 });
+  const report = await checkDependencies(packages, meta, down as typeof fetch);
+  assert.equal(report.advisoriesChecked, false);
+  assert.equal(report.downloadsChecked, false);
+  assert.equal(report.partial, true);
+  assert.ok(!report.findings.some(f => f.kind === "malware" || f.kind === "typosquat"));
+  const locked = teaser(report);
+  assert.equal(locked.advisoriesChecked, false, "the teaser carries the same honesty");
+  const ui = readFileSync(new URL("../src/app/is-this-repo-safe/dependency-section.tsx", import.meta.url), "utf8");
+  assert.match(ui, /advisoriesChecked !== false/);
+  assert.match(ui, /No red flags in what could be checked/);
+});
+
+test("an advisory names every installed version of the package, not just the first one found", async () => {
+  const lock = JSON.stringify({ lockfileVersion: 3, packages: { "": {}, "node_modules/debug": { version: "4.3.4" }, "node_modules/x/node_modules/debug": { version: "2.6.8" } } });
+  const { packages, ...meta } = dependencyPackages(JSON.stringify({ dependencies: { debug: "^4" } }), lock);
+  const fetcher = async (url: string) => url.includes("/advisories/bulk")
+    ? new Response(JSON.stringify({ debug: [{ title: "ReDoS in debug", severity: "high", vulnerable_versions: "<2.6.9" }] }))
+    : new Response("{}");
+  const report = await checkDependencies(packages, meta, fetcher as typeof fetch);
+  assert.equal(report.findings.find(f => f.kind === "advisory")?.version, "4.3.4, 2.6.8");
+});

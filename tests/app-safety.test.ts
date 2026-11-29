@@ -96,3 +96,37 @@ test("the API is same-origin, rate limited and stores nothing", () => {
   assert.match(route, /acquireWork\(appSafetyRules\(/);
   assert.doesNotMatch(route, /insert|upsert|rpc\(/);
 });
+
+test("the anon key's own project wins over another supabase.co address in the code", () => {
+  const other = "zzzzzzzzzzzzzzzzzzzz";
+  const found = supabaseFromTexts([{ body: `docs("https://${other}.supabase.co");createClient(url,"${ANON}")` }])!;
+  assert.equal(found.host, `${REF}.supabase.co`);
+});
+
+test("a table that times out, is rate limited or errors is not counted as checked or safe", async () => {
+  const { probeSupabase } = await import("../src/lib/app-safety");
+  const statuses: Record<string, number> = { a: 401, b: 403, c: 404, d: 429, e: 500 };
+  const fetcher = async (url: string) => {
+    const table = new URL(url).pathname.split("/").pop()!;
+    if (!table) return new Response("no", { status: 401 });
+    if (table === "f") throw new Error("timeout");
+    return new Response(null, { status: statuses[table] ?? 200 });
+  };
+  const probe = await probeSupabase({ host: `${REF}.supabase.co`, key: ANON, tables: ["a", "b", "c", "d", "e", "f"] }, fetcher as typeof fetch, async () => {});
+  assert.equal(probe.checked, 3, "only the refusals are answers");
+  assert.equal(probe.partial, true);
+  assert.deepEqual(probe.exposed, []);
+});
+
+test("ownership and source maps are only read from the site itself, never from where it redirects", async () => {
+  const token = ownerToken("shop.example.com", SECRET);
+  const fetcher = async (url: string) => {
+    const u = new URL(url);
+    if (u.hostname === "shop.example.com" && u.pathname === "/") return new Response("<html><body>hi</body></html>", { status: 200, headers: { "content-type": "text/html" } });
+    if (u.hostname === "shop.example.com" && u.pathname === "/.well-known/deploydoctor.txt") return new Response(null, { status: 302, headers: { location: "https://elsewhere.example.net/t.txt" } });
+    if (u.hostname === "elsewhere.example.net") return new Response(token, { status: 200 });
+    return new Response("<!doctype html>", { status: 404, headers: { "content-type": "text/html" } });
+  };
+  const report = await checkAppSafety("shop.example.com", { fetcher: fetcher as typeof fetch, resolve: async () => {}, secret: SECRET });
+  assert.equal(report.owner.verified, false, "a token served by another host does not prove ownership");
+});

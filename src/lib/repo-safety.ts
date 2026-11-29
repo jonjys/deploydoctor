@@ -98,15 +98,36 @@ function pythonInstallHooks(path: string, source: string): RepoFinding[] {
 
 const HIDDEN_RIGHT = /^[^\n]{0,200}\S[ \t]{150,}\S/;
 
+const WINDOW = 20_000, OVERLAP = 5_000;
+/** A line, or for very long lines overlapping slices of it, so a pattern up to OVERLAP characters long is never cut in two. */
+export function lineWindows(line: string): string[] {
+  if (line.length <= WINDOW) return [line];
+  const out: string[] = [];
+  for (let start = 0; start < line.length; start += WINDOW - OVERLAP) {
+    out.push(line.slice(start, start + WINDOW));
+    if (start + WINDOW >= line.length) break;
+  }
+  return out;
+}
+
+/** A long line cut to the part around the match, so the excerpt shows what was found and not the start of a bundle. */
+function around(line: string, pattern: RegExp): string {
+  if (line.length <= 400) return line;
+  const at = pattern.exec(line)?.index ?? 0;
+  return line.slice(Math.max(0, at - 60), at + 300);
+}
+
+/** The kind of a finding: its rule id without the file and line that make each finding id unique. */
+function findingKind(id: string): string {
+  for (const rule of LINE_RULES) if (id.startsWith(`${rule.id}-`)) return rule.id;
+  return id.replace(/-.*$/, "");
+}
+
 export function analyzeRepoSafety(input: { repo: string; entries: Array<{ path: string; type: string; size?: number }>; contents: Map<string, string>; partial: boolean; meta?: RepoMeta; now?: number }): RepoSafetyReport {
-  const findings: RepoFinding[] = [];
-  const seen = new Map<string, number>();
-  const push = (finding: RepoFinding) => {
-    const count = seen.get(finding.id.replace(/-.*$/, "")) ?? 0;
-    if (count >= 4) return; // a few examples per kind are enough
-    seen.set(finding.id.replace(/-.*$/, ""), count + 1);
-    findings.push(finding);
-  };
+  // Everything is collected first: the per-kind cap is applied after sorting, so a high finding is never dropped
+  // because low ones of the same kind came first, and the counts include every finding.
+  const all: RepoFinding[] = [];
+  const push = (finding: RepoFinding) => { all.push(finding); };
 
   for (const [path, source] of input.contents) {
     if (/(?:^|\/)package\.json$/.test(path) && !/(?:^|\/)node_modules\//.test(path)) for (const f of packageHooks(path, source)) push(f);
@@ -115,22 +136,24 @@ export function analyzeRepoSafety(input: { repo: string; entries: Array<{ path: 
     if (NOT_RUN_BY_USER.test(path)) continue;
     const isDoc = DOC_FILE.test(path);
     const lines = source.split("\n");
-    for (let index = 0; index < lines.length && index < 20_000; index++) {
-      const line = lines[index];
-      if (line.length > 20_000) continue;
+    for (let index = 0; index < lines.length; index++) {
+      const full = lines[index];
+      // A minified or packed line can be megabytes long; it is read in overlapping windows instead of being skipped.
+      const windows = lineWindows(full);
       for (const rule of LINE_RULES) {
         if (isDoc && rule.docs === "skip") continue;
         if (!isDoc && (rule.id === "av-disable" || rule.id === "zip-password")) continue;
-        if (!rule.pattern.test(line)) continue;
+        const line = windows.find(part => rule.pattern.test(part));
+        if (line === undefined) continue;
         // An install command quoted as text (a docs page, a help message) is shown to people, not run by the code.
         const asText = rule.id === "download-exec" && /["'`][^"'`]{0,200}\b(?:curl|wget|iwr|irm|invoke-webrequest)\b/i.test(line);
         const soft = (isDoc || asText) && rule.docs === "low";
         const severity: Severity = soft ? "low" : rule.severity;
         const title = soft ? "Install instructions pipe a download into a shell" : rule.title;
         const detail = soft ? "Common for real tools too, but read the script at that address before you run it." : rule.detail;
-        push({ id: `${rule.id}-${path}-${index + 1}`, severity, title, detail, file: path, line: index + 1, excerpt: excerpt(line) });
+        push({ id: `${rule.id}-${path}-${index + 1}`, severity, title, detail, file: path, line: index + 1, excerpt: excerpt(around(line, rule.pattern)) });
       }
-      if (!isDoc && HIDDEN_RIGHT.test(line)) push({ id: `hidden-${path}-${index + 1}`, severity: "high", title: "Code hidden far to the right of a line", detail: "Hundreds of spaces push the rest of this line off-screen, so it looks innocent in an editor or on GitHub. That trick has no honest use.", file: path, line: index + 1, excerpt: excerpt(line.replace(/[ \t]{150,}/, " ⟶ ")) });
+      if (!isDoc && HIDDEN_RIGHT.test(full)) push({ id: `hidden-${path}-${index + 1}`, severity: "high", title: "Code hidden far to the right of a line", detail: "Hundreds of spaces push the rest of this line off-screen, so it looks innocent in an editor or on GitHub. That trick has no honest use.", file: path, line: index + 1, excerpt: excerpt(full.slice(0, 2_000).replace(/[ \t]{150,}/, " ⟶ ")) });
     }
   }
 
@@ -150,9 +173,17 @@ export function analyzeRepoSafety(input: { repo: string; entries: Array<{ path: 
   if (repoAge !== null && repoAge >= 365) push({ id: "repo-age", severity: "info", title: `Repository is ${Math.floor(repoAge / 365)} year${repoAge >= 730 ? "s" : ""} old`, detail: "Age alone proves nothing, but most malware repos are weeks old." });
 
   const order: Record<Severity, number> = { high: 0, medium: 1, low: 2, info: 3 };
-  findings.sort((a, b) => order[a.severity] - order[b.severity]);
+  all.sort((a, b) => order[a.severity] - order[b.severity]);
   const counts: Record<Severity, number> = { high: 0, medium: 0, low: 0, info: 0 };
-  for (const f of findings) counts[f.severity]++;
+  for (const f of all) counts[f.severity]++;
+  // A few examples per kind are enough to read; the most severe ones are kept.
+  const perKind = new Map<string, number>();
+  const findings = all.filter(f => {
+    const kind = findingKind(f.id);
+    const count = perKind.get(kind) ?? 0;
+    perKind.set(kind, count + 1);
+    return count < 4;
+  });
   const verdict = counts.high ? "red-flags" : counts.medium ? "check" : "no-red-flags";
   const headline = counts.high ? `${counts.high} red flag${counts.high === 1 ? "" : "s"}: don't run it until you have read these lines`
     : counts.medium ? "A few things to read before you run it" : "No red flags in these checks";
