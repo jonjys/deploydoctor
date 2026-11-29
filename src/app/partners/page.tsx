@@ -4,6 +4,7 @@ import { PartnerDesk, type PartnerDeskLabels } from "@/components/partner-desk";
 import { SiteNav } from "@/components/site-nav";
 import { CLIENT_REFERENCE_PARAM, PARTNER_SUPPORT_EMAIL, partnerFallbackMailto } from "@/lib/human-audit";
 import { getT } from "@/lib/lang";
+import { ogImage } from "@/lib/og";
 
 const copy = {
   en: {
@@ -95,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: text.title,
     description: text.description,
     alternates: { canonical: "/partners" },
-    openGraph: { title: text.title, description: text.description, url: "/partners", type: "website" },
+    twitter: { card: "summary_large_image", title: "DeployDoctor for agencies", images: ogImage("DeployDoctor for agencies", "Deployment checks for every client repository you ship.").twitter }, openGraph: { images: ogImage("DeployDoctor for agencies", "Deployment checks for every client repository you ship.").openGraph, title: text.title, description: text.description, url: "/partners", type: "website" },
   };
 }
 
