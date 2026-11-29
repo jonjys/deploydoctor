@@ -3,6 +3,7 @@ import { activePlan, cookieOptions, SESSION_COOKIE } from "@/lib/access";
 import { signSession } from "@/lib/session-token";
 import { objectId, sameOrigin, stripeClient } from "@/lib/stripe";
 import { langFromRequest, t } from "@/lib/i18n";
+import { requestBodyError } from "@/lib/bounded-body";
 
 /**
  * Bring a purchase into a browser other than the one it was paid in.
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
   try {
     const raw = await request.text();
     if (raw.length > 1000) return Response.json({ error: t(lang, "restore.notFound") }, { status: 400 });
-    const { sessionId, email } = JSON.parse(raw) as { sessionId?: unknown; email?: unknown };
+    const { sessionId, email } = (JSON.parse(raw) ?? {}) as { sessionId?: unknown; email?: unknown };
     if (typeof sessionId !== "string" || !/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId.trim()) ||
       typeof email !== "string" || email.length > 254) {
       return Response.json({ error: t(lang, "restore.notFound") }, { status: 400 });
@@ -37,7 +38,9 @@ export async function POST(request: Request) {
     (await cookies()).set(SESSION_COOKIE, signSession(session), { ...cookieOptions, maxAge: 90 * 86400 });
     const plan = await activePlan(session);
     return Response.json({ href: "/account", active: Boolean(plan) });
-  } catch {
+  } catch (error) {
+    const bad = requestBodyError(error);
+    if (bad) return bad;
     return Response.json({ error: t(lang, "restore.failed") }, { status: 503 });
   }
 }

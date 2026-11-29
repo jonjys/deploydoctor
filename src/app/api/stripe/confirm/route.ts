@@ -5,12 +5,13 @@ import { confirmFallbackEvent, safetyRepoFromContext, scanRepoFromContext } from
 import { digest, signSession } from "@/lib/session-token";
 import { objectId, sameOrigin, stripeClient } from "@/lib/stripe";
 import { langFromRequest, t } from "@/lib/i18n";
+import { boundedBody, requestBodyError } from "@/lib/bounded-body";
 
 export async function POST(request: Request) {
   const lang = langFromRequest(request);
   if (!sameOrigin(request)) return Response.json({ error: t(lang, "err.origin") }, { status: 403 });
   try {
-    const { sessionId } = await request.json();
+    const { sessionId } = (JSON.parse(await boundedBody(request, 2000)) ?? {}) as { sessionId?: unknown };
     if (typeof sessionId !== "string" || !/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) return Response.json({ error: t(lang, "pay.invalidSession") }, { status: 400 });
     const cookieStore = await cookies();
     const nonce = cookieStore.get("dd_checkout")?.value;
@@ -45,7 +46,9 @@ export async function POST(request: Request) {
     const repo = scanRepoFromContext(checkout.metadata.context);
     const safetyRepo = safetyRepoFromContext(checkout.metadata.context);
     return Response.json({ pending, href: "/account", repair, ...(repo ? { repo } : {}), ...(safetyRepo ? { safetyRepo } : {}) });
-  } catch {
+  } catch (error) {
+    const bad = requestBodyError(error);
+    if (bad) return bad;
     return Response.json({ error: t(lang, "pay.confirmFailed") }, { status: 503 });
   }
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { boundedBody } from "@/lib/bounded-body";
+import { boundedBody, requestBodyError } from "@/lib/bounded-body";
 import { GitHubApiError } from "@/lib/github";
 import { langFromRequest, t } from "@/lib/i18n";
 import { resolveFixToken } from "@/lib/fix-pr/fulfill";
@@ -42,6 +42,8 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof GitHubApiError) return Response.json({ error: error.localized(lang) }, { status: error.status, headers: noStore });
     if (error instanceof SyntaxError) return Response.json({ error: t(lang, "err.invalidJson") }, { status: 400, headers: noStore });
+    const bad = requestBodyError(error, noStore);
+    if (bad) return bad;
     console.error("Fix diagnosis failed");
     return Response.json({ error: "The repository could not be diagnosed right now. Nothing was charged." }, { status: 502, headers: noStore });
   }
