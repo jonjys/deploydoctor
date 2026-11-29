@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SafeForm } from "./safe-form";
+import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Is my app safe? Check your live app in 30 seconds | DeployDoctor",
   description: "Paste your live app. DeployDoctor checks for secret keys in your JavaScript, Supabase tables anyone can read, public .env and .git files, source maps and browser protection headers. Built for apps made with Lovable, Bolt, v0, Cursor and Claude Code.",
   alternates: { canonical: "/safe" },
-  openGraph: { title: "Is my app safe?", description: "Leaked keys, open Supabase tables, public .env files. One answer for your live app.", url: "/safe", type: "website" },
+  twitter: { card: "summary_large_image", title: "Is my app safe?", images: ogImage("Is my app safe?", "Leaked keys, open Supabase tables and public .env files. One answer for your live app.").twitter }, openGraph: { images: ogImage("Is my app safe?", "Leaked keys, open Supabase tables and public .env files. One answer for your live app.").openGraph, title: "Is my app safe?", description: "Leaked keys, open Supabase tables, public .env files. One answer for your live app.", url: "/safe", type: "website" },
 };
 
 export default function SafePage() {

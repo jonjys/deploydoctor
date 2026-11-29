@@ -958,3 +958,9 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .dep-check { margin: 26px 0 18px; padding-top: 20px; border-top: 1px solid var(--line); }
 .dep-check h2 { margin: 4px 0 6px; }
 .dep-check .plan-unlock { margin-top: 14px; }
+
+/* Long error codes (ERR_PNPM_OUTDATED_LOCKFILE, FUNCTION_INVOCATION_TIMEOUT) cannot break on their own and pushed
+   guide pages and the error index wider than a phone screen. */
+.guide h1, .guide h2, .guide h3 { overflow-wrap: anywhere; }
+.guide-list { grid-template-columns: minmax(0, 1fr); }
+.guide-list a { min-width: 0; overflow-wrap: anywhere; }

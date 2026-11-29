@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
+import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "The vibe coder's launch manual: from localhost to your first paying customer | DeployDoctor",
   description: "Built your app with Cursor, Lovable, Bolt, v0 or Claude Code? The steps that come after 'it works on my machine': deploy, environment variables, Stripe live mode, Supabase RLS, sign-in, legal pages, monitoring and launch day.",
   alternates: { canonical: "/launch-manual" },
-  openGraph: { title: "The vibe coder's launch manual", description: "From 'it works on my machine' to your first paying customer, in nine steps.", url: "/launch-manual", type: "article" },
+  twitter: { card: "summary_large_image", title: "The vibe coder's launch manual", images: ogImage("The vibe coder's launch manual", "From it works on my machine to your first paying customer, in nine steps.").twitter }, openGraph: { images: ogImage("The vibe coder's launch manual", "From it works on my machine to your first paying customer, in nine steps.").openGraph, title: "The vibe coder's launch manual", description: "From 'it works on my machine' to your first paying customer, in nine steps.", url: "/launch-manual", type: "article" },
 };
 
 const STEPS: Array<{ title: string; why: string; items: string[] }> = [

@@ -3,12 +3,13 @@ import { redirect } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
 import { repoFromPath } from "@/lib/repo-link";
 import { RepoSafetyForm } from "./repo-safety-form";
+import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Is this GitHub repo safe? Check before you download or run it | DeployDoctor",
   description: "Paste a GitHub link. DeployDoctor reads the code for the tricks malware repos use: install scripts that download and run code, hidden or encoded commands, password and wallet stealing, Discord and Telegram webhooks, committed .exe files and README lures. Free, nothing is run.",
   alternates: { canonical: "/is-this-repo-safe" },
-  openGraph: { title: "Is this GitHub repo safe?", description: "Check a repo for malware tricks before you download or run it. Free, nothing is run.", url: "/is-this-repo-safe", type: "website" },
+  twitter: { card: "summary_large_image", title: "Is this GitHub repo safe?", images: ogImage("Is this GitHub repo safe?", "Malware tricks in the code and its npm packages, before you download or run it.").twitter }, openGraph: { images: ogImage("Is this GitHub repo safe?", "Malware tricks in the code and its npm packages, before you download or run it.").openGraph, title: "Is this GitHub repo safe?", description: "Check a repo for malware tricks before you download or run it. Free, nothing is run.", url: "/is-this-repo-safe", type: "website" },
 };
 
 export default async function RepoSafetyPage({ searchParams }: { searchParams: Promise<{ repo?: string }> }) {
