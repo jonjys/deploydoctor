@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CopyTextButton } from "@/components/copy-text-button";
+import { ScanCheckoutButton } from "@/components/scan-checkout-button";
 import { AREA_NAMES, type SafetyReport } from "@/lib/app-safety-copy";
 
 const VERDICT = {
@@ -11,8 +12,8 @@ const VERDICT = {
   "public-checks-passed": { label: "PUBLIC CHECKS PASSED", className: "is-mid", line: "Your database and source files were not tested yet. Prove you own the site to run them." },
 } as const;
 
-export function SafeForm() {
-  const [url, setUrl] = useState("");
+export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
+  const [url, setUrl] = useState(initialUrl);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<SafetyReport | null>(null);
@@ -28,6 +29,15 @@ export function SafeForm() {
     } catch { setError("The check could not finish. Check your connection."); }
     finally { setBusy(false); }
   }
+
+  // Back from a checkout or a shared link: run once for the address in the link.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !initialUrl) return;
+    started.current = true;
+    void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, for the address the page opened with
+  }, [initialUrl]);
 
   const verdict = report ? VERDICT[report.verdict] : null;
   const share = report && report.verdict !== "not-safe"
@@ -67,6 +77,31 @@ export function SafeForm() {
               </li>
             ))}
           </ol>
+
+          {report.lockdown && (
+            <div className="safe-lockdown">
+              <p className="section-kicker">LOCK IT DOWN</p>
+              {report.lockdown.sql ? (
+                <>
+                  <strong>Paste this into Supabase, SQL Editor, and press Run</strong>
+                  <p>It turns on Row Level Security for {report.lockdown.tables === 1 ? "the table" : `all ${report.lockdown.tables} tables`} above. Where a column ties a row to its user, each user keeps access to their own rows. Then run this check again: the red items should be gone.</p>
+                  <pre className="safe-sql"><code>{report.lockdown.sql}</code></pre>
+                  <div className="action-buttons">
+                    <CopyTextButton text={report.lockdown.sql} label="Copy the SQL" copiedLabel="Copied" />
+                    <button type="button" className="cta-button" onClick={() => run()} disabled={busy}>{busy ? "Checking…" : "I ran it, check again"}</button>
+                  </div>
+                </>
+              ) : (
+                <div className="plan-unlock">
+                  <div>
+                    <strong>Close {report.lockdown.tables === 1 ? "this table" : `these ${report.lockdown.tables} tables`} in one paste</strong>
+                    <p>Ready-to-run SQL written for your tables&apos; own columns: Row Level Security on, and each user keeps access to their own rows. No guessing which column, no reading the Postgres docs. Included in the 24-hour pass with unlimited scans.</p>
+                  </div>
+                  <ScanCheckoutButton plan="day" context={`safe:${report.host}`}>Get the fix SQL · $2 →</ScanCheckoutButton>
+                </div>
+              )}
+            </div>
+          )}
 
           {!report.owner.verified && (
             <div className="safe-verify">

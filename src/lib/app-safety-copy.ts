@@ -23,6 +23,11 @@ export type SafetyReport = {
   /** Supabase project host found in the site's JavaScript, or null. */
   supabase: string | null;
   exposedTables: ExposedTable[];
+  /**
+   * SQL that turns on Row Level Security for every readable table, with an owner policy written from its columns.
+   * Only for a verified owner with readable tables; part of the pass, so without one sql is null and locked is true.
+   */
+  lockdown: { tables: number; sql: string | null; locked: boolean } | null;
   findings: SafetyFinding[];
   summary: { fail: number; warn: number; pass: number };
   partial: boolean;

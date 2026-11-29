@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { assertPublicHost, fetchPublic, inspectSite, LEAK_COPY, LeakCheckError, type Fetcher, type Resolver } from "@/lib/bundle-leaks";
 import type { ExposedTable, SafetyFinding, SafetyReport } from "@/lib/app-safety-copy";
 import { signingSecret } from "@/lib/session-token";
+import { lockdownSql, type TableShape } from "@/lib/lockdown-sql";
 
 export type { SafetyReport } from "@/lib/app-safety-copy";
 
@@ -62,8 +63,9 @@ async function timed(fetcher: Fetcher, url: string, init: RequestInit): Promise<
 }
 
 /** Tables the public key can read, by name and row count. HEAD only, so no row ever leaves the database. */
-export async function probeSupabase(project: { host: string; key: string; tables: string[] }, fetcher: Fetcher, resolve: Resolver): Promise<{ exposed: ExposedTable[]; checked: number; partial: boolean }> {
-  if (!/^[a-z0-9]{20}\.supabase\.co$/.test(project.host)) return { exposed: [], checked: 0, partial: true };
+export async function probeSupabase(project: { host: string; key: string; tables: string[] }, fetcher: Fetcher, resolve: Resolver): Promise<{ exposed: ExposedTable[]; checked: number; partial: boolean; columns: Map<string, TableShape["columns"]> }> {
+  const columns = new Map<string, TableShape["columns"]>();
+  if (!/^[a-z0-9]{20}\.supabase\.co$/.test(project.host)) return { exposed: [], checked: 0, partial: true, columns };
   await resolve(project.host);
   const headers: Record<string, string> = { apikey: project.key, accept: "application/openapi+json, application/json" };
   if (project.key.startsWith("eyJ")) headers.authorization = `Bearer ${project.key}`;
@@ -73,9 +75,15 @@ export async function probeSupabase(project: { host: string; key: string; tables
   if (root?.ok) {
     try {
       const text = (await root.text()).slice(0, 2_000_000);
-      for (const path of Object.keys((JSON.parse(text) as { paths?: Record<string, unknown> }).paths ?? {})) {
+      const schema = JSON.parse(text) as { paths?: Record<string, unknown>; definitions?: Record<string, { properties?: Record<string, { format?: unknown }> }> };
+      for (const path of Object.keys(schema.paths ?? {})) {
         const name = /^\/([A-Za-z_][A-Za-z0-9_]{0,62})$/.exec(path)?.[1];
         if (name) names.add(name);
+      }
+      // Column names and types only, for the lock-down SQL. The schema never holds a row.
+      for (const [table, definition] of Object.entries(schema.definitions ?? {})) {
+        const properties = Object.entries(definition?.properties ?? {}).slice(0, 200);
+        columns.set(table, properties.map(([name, property]) => ({ name, ...(typeof property?.format === "string" ? { format: property.format } : {}) })));
       }
     } catch { /* not the schema */ }
   } else await root?.body?.cancel().catch(() => undefined);
@@ -94,7 +102,7 @@ export async function probeSupabase(project: { host: string; key: string; tables
       if (rows && rows > 0) exposed.push({ table, rows });
     }
   }));
-  return { exposed: exposed.sort((a, b) => b.rows - a.rows), checked, partial };
+  return { exposed: exposed.sort((a, b) => b.rows - a.rows), checked, partial, columns };
 }
 
 const ENV_FILE = /^\s*[A-Z][A-Z0-9_]{2,}\s*=\s*\S/m;
@@ -158,11 +166,16 @@ export async function checkAppSafety(input: string, deps: SafetyDeps = {}): Prom
   // Database.
   const project = supabaseFromTexts(texts);
   let exposedTables: ExposedTable[] = [];
+  let lockdown: SafetyReport["lockdown"] = null;
   if (!project) findings.push({ id: "db-none", area: "database", status: "info", title: "No Supabase project found in the site", detail: "The database check covers Supabase, the backend most AI app builders use." });
   else if (!verified) findings.push({ id: "db-unverified", area: "database", status: "info", title: `Supabase project ${project.host} found, not tested`, detail: "Prove you own this site to check which tables strangers can read with your public key." });
   else {
-    const probe = await probeSupabase(project, fetcher, resolve).catch(() => ({ exposed: [], checked: 0, partial: true }));
+    const probe = await probeSupabase(project, fetcher, resolve).catch(() => ({ exposed: [], checked: 0, partial: true, columns: new Map<string, TableShape["columns"]>() }));
     exposedTables = probe.exposed;
+    if (probe.exposed.length) {
+      const shapes = probe.exposed.map(({ table }) => ({ table, columns: probe.columns.get(table) ?? null }));
+      lockdown = { tables: shapes.length, sql: lockdownSql(shapes), locked: false };
+    }
     partial ||= probe.partial;
     for (const table of probe.exposed) findings.push({ id: `db-${table.table}`, area: "database", status: "fail", title: `Anyone can read ${table.table}: ${table.rows.toLocaleString("en-US")} rows`,
       detail: "No sign-in needed: the public key in your JavaScript is enough. DeployDoctor counted the rows and read none of them.",
@@ -197,6 +210,6 @@ export async function checkAppSafety(input: string, deps: SafetyDeps = {}): Prom
     url: leaks.url, host: origin.hostname,
     verdict: summary.fail ? "not-safe" : verified ? "no-issues" : "public-checks-passed",
     owner: { verified, token, file: "/.well-known/deploydoctor.txt", meta: `<meta name="deploydoctor-verify" content="${token}">` },
-    supabase: project?.host ?? null, exposedTables, findings, summary, partial,
+    supabase: project?.host ?? null, exposedTables, lockdown, findings, summary, partial,
   };
 }
