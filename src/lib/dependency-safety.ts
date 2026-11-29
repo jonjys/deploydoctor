@@ -15,6 +15,10 @@ export type DependencyReport = {
   findings: DepFinding[];
   counts: Record<DepSeverity, number>;
   partial: boolean;
+  /** False when npm's advisory database could not be reached: no malware or advisory result is known then. */
+  advisoriesChecked: boolean;
+  /** False when npm's download counts could not be read: look-alike and rarely-used names were not judged. */
+  downloadsChecked: boolean;
 };
 /** What a visitor without a pass sees: how much there is to look at, never which packages. */
 export type DependencyTeaser = Omit<DependencyReport, "findings"> & { locked: true };
@@ -24,7 +28,7 @@ const NAME = /^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/i;
 
 type Manifest = { dependencies?: Record<string, string>; devDependencies?: Record<string, string>; optionalDependencies?: Record<string, string> };
 type LockV1 = { lockfileVersion?: number; dependencies?: Record<string, { version?: string; dev?: boolean; dependencies?: LockV1["dependencies"] }> };
-type LockV2 = { lockfileVersion?: number; packages?: Record<string, { version?: string; dev?: boolean; hasInstallScript?: boolean; link?: boolean }> };
+type LockV2 = { lockfileVersion?: number; packages?: Record<string, { name?: string; version?: string; dev?: boolean; hasInstallScript?: boolean; link?: boolean }> };
 
 /** Every package the repository installs: the lockfile's full tree when committed, otherwise package.json's direct list. */
 export function dependencyPackages(packageJson: string, lockfile?: string | null): { packages: DepPackage[]; lockfile: boolean; partial: boolean } {
@@ -34,15 +38,24 @@ export function dependencyPackages(packageJson: string, lockfile?: string | null
   const dev = new Set(Object.keys(manifest.devDependencies ?? {}));
   const direct = new Set([...runtime, ...dev]);
   const out = new Map<string, DepPackage>();
-  const add = (pkg: DepPackage) => { if (NAME.test(pkg.name) && out.size < MAX_PACKAGES) out.set(`${pkg.name}@${pkg.version ?? ""}`, pkg); };
+  let dropped = false;
+  const add = (pkg: DepPackage) => {
+    if (!NAME.test(pkg.name)) return;
+    const id = `${pkg.name}@${pkg.version ?? ""}`;
+    if (out.size >= MAX_PACKAGES && !out.has(id)) { dropped = true; return; }
+    out.set(id, pkg);
+  };
 
   let lock: LockV1 & LockV2 | null = null;
   if (lockfile) { try { lock = JSON.parse(lockfile) as LockV1 & LockV2; } catch { lock = null; } }
   if (lock?.packages) {
     for (const [path, entry] of Object.entries(lock.packages)) {
-      if (!path || entry.link || !entry.version) continue;
-      const name = path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length);
-      add({ name, version: entry.version, direct: path === `node_modules/${name}` && direct.has(name), dev: Boolean(entry.dev), installScript: Boolean(entry.hasInstallScript) });
+      // Workspace folders ("packages/app") are the repository's own code, not something npm downloads.
+      if (!path || entry.link || !entry.version || !path.includes("node_modules/")) continue;
+      const installedAs = path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length);
+      // An alias ("my-react": "npm:react@18") is installed under one name but downloaded under its real one.
+      const name = entry.name ?? installedAs;
+      add({ name, version: entry.version, direct: path === `node_modules/${installedAs}` && direct.has(installedAs), dev: Boolean(entry.dev), installScript: Boolean(entry.hasInstallScript) });
     }
   } else if (lock?.dependencies) {
     const walk = (deps: LockV1["dependencies"], top: boolean) => {
@@ -55,7 +68,7 @@ export function dependencyPackages(packageJson: string, lockfile?: string | null
   } else {
     for (const name of direct) add({ name, version: null, direct: true, dev: dev.has(name) && !runtime.has(name), installScript: false });
   }
-  return { packages: [...out.values()], lockfile: Boolean(lock?.packages || lock?.dependencies), partial: out.size >= MAX_PACKAGES };
+  return { packages: [...out.values()], lockfile: Boolean(lock?.packages || lock?.dependencies), partial: dropped };
 }
 
 /** Packages people rely on, for spotting a name one keystroke away. Kept short and well known on purpose. */
@@ -106,21 +119,19 @@ async function advisories(packages: DepPackage[], fetcher: Fetcher): Promise<Map
   } catch { return null; }
 }
 
-/** Weekly downloads for direct dependencies: a package almost nobody installs deserves a second look. */
-async function weeklyDownloads(names: string[], fetcher: Fetcher): Promise<Map<string, number>> {
+/** Weekly downloads for direct dependencies: a package almost nobody installs deserves a second look. Null when npm did not answer. */
+async function weeklyDownloads(names: string[], fetcher: Fetcher): Promise<Map<string, number> | null> {
   const result = new Map<string, number>();
   const unscoped = names.filter(n => !n.startsWith("@")).slice(0, 128);
+  if (!unscoped.length) return result;
   try {
-    if (unscoped.length) {
-      const response = await fetcher(`https://api.npmjs.org/downloads/point/last-week/${unscoped.map(encodeURIComponent).join(",")}`, { signal: AbortSignal.timeout(10_000) });
-      if (response.ok) {
-        const body = await response.json() as Record<string, { downloads?: number } | null> & { downloads?: number; package?: string };
-        if (unscoped.length === 1 && typeof body.downloads === "number") result.set(unscoped[0], body.downloads);
-        else for (const name of unscoped) { const row = body[name]; if (row && typeof row.downloads === "number") result.set(name, row.downloads); }
-      }
-    }
-  } catch { /* downloads are a hint, never required */ }
-  return result;
+    const response = await fetcher(`https://api.npmjs.org/downloads/point/last-week/${unscoped.map(encodeURIComponent).join(",")}`, { signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return null;
+    const body = await response.json() as Record<string, { downloads?: number } | null> & { downloads?: number; package?: string };
+    if (unscoped.length === 1 && typeof body.downloads === "number") result.set(unscoped[0], body.downloads);
+    else for (const name of unscoped) { const row = body[name]; if (row && typeof row.downloads === "number") result.set(name, row.downloads); }
+    return result;
+  } catch { return null; }
 }
 
 /**
@@ -134,7 +145,9 @@ export async function checkDependencies(packages: DepPackage[], meta: { lockfile
   const findings: DepFinding[] = [];
   const known = await advisories(packages, fetcher);
   if (known) for (const [name, list] of known) {
-    const version = packages.find(p => p.name === name && p.version)?.version ?? null;
+    // npm answers per package, not per version: name every installed version rather than guess which one it meant.
+    const installed = [...new Set(packages.filter(p => p.name === name && p.version).map(p => p.version!))];
+    const version = installed.length ? installed.slice(0, 4).join(", ") + (installed.length > 4 ? "…" : "") : null;
     for (const advisory of list) {
       const malware = isMalware(advisory);
       if (!malware && !["critical", "high"].includes(advisory.severity ?? "")) continue;
@@ -150,7 +163,8 @@ export async function checkDependencies(packages: DepPackage[], meta: { lockfile
   // react but has millions of weekly downloads. Unknown download counts never raise the flag.
   const squats = new Map(packages.map(p => [p.name, typosquatOf(p.name)] as const).filter((entry): entry is readonly [string, string] => Boolean(entry[1])));
   const directNames = [...new Set(packages.filter(p => p.direct && !POPULAR_SET.has(p.name)).map(p => p.name))];
-  const downloads = await weeklyDownloads([...new Set([...directNames, ...squats.keys()])], fetcher);
+  const fetched = await weeklyDownloads([...new Set([...directNames, ...squats.keys()])], fetcher);
+  const downloads = fetched ?? new Map<string, number>();
   for (const [name, popular] of squats) {
     const count = downloads.get(name);
     if (count !== undefined && count < 5000) findings.push({ kind: "typosquat", severity: "high", package: name, version: packages.find(p => p.name === name)?.version,
@@ -163,7 +177,8 @@ export async function checkDependencies(packages: DepPackage[], meta: { lockfile
   const unique = [...new Map(findings.map(f => [`${f.kind}:${f.package}:${f.title}`, f])).values()].slice(0, 60);
   const counts: Record<DepSeverity, number> = { critical: 0, high: 0, medium: 0, info: 0 };
   for (const f of unique) counts[f.severity]++;
-  return { ecosystem: "npm", total: packages.length, direct: packages.filter(p => p.direct).length, lockfile: meta.lockfile, findings: unique, counts, partial: meta.partial || known === null };
+  return { ecosystem: "npm", total: packages.length, direct: packages.filter(p => p.direct).length, lockfile: meta.lockfile, findings: unique, counts,
+    partial: meta.partial || known === null || fetched === null, advisoriesChecked: known !== null, downloadsChecked: fetched !== null };
 }
 
 export function teaser(report: DependencyReport): DependencyTeaser {

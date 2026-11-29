@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
-import { repoFromPath } from "@/lib/repo-link";
+import { githubRepoFromPath } from "@/lib/repo-link";
 import { cachedRepoSafety } from "@/lib/repo-safety-store";
 import { RepoSafetyForm } from "../../repo-safety-form";
 import { RepoSafetyResult } from "../../repo-safety-result";
@@ -11,7 +11,7 @@ type Params = { params: Promise<{ owner: string; repo: string }>; searchParams?:
 
 async function named({ params }: Params) {
   const { owner, repo } = await params;
-  return repoFromPath([owner, repo]);
+  return githubRepoFromPath([owner, repo]);
 }
 
 export async function generateMetadata(props: Params): Promise<Metadata> {

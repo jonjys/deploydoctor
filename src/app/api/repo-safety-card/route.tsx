@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { repoFromPath } from "@/lib/repo-link";
+import { githubRepoFromPath } from "@/lib/repo-link";
 import { cachedRepoSafety } from "@/lib/repo-safety-store";
 
 export const runtime = "nodejs";
@@ -9,7 +9,7 @@ const TONE = { "red-flags": "#ff6b5f", check: "#f0c050", "no-red-flags": "#b9f22
 /** 1200x630 link preview for a repository's safety page. Reads the stored check only; never downloads the repository. */
 export async function GET(request: Request) {
   const raw = new URL(request.url).searchParams.get("repo") ?? "";
-  const name = repoFromPath([raw]);
+  const name = githubRepoFromPath([raw]);
   const report = name ? await cachedRepoSafety(name).catch(() => null) : null;
   const tone = report ? TONE[report.verdict] : "#b9f227";
   const headline = report ? report.headline : "Check the code before you download it";

@@ -31,12 +31,21 @@ export const NOT_FOUND_PATH = "/404";
  * Accepts a pasted github.com/ or https://github.com/ prefix, drops .git and anything after the repo (/tree/main, /pulls).
  */
 export function repoFromPath(segments: readonly string[]): string | null {
+  const repo = githubRepoFromPath(segments);
+  return repo && !RESERVED.has(repo.slice(0, repo.indexOf("/")).toLowerCase()) ? repo : null;
+}
+
+/**
+ * The same, without this app's reserved words: for routes that already sit under their own prefix
+ * (/badge/safe/…, /is-this-repo-safe/…), where a GitHub account named "watch" or "stats" is just an account.
+ */
+export function githubRepoFromPath(segments: readonly string[]): string | null {
   const path = segments.join("/");
   const match = /^(?:(?:https?:\/+)?(?:www\.)?github\.com\/)?([^/]+)\/([^/]+)/i.exec(path);
   if (!match) return null;
   const owner = match[1];
   const name = match[2].replace(/(?:\.git)+$/i, "");
-  if (!OWNER.test(owner) || RESERVED.has(owner.toLowerCase())) return null;
+  if (!OWNER.test(owner)) return null;
   if (!NAME.test(name) || /^\.{1,2}$/.test(name)) return null;
   return `${owner}/${name}`;
 }

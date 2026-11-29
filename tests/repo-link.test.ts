@@ -129,3 +129,16 @@ test("the route sends a repo link to the home page scan and anything else to the
   }
   assert.equal(POST().status, 404);
 });
+
+test("pages and badges under their own prefix accept GitHub accounts whose names are reserved at the root", async () => {
+  const { githubRepoFromPath, repoFromPath: root } = await import("../src/lib/repo-link");
+  assert.equal(root(["watch", "tool"]), null, "the root route still keeps its own paths");
+  assert.equal(githubRepoFromPath(["watch", "tool"]), "watch/tool");
+  assert.equal(githubRepoFromPath(["stats", "x.git"]), "stats/x");
+  assert.equal(githubRepoFromPath(["..", "x"]), null);
+  assert.equal(githubRepoFromPath(["owner", ".."]), null);
+  for (const file of ["../src/app/badge/safe/[owner]/[repo]/route.ts", "../src/app/is-this-repo-safe/[owner]/[repo]/page.tsx", "../src/lib/repo-safety-fetch.ts"]) {
+    const { readFileSync } = await import("node:fs");
+    assert.match(readFileSync(new URL(file, import.meta.url), "utf8"), /githubRepoFromPath\(/, file);
+  }
+});

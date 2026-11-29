@@ -13,7 +13,10 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
 
-/** Free, public repositories only, nothing stored and nothing run. */
+/**
+ * Public repositories only, nothing run. The code verdict is stored (it feeds the README badge and the repository's page);
+ * the dependency details are not, and only a pass holder sees them.
+ */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "Open the check from DeployDoctor." }, { status: 403, headers });
   let lease: string | null = null;
