@@ -7,6 +7,8 @@ import { appSafetyRules } from "@/lib/budget-policy";
 import { langFromRequest } from "@/lib/i18n";
 import { LeakCheckError } from "@/lib/bundle-leaks";
 import { checkAppSafety } from "@/lib/app-safety";
+import { sealFromReport } from "@/lib/site-seal";
+import { storeSiteSeal } from "@/lib/site-seal-store";
 
 export const runtime = "nodejs";
 export const maxDuration = 45;
@@ -15,6 +17,7 @@ const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" 
 /**
  * Free and unsaved. The report holds masked keys, table names and row counts, never a row or a key.
  * The lock-down SQL for readable tables is part of the pass: without one, only how many tables it covers.
+ * A verified owner's check also sets the site's public "Security checked" seal: a date and a count, never a finding.
  */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "Open the safety check from DeployDoctor." }, { status: 403, headers });
@@ -24,6 +27,8 @@ export async function POST(request: Request) {
     if (!parsed.success) return Response.json({ error: "Enter your live app address." }, { status: 400, headers });
     lease = await acquireWork(appSafetyRules(hashRequestIp(request)), "safe:active", 4, 60);
     const report = await checkAppSafety(parsed.data.url);
+    const seal = sealFromReport(report);
+    if (seal) await storeSiteSeal(seal);
     if (report.lockdown) {
       const { customer } = await requestCustomer(request).catch(() => ({ customer: null }));
       const paid = Boolean(await activePlan(customer).catch(() => null));

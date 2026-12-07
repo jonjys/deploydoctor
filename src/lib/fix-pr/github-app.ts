@@ -48,11 +48,13 @@ export function fixAppCanAuthorize(app: FixAppEnv | null): boolean {
 
 /**
  * Fix pull requests are offered, charged and promo-claimed only when the Fix GitHub App can open a pull request
- * (app id, slug and private key) and its webhook can report failed checks for automatic refunds.
- * Without it the diagnosis stays free and nothing is sold.
+ * (app id, slug and private key), its webhook can report failed checks for automatic refunds, and the buyer's
+ * "connect GitHub" link works (OAuth client id and secret). The client secret and the webhook secret are set in the
+ * same visit to the app's settings, so a half-finished setup never sells a pull request whose refund cannot fire.
+ * Without all of it the diagnosis stays free and nothing is sold.
  */
 export function fixPullRequestsEnabled(app: FixAppEnv | null = fixAppFromEnv()): boolean {
-  return fixAppCanInstall(app) && (app?.webhookSecret.length ?? 0) >= 16;
+  return fixAppCanInstall(app) && (app?.webhookSecret.length ?? 0) >= 16 && fixAppCanAuthorize(app);
 }
 
 export const FIX_DISABLED_MESSAGE = "Fix pull requests are not switched on yet. The diagnosis is free and nothing was charged.";

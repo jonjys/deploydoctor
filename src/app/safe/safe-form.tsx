@@ -5,6 +5,9 @@ import Link from "next/link";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
 import { AREA_NAMES, type SafetyReport } from "@/lib/app-safety-copy";
+import { sealFromReport, sealSnippet } from "@/lib/site-seal";
+
+const SITE = "https://deploydoctor.nyttolabs.com";
 
 const VERDICT = {
   "not-safe": { label: "NOT SAFE", className: "is-bad", line: "Fix the red items first. They are open to anyone right now." },
@@ -17,6 +20,7 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<SafetyReport | null>(null);
+  const [ranAt, setRanAt] = useState(0);
 
   async function run(event?: React.FormEvent) {
     event?.preventDefault();
@@ -25,7 +29,7 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
       const response = await fetch("/api/safe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) { setError(body.error ?? "The check could not finish."); setReport(null); }
-      else setReport(body as SafetyReport);
+      else { setReport(body as SafetyReport); setRanAt(Date.now()); }
     } catch { setError("The check could not finish. Check your connection."); }
     finally { setBusy(false); }
   }
@@ -40,8 +44,10 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
   }, [initialUrl]);
 
   const verdict = report ? VERDICT[report.verdict] : null;
+  // The server stored the same seal: a verified owner who passed every check gets a badge for their footer.
+  const sealed = report ? sealFromReport(report)?.status === "checked" : false;
   const share = report && report.verdict !== "not-safe"
-    ? `https://x.com/intent/tweet?text=${encodeURIComponent(`Ran "Is my app safe?" on my live app: ${report.summary.pass} checks passed, 0 critical issues${report.owner.verified ? ", database included" : ""}.\n\nCheck yours:`)}&url=${encodeURIComponent("https://deploydoctor.nyttolabs.com/safe")}`
+    ? `https://x.com/intent/tweet?text=${encodeURIComponent(sealed ? `${report.host} passed every DeployDoctor security check: no leaked keys, no open database tables, no public .env.\n\nCheck yours:` : `Ran "Is my app safe?" on my live app: ${report.summary.pass} checks passed, 0 critical issues.\n\nCheck yours:`)}&url=${encodeURIComponent(sealed ? `${SITE}/safe/${report.host}` : `${SITE}/safe`)}`
     : null;
 
   return (
@@ -103,10 +109,27 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
             </div>
           )}
 
+          {sealed && (
+            <div className="safe-seal">
+              <p className="section-kicker">YOUR BADGE</p>
+              <strong>Show visitors {report.host} is checked</strong>
+              <p>Put this in your footer. It links to your public result page and turns grey on its own if 30 days pass without a new check, so it never claims more than was checked.</p>
+              {/* eslint-disable-next-line @next/next/no-img-element -- an external-style SVG badge, shown exactly as the owner will embed it */}
+              <img src={`/badge/site/${report.host}.svg?v=${ranAt}`} alt="Security checked by DeployDoctor" height={20} />
+              <div className="action-buttons">
+                <CopyTextButton text={sealSnippet(report.host, SITE)} label="Copy the badge HTML" copiedLabel="Copied" />
+                <Link className="cta-button" href={`/safe/${report.host}`}>See your public page</Link>
+              </div>
+              <p className="plugin-line">In Lovable or Bolt, ask: &quot;add this HTML to the footer on every page&quot; and paste it.</p>
+            </div>
+          )}
+
+          {report.owner.verified && report.verdict === "not-safe" && <p className="plugin-line">Fix the red items and run the check again to get a public &quot;Security checked&quot; badge for your footer.</p>}
+
           {!report.owner.verified && (
             <div className="safe-verify">
               <strong>Test your database and source files</strong>
-              <p>{report.supabase ? `Your site uses the Supabase project ${report.supabase}. ` : ""}Prove you own {report.host}: publish this file, or add the meta tag to your homepage, redeploy, then run the check again.</p>
+              <p>Pass every check as the verified owner and you get a public &quot;Security checked&quot; badge for your footer. {report.supabase ? `Your site uses the Supabase project ${report.supabase}. ` : ""}Prove you own {report.host}: publish this file, or add the meta tag to your homepage, redeploy, then run the check again.</p>
               <p className="safe-code"><code>{report.owner.file}</code> containing <code>{report.owner.token}</code></p>
               <div className="action-buttons">
                 <CopyTextButton text={report.owner.token} label="Copy the file content" copiedLabel="Copied" />
