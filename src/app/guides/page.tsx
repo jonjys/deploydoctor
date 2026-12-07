@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { guides } from "@/lib/guides";
@@ -6,8 +7,8 @@ import { guides } from "@/lib/guides";
 export const metadata: Metadata = {
   title: "Vercel deployment troubleshooting guides | DeployDoctor",
   description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.",
-  twitter: { card: "summary_large_image", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: ["/og.png"] },
-  openGraph: { type: "website", url: "/guides", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
+  openGraph: { type: "website", url: "/guides", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
   alternates: { canonical: "/guides" },
 };
 

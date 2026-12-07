@@ -55,3 +55,10 @@
 .growth-checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .growth-checklist li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .growth-checklist span { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+/* Obsidian screen theme: keep the private dashboard readable on the dark canvas. */
+@media screen {
+  .growth-entrance .section-kicker, .growth-header .section-kicker { color: var(--acid); }
+  .growth-login input { background: var(--paper-2); border-color: var(--line); }
+  .growth-login [role="alert"], .growth-warning { color: #ffc4b8; background: #2c1717; border-color: #6b3a31; }
+  .growth-actions a[aria-current="page"] { color: var(--paper); }
+}

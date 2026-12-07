@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: GuideProps): Promise<Metadata
     title: `${guide.title} | DeployDoctor`,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
-    twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: ["/og.png"] },
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ url: "/og.png", width: 1200, height: 630, alt: guide.title }] },
+    twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: [OG_IMAGE.url] },
+    openGraph: { type: "article", siteName: "DeployDoctor", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ ...OG_IMAGE, alt: guide.title }] },
   };
 }
 

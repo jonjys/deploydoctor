@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-export const metadata: Metadata = { title:"Deploy Handoff — what must ship with your code? | DeployDoctor", description:"Compare a GitHub pull request and get a commit-pinned manual deployment checklist for new environment references, migrations, hosting settings, build commands and endpoint changes.", alternates:{canonical:"/deploy-handoff"} };
+export const metadata: Metadata = pageMeta({ title:"Deploy Handoff — what must ship with your code? | DeployDoctor", description:"Compare a GitHub pull request and get a commit-pinned manual deployment checklist for new environment references, migrations, hosting settings, build commands and endpoint changes.", path:"/deploy-handoff" });
 export default function HandoffPage(){
  return <main className="site-shell"><SiteNav /><article className="guide">
   <p className="section-kicker">DEPLOY HANDOFF</p><h1>Your PR merged. Did the production setup move with it?</h1>

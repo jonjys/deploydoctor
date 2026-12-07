@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { LegalLinks } from "@/components/legal-links";
 import { LEGAL_UPDATED, OPERATOR, OPERATOR_LINE } from "@/lib/operator";
 import { plans } from "@/lib/plans";
 import { FREE_SCANS_PER_DAY } from "@/lib/limits";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of sale and use | DeployDoctor",
   description: "What DeployDoctor sells, how passes, subscriptions, patches and fix pull requests work, and what is and is not promised.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 const usd = (cents: number) => `$${cents / 100}`;
 const support = <a href={`mailto:${OPERATOR.email.support}`}>{OPERATOR.email.support}</a>;
@@ -66,6 +66,5 @@ export default function TermsPage() {
     <p>We may change these terms for future purchases. A purchase is governed by the version published on this page on the day you paid; earlier versions are available on request from {support}. These terms are governed by Swedish law. If you are a consumer, you keep the protection of the mandatory laws of the country you live in. Write to {support} first; consumers in Sweden can also turn to the National Board for Consumer Disputes (<a href="https://www.arn.se">ARN</a>).</p>
 
     <p className="plugin-line">The AI plugin has its own <Link href="/ai-plugin#terms">plugin usage terms</Link>.</p>
-    <footer className="footer"><span>DeployDoctor</span><LegalLinks /></footer>
   </article></main>;
 }

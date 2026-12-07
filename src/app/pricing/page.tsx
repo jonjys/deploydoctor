@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { LegalLinks } from "@/components/legal-links";
 import { SiteNav } from "@/components/site-nav";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
@@ -7,13 +8,13 @@ import { getT } from "@/lib/lang";
 
 export async function generateMetadata() {
   const { t } = await getT();
-  return { title: t("pricing.title") };
+  return pageMeta({ title: t("pricing.title"), description: t("pricing.sub"), path: "/pricing" });
 }
 export default async function Pricing() {
   const { t } = await getT();
   return <main className="site-shell"><SiteNav current="pricing" /><header className="pricing-header">
     <p className="section-kicker">{t("pricing.kicker")}</p>
-    <h1>{t("pricing.h1a")}<br />{t("pricing.h1b")}</h1>
+    <h1>{t("pricing.h1a")}<br /><em className="ob-em">{t("pricing.h1b")}</em></h1>
     <p>{t("pricing.sub")}</p>
   </header><section className="pricing-grid" aria-label={t("pricing.plans")}>
     <article className="price-card"><span className="plan-badge">{t("pricing.startHere")}</span><h2>{t("pricing.free")}</h2>
