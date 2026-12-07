@@ -11,14 +11,15 @@ const TTL_MS = 7 * 86_400_000;
 const keyFor = (fullName: string) => digest(`repo-safety-v1:${fullName.toLowerCase()}`);
 
 export async function cachedRepoSafety(fullName: string): Promise<RepoSafetyReport | null> {
-  const rows = await db<Array<{ results: RepoSafetyReport }>>(query("public_scan_cache", {
+  // A missing or unreachable database throws before a promise exists: a badge then shows "no check", never a 500.
+  const rows = await Promise.resolve().then(() => db<Array<{ results: RepoSafetyReport }>>(query("public_scan_cache", {
     key: `eq.${keyFor(fullName)}`, expires_at: `gt.${new Date().toISOString()}`, select: "results", limit: "1",
-  })).catch(() => []);
+  }))).catch(() => []);
   return rows[0]?.results ?? null;
 }
 
 export async function storeRepoSafety(report: RepoSafetyReport): Promise<void> {
-  await db(query("public_scan_cache", { on_conflict: "key" }), { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+  await Promise.resolve().then(() => db(query("public_scan_cache", { on_conflict: "key" }), { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
     body: JSON.stringify({ key: keyFor(report.repo), results: report, expires_at: new Date(Date.now() + TTL_MS).toISOString() }),
-  }).catch(() => console.error("Repo safety cache write failed"));
+  })).catch(() => console.error("Repo safety cache write failed"));
 }

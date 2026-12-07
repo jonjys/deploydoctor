@@ -218,7 +218,10 @@ test("without a configured Fix GitHub App nothing is offered, charged or promo-c
   const pem = "-----BEGIN PRIVATE KEY-----\nfixture\n-----END PRIVATE KEY-----";
   assert.equal(fixPullRequestsEnabled(fixAppFromEnv({} as NodeJS.ProcessEnv)), false);
   assert.equal(fixPullRequestsEnabled(fixAppFromEnv({ GITHUB_FIX_APP_ID: "123", GITHUB_FIX_APP_SLUG: "deploydoctor-fix", GITHUB_FIX_APP_PRIVATE_KEY: pem } as unknown as NodeJS.ProcessEnv)), false, "no webhook secret: refunds could not be triggered");
-  assert.equal(fixPullRequestsEnabled(fixAppFromEnv({ GITHUB_FIX_APP_ID: "123", GITHUB_FIX_APP_SLUG: "deploydoctor-fix", GITHUB_FIX_APP_PRIVATE_KEY: pem, GITHUB_FIX_WEBHOOK_SECRET: "x".repeat(32) } as unknown as NodeJS.ProcessEnv)), true);
+  const ready = { GITHUB_FIX_APP_ID: "123", GITHUB_FIX_APP_SLUG: "deploydoctor-fix", GITHUB_FIX_APP_PRIVATE_KEY: pem, GITHUB_FIX_WEBHOOK_SECRET: "x".repeat(32) };
+  assert.equal(fixPullRequestsEnabled(fixAppFromEnv(ready as unknown as NodeJS.ProcessEnv)), false, "no OAuth client secret: the setup is half done and the buyer cannot connect");
+  assert.equal(fixPullRequestsEnabled(fixAppFromEnv({ ...ready, GITHUB_FIX_APP_CLIENT_ID: "Iv23lifixture", GITHUB_FIX_APP_CLIENT_SECRET: "short" } as unknown as NodeJS.ProcessEnv)), false, "a truncated client secret is not a setup");
+  assert.equal(fixPullRequestsEnabled(fixAppFromEnv({ ...ready, GITHUB_FIX_APP_CLIENT_ID: "Iv23lifixture", GITHUB_FIX_APP_CLIENT_SECRET: "s".repeat(40) } as unknown as NodeJS.ProcessEnv)), true);
   const { createRequire } = await import("node:module");
   const require = createRequire(import.meta.url);
   require.cache[require.resolve("server-only")] = { exports: {}, loaded: true } as NodeModule;
