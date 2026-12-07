@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { LegalLinks } from "@/components/legal-links";
 import { LEGAL_UPDATED, OPERATOR } from "@/lib/operator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Refund policy | DeployDoctor",
   description: "When DeployDoctor refunds a fix automatically, your 14-day right of withdrawal, and how to ask for money back.",
-  alternates: { canonical: "/refunds" },
-};
+  path: "/refunds",
+});
 
 const support = <a href={`mailto:${OPERATOR.email.support}`}>{OPERATOR.email.support}</a>;
 
@@ -41,6 +41,5 @@ export default function RefundsPage() {
 
     <h2>Not covered here</h2>
     <p>The Rescue Kit is sold on Gumroad, under the terms shown there. See also the <Link href="/terms">terms</Link>.</p>
-    <footer className="footer"><span>DeployDoctor</span><LegalLinks /></footer>
   </article></main>;
 }

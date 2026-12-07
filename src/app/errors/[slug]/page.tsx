@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: ErrorPageProps): Promise<Meta
     title: `${page.title} | DeployDoctor`,
     description: page.description,
     alternates: { canonical: `/errors/${page.slug}` },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["/og.png"] },
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ url: "/og.png", width: 1200, height: 630, alt: page.title }] },
+    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [OG_IMAGE.url] },
+    openGraph: { type: "article", siteName: "DeployDoctor", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ ...OG_IMAGE, alt: page.title }] },
   };
 }
 

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { LegalLinks } from "@/components/legal-links";
 import { LEGAL_UPDATED, OPERATOR, OPERATOR_LINE } from "@/lib/operator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy policy | DeployDoctor",
   description: "What DeployDoctor stores, who else receives it, how long it is kept and how to have it deleted.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const privacy = <a href={`mailto:${OPERATOR.email.privacy}`}>{OPERATOR.email.privacy}</a>;
 
@@ -87,6 +87,5 @@ export default function PrivacyPage() {
     <p>You can ask for a copy of your data, and have it corrected, deleted, restricted or moved, and you can object to its use or withdraw consent. Write to {privacy} with the report URL or the email address you paid with. If you are unhappy with the answer, you can complain to the Swedish Authority for Privacy Protection (<a href="https://www.imy.se">IMY</a>) or the data protection authority where you live.</p>
 
     <p className="plugin-line">The AI plugin has its own <Link href="/ai-plugin#privacy">plugin privacy notice</Link>. <Link href="/terms">Terms</Link> · <Link href="/refunds">Refund policy</Link></p>
-    <footer className="footer"><span>DeployDoctor</span><LegalLinks /></footer>
   </article></main>;
 }

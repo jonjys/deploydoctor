@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { SiteNav } from "@/components/site-nav";
 import { getLang } from "@/lib/lang";
 import { scanInsights } from "@/lib/scan-insights-store";
 import { FindingStats } from "@/components/finding-stats";
-export const metadata = { title: "DeployDoctor stats — common deployment findings", description: "Anonymous statistics from recent public repository scans. See common findings, review warnings and how the numbers are calculated.", alternates: { canonical: "/stats" } };
+export const metadata = pageMeta({ title: "DeployDoctor stats — common deployment findings", description: "Anonymous statistics from recent public repository scans. See common findings, review warnings and how the numbers are calculated.", path: "/stats" });
 export const dynamic = "force-dynamic";
 export default async function StatsPage() {
   const [data, lang] = await Promise.all([scanInsights(), getLang()]);
