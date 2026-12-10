@@ -48,3 +48,8 @@ export function repoSafetyRules(identity: string): BudgetRule[] {
   return [{ key: `reposafe:${identity}:minute`, limit: 4, seconds: 60 }, { key: `reposafe:${identity}:day`, limit: 30, seconds: 86400 },
     { key: "reposafe:site:minute", limit: 30, seconds: 60 }];
 }
+/** "Can strangers run up my bill?" sends three or four small GETs to the site per check. */
+export function billCheckRules(identity: string): BudgetRule[] {
+  return [{ key: `bill:${identity}:minute`, limit: 3, seconds: 60 }, { key: `bill:${identity}:day`, limit: 20, seconds: 86400 },
+    { key: "bill:site:minute", limit: 30, seconds: 60 }];
+}

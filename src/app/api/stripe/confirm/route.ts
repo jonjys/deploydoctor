@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { cookieOptions, SESSION_COOKIE, activePlan } from "@/lib/access";
 import { handleBillingEvent } from "@/lib/billing-events";
-import { confirmFallbackEvent, safeHostFromContext, safetyRepoFromContext, scanRepoFromContext } from "@/lib/checkout-guard";
+import { billHostFromContext, confirmFallbackEvent, safeHostFromContext, safetyRepoFromContext, scanRepoFromContext } from "@/lib/checkout-guard";
 import { digest, signSession } from "@/lib/session-token";
 import { objectId, sameOrigin, stripeClient } from "@/lib/stripe";
 import { langFromRequest, t } from "@/lib/i18n";
@@ -46,7 +46,8 @@ export async function POST(request: Request) {
     const repo = scanRepoFromContext(checkout.metadata.context);
     const safetyRepo = safetyRepoFromContext(checkout.metadata.context);
     const safeHost = safeHostFromContext(checkout.metadata.context);
-    return Response.json({ pending, href: "/account", repair, ...(repo ? { repo } : {}), ...(safetyRepo ? { safetyRepo } : {}), ...(safeHost ? { safeHost } : {}) });
+    const billHost = billHostFromContext(checkout.metadata.context);
+    return Response.json({ pending, href: "/account", repair, ...(repo ? { repo } : {}), ...(safetyRepo ? { safetyRepo } : {}), ...(safeHost ? { safeHost } : {}), ...(billHost ? { billHost } : {}) });
   } catch (error) {
     const bad = requestBodyError(error);
     if (bad) return bad;
