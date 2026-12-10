@@ -13,6 +13,7 @@ export function PulseMark() {
 /** Four core destinations. Everything else remains available under More, including on mobile. */
 export async function SiteNav({ current, note }: { current?: NavPage; note?: ReactNode } = {}) {
   const { lang, t } = await getT();
+  const sv = lang === "sv";
   const primary = [
     { href: "/", label: t("nav.scan"), page: "scan" },
     { href: "/safe", label: lang === "sv" ? "Kolla min app" : "Check my app", page: "safe" },
@@ -42,8 +43,9 @@ export async function SiteNav({ current, note }: { current?: NavPage; note?: Rea
     </div>
     <div className={styles.right}>
       {note && <span className={styles.note}>{note}</span>}
+      <a className={styles.family} href="https://www.nyttolabs.com/"><span aria-hidden="true">✳</span> {sv ? "Ett Nytto Labs-verktyg" : "A Nytto Labs tool"}</a>
       <LangSwitch />
-      <details className={styles.mobile}><summary aria-label={lang === "sv" ? "Öppna meny" : "Open menu"}>{lang === "sv" ? "Meny" : "Menu"} <span aria-hidden="true">☰</span></summary><div className={styles.mobilePanel}>{navItems}<div className={styles.mobileDivider} />{moreItems}</div></details>
+      <details className={styles.mobile}><summary aria-label={lang === "sv" ? "Öppna meny" : "Open menu"}>{lang === "sv" ? "Meny" : "Menu"} <span aria-hidden="true">☰</span></summary><div className={styles.mobilePanel}>{navItems}<div className={styles.mobileDivider} />{moreItems}<div className={styles.mobileDivider} /><a href="https://www.nyttolabs.com/">{sv ? "Ett Nytto Labs-verktyg" : "A Nytto Labs tool"} ↗</a></div></details>
     </div>
   </nav>;
 }

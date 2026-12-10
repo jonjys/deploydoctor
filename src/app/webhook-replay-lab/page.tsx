@@ -37,6 +37,5 @@ export default function ReplayLabPage() {
       <p>A real integration still needs signature verification using the raw body, paid-status checks, concurrency and failure tests, and durable recovery. A database transaction cannot undo an external email or shipment: use an appropriate outbox and idempotent worker. This demo does not test your application, event ordering or delayed payment methods.</p>
       <p>Read the primary sources: <a href="https://docs.stripe.com/webhooks#handle-duplicate-events">Stripe on duplicate events</a>{" · "}<a href="https://docs.stripe.com/events/manage-webhook-endpoints#process-undelivered-events">Recovery and retries</a>{" · "}<Link href="/launch-readiness">DeployDoctor launch checks</Link>.</p>
     </section>
-    <footer className="footer"><Link href="/">DeployDoctor</Link><span>By NyttoLabs · Built to make the failure visible.</span></footer>
   </main>;
 }

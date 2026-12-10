@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { FixForm } from "@/components/fix-form";
 import { SiteNav } from "@/components/site-nav";
 import { fixPullRequestsEnabled } from "@/lib/fix-pr/github-app";
@@ -7,7 +8,7 @@ import { getT } from "@/lib/lang";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   const purchases = fixPullRequestsEnabled();
-  return { title: t("fix.title"), description: t(purchases ? "fix.sub" : "fix.leadOff"), alternates: { canonical: "/fix" } };
+  return pageMeta({ title: t("fix.title"), description: t(purchases ? "fix.sub" : "fix.leadOff"), path: "/fix" });
 }
 
 export default async function FixPage({ searchParams }: { searchParams: Promise<{ repo?: string; github?: string }> }) {

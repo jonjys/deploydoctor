@@ -43,7 +43,7 @@
 .actions a { line-height: 1.5; }
 .notes { max-width: 800px; padding-bottom: 28px; }
 .notes p { color: var(--muted); font-size: 15px; }
-@media (prefers-color-scheme: dark) {
+@media screen {
   .page { --lab-accent: #a5c4b4; --lab-button: #345e4e; --lab-button-hover: #416f5d; --acid: #a5c4b4; }
   .counter { background: #263e33; color: #dbe9e1; border-color: #476253; }
 }
@@ -79,4 +79,4 @@
 .demo { margin:24px 0; }
 .demo > summary { cursor:pointer; padding:14px 0; font-weight:600; line-height:1.5; }
 
-@media(prefers-color-scheme:dark) { .page { --lab-accent:#a8c3b2; } }
+@media screen { .page { --lab-accent:#a8c3b2; } }

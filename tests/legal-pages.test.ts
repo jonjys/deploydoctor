@@ -13,8 +13,10 @@ test("privacy, terms and refund pages exist, are in the sitemap and are never re
   }
 });
 
-test("the homepage and pricing footers carry the legal links, and DeployDoctor passes its own site check", () => {
-  assert.match(read("src/app/page.tsx"), /<LegalLinks \/>/);
+test("the shared footer and pricing carry the legal links, and DeployDoctor passes its own site check", () => {
+  // Every page, the homepage included, gets the shared footer from the root layout.
+  assert.match(read("src/components/site-footer.tsx"), /<LegalLinks \/>/);
+  assert.match(read("src/app/layout.tsx"), /<SiteFooter \/>/);
   assert.match(read("src/app/pricing/page.tsx"), /<LegalLinks \/>/);
   // The rendered markup of LegalLinks, as the live site check reads it.
   const footer = `<footer><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="mailto:support@nyttolabs.com">support@nyttolabs.com</a></footer>`;

@@ -1,10 +1,96 @@
+<p align="center"><a href="https://deploydoctor.nyttolabs.com"><img src="docs/screenshot.jpg" alt="DeployDoctor home page: scan a GitHub repo for what will break a Vercel deploy" width="900"></a></p>
+
 # DeployDoctor
 
 **Find what will break your Vercel deploy before Vercel does.**
 
+**Live:** [deploydoctor.nyttolabs.com](https://deploydoctor.nyttolabs.com) · License: BSL 1.1 · Part of [Nytto Labs](https://www.nyttolabs.com/)
+
 DeployDoctor scans a public GitHub repository for the mistakes that most often break a Vercel deploy and saves a shareable report. It reads the repository through the GitHub REST API. It does not clone, install, build, or execute the code it scans.
 
-License: BSL 1.1 · Live: [deploydoctor.nyttolabs.com](https://deploydoctor.nyttolabs.com)
+## Features
+
+- **Repository preflight scan.** Broken and wrong-case imports, undeclared dependencies, lockfile and `engines.node` problems, undocumented environment variables, `NEXT_PUBLIC_` secrets, hardcoded keys, Supabase and Prisma risks. Every failed check comes with evidence and a suggested fix. See [Checks](#checks).
+- **Build-log diagnosis.** Paste a failed Vercel build or deploy log at [`/diagnose`](https://deploydoctor.nyttolabs.com/diagnose) and get the first real error, the cause and the steps. Keys and tokens are masked before the log leaves the server.
+- **Is my app safe?** [`/safe`](https://deploydoctor.nyttolabs.com/safe) checks a live site for secret keys in shipped JavaScript, public `.env` and `.git` files, source maps and browser protection. Database checks run only for a verified owner.
+- **Is this GitHub repo safe?** [`/is-this-repo-safe`](https://deploydoctor.nyttolabs.com/is-this-repo-safe) checks a repository before you download and run it.
+- **PR change review.** Paste a pull request URL to separate newly detected findings from existing ones.
+- **Fix pull requests.** When the scanner can prove a repair, `/fix` offers it as a pull request (see [Fix pull request](#fix-pull-request)).
+- **CI, CLI and MCP.** A [GitHub Action](#ci-github-action-and-api), a [terminal CLI](#terminal-cli) and a remote [MCP server](#ai-plugin) run the same checks.
+- **Free tools.** [Site Check](https://deploydoctor.nyttolabs.com/site-check), [Webhook Replay Lab](https://deploydoctor.nyttolabs.com/webhook-replay-lab), [Vercel error pages](https://deploydoctor.nyttolabs.com/errors) and [guides](https://deploydoctor.nyttolabs.com/guides).
+- **English and Swedish.** The site follows the visitor's language choice.
+
+## Pricing
+
+As stated on [/pricing](https://deploydoctor.nyttolabs.com/pricing) and in [`src/lib/plans.ts`](src/lib/plans.ts). Prices are in US dollars.
+
+| Plan | Price | What you get |
+|---|---|---|
+| Free | $0 | 1 public repository scan a day, free AI build-log diagnosis (daily cap), free shareable reports, GitHub Action: 1 free scan a day per public repository |
+| 24-hour pass | $2 one-time | Unlimited scans, public and private, for 24 hours. No renewal. |
+| 7-day pass | $5 one-time | The same for 7 days. No renewal. |
+| Monthly | $9 / month | Unlimited scans, scan history, cancel anytime in the billing portal |
+| Private | $19 / month | Subscription listed in the [terms](https://deploydoctor.nyttolabs.com/terms) |
+
+Separately: a verified fix pull request is $5 (see [Fix pull request](#fix-pull-request)), the human [Deploy Rescue](https://buy.stripe.com/bJebJ0eCt0cu3ag2UJ8og2I) is €49 with a refund if the build still fails, and the [Vercel Deployment Rescue Kit](#vercel-deployment-rescue-kit) is a $19 download.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) App Router, React 19, TypeScript
+- Supabase (Postgres) for reports, quotas and passes; migrations in [`supabase/migrations`](supabase/migrations)
+- Stripe Checkout and billing portal for passes and subscriptions
+- Anthropic API for build-log diagnosis
+- Model Context Protocol SDK for the [`/api/mcp`](plugins/deploydoctor/README.md) server
+- Hosted on Vercel, with daily cron jobs in [`vercel.json`](vercel.json)
+- Design: the Nytto Labs "Obsidian" look, with Instrument Sans, Instrument Serif and Geist Mono via `next/font`
+
+## Local development
+
+Requirements: Node.js 22 or newer, npm, and a Supabase project.
+
+```sh
+npm ci
+cp .env.example .env.local
+```
+
+Every variable is listed and explained in [`.env.example`](.env.example). Free scans need only the Supabase values. Never commit real values.
+
+| Purpose | Variable names |
+|---|---|
+| Supabase (required) | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (older names: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) |
+| Public address | `NEXT_PUBLIC_SITE_URL` |
+| GitHub rate limit (optional) | `GITHUB_TOKEN` |
+| Payments (optional) | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_5_ONETIME`, `STRIPE_PRICE_9_PUBLIC`, `STRIPE_PRICE_19_PRIVATE`, `SESSION_SECRET` |
+| Build-log diagnosis (optional) | `ANTHROPIC_API_KEY` |
+| Repo Watch emails (optional) | `RESEND_API_KEY`, `WATCH_FROM_EMAIL`, `CRON_SECRET` |
+| Private scans GitHub App (optional) | `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_SLUG` |
+| Fix pull requests (optional) | `GITHUB_FIX_APP_ID`, `GITHUB_FIX_APP_PRIVATE_KEY`, `GITHUB_FIX_APP_SLUG`, `GITHUB_FIX_APP_CLIENT_ID`, `GITHUB_FIX_APP_CLIENT_SECRET`, `GITHUB_FIX_WEBHOOK_SECRET` |
+| Growth HQ (optional, private) | `GROWTH_DASHBOARD_PASSWORD`, `GROWTH_VERCEL_API_TOKEN`, `GROWTH_VERCEL_PROJECT_ID`, `GROWTH_VERCEL_TEAM_ID` |
+
+Apply the migrations in [`supabase/migrations`](supabase/migrations) to your Supabase project, then run:
+
+```sh
+npm run dev
+```
+
+Open `http://localhost:3000` and paste a public GitHub repository URL.
+
+## Tests
+
+```sh
+npm test        # node:test over tests/ and action/
+npm run lint    # eslint
+npx tsc --noEmit
+npm run build
+```
+
+The tests in [`tests/`](tests) cover the analyzer, the dependency, gitignore, Node range and secret helpers, and run against fixtures only; no network is needed. Run `npm run build` (or `npx next typegen`) once before `tsc`, so the generated route types exist.
+
+## Part of Nytto Labs
+
+DeployDoctor is one of the small, focused tools by [Nytto Labs](https://www.nyttolabs.com/). Nytto Labs, operated by Fredrik Kornelind (Tullinge, Sweden). Questions: support@nyttolabs.com.
+
+---
 
 ## Vercel Deployment Rescue Kit
 
@@ -96,25 +182,6 @@ Statuses are Fail, Review and Pass. A check is red only when the finding is cert
 
 Supabase and Prisma checks run only when the stack uses them.
 
-## Local setup
-
-Requirements: Node.js 22 or newer, npm, and a Supabase project.
-
-```sh
-npm install
-cp .env.example .env.local
-```
-
-Every variable is listed and explained in `.env.example`. Free scans need only the Supabase values. `GITHUB_TOKEN` is optional but raises GitHub's rate limit and lets a scan read more files. The Stripe values and `SESSION_SECRET` are needed only for paid passes.
-
-Apply the migrations in [`supabase/migrations`](supabase/migrations) to your Supabase project, then run:
-
-```sh
-npm run dev
-```
-
-Open `http://localhost:3000` and paste a public GitHub repository URL.
-
 ## Fix pull request
 
 Diagnosis of a pasted build log, and the repository diagnosis behind a fix, does not use the daily scan quota. The scan quota for ordinary repository scans stays one free scan a day.
@@ -150,16 +217,6 @@ suggested changes remain manual. Existing scan prices, free quotas and the Gumro
 
 Operational funnel logs record scan/diagnosis starts and completions and draft PR creation without
 repository names, source, logs or credentials. Counts represent attempts, not unique people or payment attribution.
-
-## Verification
-
-```sh
-npm test
-npm run lint
-npm run build
-```
-
-The tests in [`tests/`](tests) cover the analyzer, the dependency, gitignore, Node range and secret helpers, and run against fixtures only; no network is needed.
 
 ## Deploying to Vercel
 
