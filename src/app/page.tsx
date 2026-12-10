@@ -73,8 +73,13 @@ export default async function Home() {
 
     <section className={styles.start} aria-label={sv ? "Andra sätt att börja" : "Other starting points"}>
       <div className={styles.paths}>
-        <Link href="/is-this-repo-safe" className={`${styles.path} ${styles.pathWide}`}>
-          <span className={styles.step}>{sv ? "NYTT / INNAN DU LADDAR NER" : "NEW / BEFORE YOU DOWNLOAD"}</span>
+        <Link href="/bill-check" className={`${styles.path} ${styles.pathWide}`}>
+          <span className={styles.step}>{sv ? "NYTT / DIN VERCEL-FAKTURA" : "NEW / YOUR VERCEL BILL"}</span>
+          <span className={styles.pathTitle}>{sv ? "Kan främlingar driva upp din Vercel-faktura?" : "Can strangers run up your Vercel bill?"} <span aria-hidden="true">↗</span></span>
+          <span className={styles.pathCopy}>{sv ? "Ett wildcard i next.config gör din bildoptimerare till en gratistjänst för hela internet. Klistra in din app och se på 10 sekunder." : "One wildcard in next.config turns your image optimizer into a free image service for the whole internet. Paste your app, know in 10 seconds."}</span>
+        </Link>
+        <Link href="/is-this-repo-safe" className={styles.path}>
+          <span className={styles.step}>{sv ? "INNAN DU LADDAR NER" : "BEFORE YOU DOWNLOAD"}</span>
           <span className={styles.pathTitle}>{sv ? "Är det här GitHub-repot säkert?" : "Is this GitHub repo safe?"} <span aria-hidden="true">↗</span></span>
           <span className={styles.pathCopy}>{sv ? "Ska du ladda ner ett gratis AI-verktyg, en mod eller en bot från GitHub? Kolla att den inte stjäl lösenord eller nycklar först." : "About to download a free AI tool, mod or bot from GitHub? Check it does not steal passwords or keys first."}</span>
         </Link>

@@ -13,6 +13,7 @@ export function CheckoutConfirmation({ sessionId }: { sessionId: string }) {
   const [repo, setRepo] = useState("");
   const [safetyRepo, setSafetyRepo] = useState("");
   const [safeHost, setSafeHost] = useState("");
+  const [billHost, setBillHost] = useState("");
   const [diagnosis, setDiagnosis] = useState<"" | "result" | "log">("");
   useEffect(() => {
     let canceled = false;
@@ -33,6 +34,7 @@ export function CheckoutConfirmation({ sessionId }: { sessionId: string }) {
           if (!result.repair && typeof result.repo === "string") setRepo(result.repo);
           if (!result.repair && typeof result.safetyRepo === "string") setSafetyRepo(result.safetyRepo);
           else if (!result.repair && typeof result.safeHost === "string") setSafeHost(result.safeHost);
+          else if (!result.repair && typeof result.billHost === "string") setBillHost(result.billHost);
           // Bought from the rescue offer or the paywall of the diagnose page: it shows the diagnosis or the stopped log again.
           else if (!result.repair) { const saved = loadDiagnosis(); setDiagnosis(!saved ? "" : saved.diagnosis ? "result" : "log"); }
         }
@@ -46,7 +48,8 @@ export function CheckoutConfirmation({ sessionId }: { sessionId: string }) {
     {/* Back to the scan the buyer paid for; private=1 opens the token field instead of starting without one. */}
     {ready && safetyRepo && <Link className="cta-button" href={`/is-this-repo-safe/${safetyRepo}?check=1`}>{`See the dependency check for ${safetyRepo}`} →</Link>}
     {ready && safeHost && <Link className="cta-button" href={`/safe?url=${encodeURIComponent(safeHost)}`}>{`Get the lock-down SQL for ${safeHost}`} →</Link>}
+    {ready && billHost && <Link className="cta-button" href={`/bill-check?url=${encodeURIComponent(billHost)}`}>{`Get the fixes for ${billHost}`} →</Link>}
     {ready && repo && <Link className="cta-button" href={`/?repo=${repo}&private=1`}>{t("confirm.scanNow", { repo })} →</Link>}
     {ready && diagnosis && <Link className="cta-button" href="/diagnose">{t(diagnosis === "result" ? "confirm.backToDiagnosis" : "confirm.diagnoseLog")} →</Link>}
-    <Link className="cta-button" style={ready && (repo || diagnosis || safetyRepo || safeHost) ? { background: "transparent" } : undefined} href="/account">{t("nav.myScans")} →</Link></div></>;
+    <Link className="cta-button" style={ready && (repo || diagnosis || safetyRepo || safeHost || billHost) ? { background: "transparent" } : undefined} href="/account">{t("nav.myScans")} →</Link></div></>;
 }
