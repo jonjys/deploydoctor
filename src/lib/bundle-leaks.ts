@@ -1,6 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import { findSecrets } from "@/lib/secrets";
+import { scanText } from "@/lib/text-leaks";
 
 /**
  * Live leak check: reads the HTML and same-origin JavaScript that any visitor's browser downloads from a public
@@ -12,6 +12,7 @@ import { findSecrets } from "@/lib/secrets";
 import type { Leak, LeakKind, LeakReport, PublicKey } from "@/lib/bundle-leaks-copy";
 export { LEAK_COPY } from "@/lib/bundle-leaks-copy";
 export type { Leak, LeakKind, LeakReport, PublicKey };
+export { scanText };
 
 export class LeakCheckError extends Error {
   constructor(message: string, readonly status = 400) { super(message); }
@@ -105,37 +106,6 @@ export function scriptUrls(html: string, base: URL): string[] {
   for (const match of html.matchAll(/<link\b[^>]*\bhref=["']([^"']+\.m?js[^"']*)["']/gi)) add(match[1]);
   for (const match of html.matchAll(/["'(]((?:https?:\/\/[^"'\s()]+)?\/(?:_next\/static|assets|static\/js|_app\/immutable|build)\/[^"'\s()]+?\.m?js)(?=["')?\\])/g)) add(match[1]);
   return [...found].slice(0, LIMITS.scripts);
-}
-
-const EXTRA: Array<{ kind: LeakKind; regex: RegExp }> = [
-  { kind: "openai-key", regex: /\b(sk-(?:proj|svcacct|admin)-)([A-Za-z0-9_-]{40,})/g },
-  { kind: "openai-key", regex: /\b(sk-)([A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20})\b/g },
-  { kind: "anthropic-key", regex: /\b(sk-ant-(?:api|admin)\d{2}-)([A-Za-z0-9_-]{80,})/g },
-  { kind: "stripe-test-secret", regex: /\b(sk_test_)([0-9A-Za-z]{24,})\b/g },
-];
-const JWT = /\beyJ[A-Za-z0-9_-]{10,}\.(eyJ[A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{20,}/g;
-
-function jwtRole(payload: string): string | null {
-  try { const role = (JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { role?: unknown }).role; return typeof role === "string" ? role : null; } catch { return null; }
-}
-
-/** Secrets and public keys in one downloaded file. Only masked values are returned. */
-export function scanText(text: string, file: string): { leaks: Leak[]; publicKeys: PublicKey[] } {
-  const leaks: Leak[] = findSecrets(text).map(match => ({ kind: match.kind, severity: "critical" as const, file, masked: match.masked }));
-  for (const { kind, regex } of EXTRA) for (const match of text.matchAll(regex)) {
-    const [, prefix, body] = match;
-    if (new Set(body).size < 10 || /x{6,}|your|example|placeholder/i.test(body)) continue;
-    leaks.push({ kind, severity: kind === "stripe-test-secret" ? "warning" : "critical", file, masked: `${prefix}…${body.slice(-4)}` });
-  }
-  const publicKeys: PublicKey[] = [];
-  for (const match of text.matchAll(JWT)) {
-    const role = jwtRole(match[1]);
-    if (role === "service_role") leaks.push({ kind: "supabase-service-role", severity: "critical", file, masked: `eyJ…${match[0].slice(-4)} (role: service_role)` });
-    else if (role === "anon") publicKeys.push({ kind: "supabase-anon", file });
-  }
-  if (/\bpk_live_[0-9A-Za-z]{24,}/.test(text)) publicKeys.push({ kind: "stripe-publishable", file });
-  if (/\bsb_publishable_[0-9A-Za-z_-]{20,}/.test(text)) publicKeys.push({ kind: "supabase-publishable", file });
-  return { leaks, publicKeys };
 }
 
 const shortPath = (url: string, host: string) => { const parsed = new URL(url); return parsed.hostname === host ? parsed.pathname : url; };

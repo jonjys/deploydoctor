@@ -10,6 +10,8 @@ export async function SiteFooter() {
   const sv = lang === "sv";
   const product = [
     { href: "/", label: t("nav.scan") },
+    { href: "/scan", label: sv ? "Skanna vad som helst" : "Scan anything" },
+    { href: "/bill-check", label: sv ? "Fakturakollen" : "Bill check" },
     { href: "/safe", label: sv ? "Kolla min app" : "Check my app" },
     { href: "/fix", label: sv ? "Fixa en build" : "Fix a build" },
     { href: "/diagnose", label: t("nav.diagnose") },

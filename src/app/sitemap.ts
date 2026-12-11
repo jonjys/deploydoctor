@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/refunds`, lastModified: "2026-11-06", changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/is-this-repo-safe`, lastModified: "2026-11-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/bill-check`, lastModified: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/scan`, lastModified: "2026-12-11", changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/safe`, lastModified: "2026-11-08", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/leak-check`, lastModified: "2026-11-05", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/launch-manual`, lastModified: "2026-11-04", changeFrequency: "monthly", priority: 0.9 },

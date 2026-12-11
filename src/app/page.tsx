@@ -55,6 +55,7 @@ export default async function Home() {
           </div>
           <Suspense fallback={null}><RepoForm privateAccess={allowsPrivate(plan?.plan)} /></Suspense>
           <p className={styles.scannerNote}>{sv ? "Läser koden utan att köra den. Resultat med bevis och förslag på nästa steg." : "Reads repository source without running it. Evidence and suggested next steps, not a deployment guarantee."}</p>
+          <p className={styles.scannerNote}><Link href="/scan">{sv ? "Inget repo? Klistra in vad som helst: en liveapp, en bygglogg, din .env →" : "Not a repo? Paste anything: a live app, a build log, your .env →"}</Link></p>
         </div>
         <div className={styles.trust}>
           <span>✓ {sv ? "Ingen kod körs vid repo skanning" : "No repository code executed"}</span>
@@ -73,8 +74,13 @@ export default async function Home() {
 
     <section className={styles.start} aria-label={sv ? "Andra sätt att börja" : "Other starting points"}>
       <div className={styles.paths}>
-        <Link href="/bill-check" className={`${styles.path} ${styles.pathWide}`}>
-          <span className={styles.step}>{sv ? "NYTT / DIN VERCEL-FAKTURA" : "NEW / YOUR VERCEL BILL"}</span>
+        <Link href="/scan" className={`${styles.path} ${styles.pathWide}`}>
+          <span className={styles.step}>{sv ? "NYTT / EN RUTA FÖR ALLT" : "NEW / ONE BOX FOR EVERYTHING"}</span>
+          <span className={styles.pathTitle}>{sv ? "Skanna vad som helst" : "Scan anything"} <span aria-hidden="true">↗</span></span>
+          <span className={styles.pathCopy}>{sv ? "Ett repo, en liveapp, en bygglogg, din .env eller next.config. Läckta nycklar, öppna databaser, fakturaläckor och trasiga builds i en och samma ruta. Kod skannas i din webbläsare och laddas aldrig upp." : "A repo, a live app, a build log, your .env or next.config. Leaked keys, open databases, bill leaks and broken builds, in one box. Code is scanned in your browser and never uploaded."}</span>
+        </Link>
+        <Link href="/bill-check" className={styles.path}>
+          <span className={styles.step}>{sv ? "DIN VERCEL-FAKTURA" : "YOUR VERCEL BILL"}</span>
           <span className={styles.pathTitle}>{sv ? "Kan främlingar driva upp din Vercel-faktura?" : "Can strangers run up your Vercel bill?"} <span aria-hidden="true">↗</span></span>
           <span className={styles.pathCopy}>{sv ? "Ett wildcard i next.config gör din bildoptimerare till en gratistjänst för hela internet. Klistra in din app och se på 10 sekunder." : "One wildcard in next.config turns your image optimizer into a free image service for the whole internet. Paste your app, know in 10 seconds."}</span>
         </Link>
