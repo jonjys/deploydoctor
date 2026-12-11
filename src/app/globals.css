@@ -1050,3 +1050,25 @@ html { scroll-padding-top: 92px; }
 @media (max-width: 420px) { .ob-footer-grid { grid-template-columns: 1fr; } }
 @media print { .ob-footer, .skip-link { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+
+/* Scan anything: one box, every check that fits. */
+.scan-anything { margin: 8px 0 28px; }
+.scan-input { display: block; width: 100%; min-height: 96px; padding: 16px 18px; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; resize: vertical; }
+.scan-input:focus { outline: 3px solid var(--acid); outline-offset: 2px; }
+.scan-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.scan-pill { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); overflow-wrap: anywhere; }
+.scan-pill.is-repo, .scan-pill.is-site, .scan-pill.is-log, .scan-pill.is-text { border-color: var(--ink); font-weight: 600; }
+.scan-consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 14px; }
+.scan-consent input { margin-top: 3px; }
+.scan-examples { margin: 10px 0 0; font-size: 14px; }
+.link-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.scan-results h2 { margin: 4px 0 14px; }
+.scan-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-bottom: 18px; }
+.scan-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-top: 6px solid var(--line); border-radius: 14px; background: var(--panel); min-width: 0; overflow-wrap: anywhere; }
+.scan-card > strong { font-size: 20px; line-height: 1.2; }
+.scan-card p { margin: 0; }
+.scan-card .cta-button { align-self: flex-start; margin-top: 8px; }
+.scan-card .safe-findings { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.scan-card.is-fail { border-top-color: #d23c2a; }
+.scan-card.is-warn { border-top-color: #e0a100; }
+.scan-card.is-pass { border-top-color: #2f9e44; }

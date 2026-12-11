@@ -4,7 +4,7 @@ import { LangSwitch } from "@/components/lang";
 import { getT } from "@/lib/lang";
 import styles from "./site-nav.module.css";
 
-export type NavPage = "safe" | "scan" | "diagnose" | "fix" | "rescue" | "pricing" | "guides" | "ci" | "account" | "stats";
+export type NavPage = "safe" | "scan" | "scan-anything" | "diagnose" | "fix" | "rescue" | "pricing" | "guides" | "ci" | "account" | "stats";
 
 export function PulseMark() {
   return <span className="logo-mark" aria-hidden="true"><span /><span /></span>;
@@ -16,6 +16,7 @@ export async function SiteNav({ current, note }: { current?: NavPage; note?: Rea
   const sv = lang === "sv";
   const primary = [
     { href: "/", label: t("nav.scan"), page: "scan" },
+    { href: "/scan", label: lang === "sv" ? "Skanna vad som helst" : "Scan anything", page: "scan-anything" },
     { href: "/safe", label: lang === "sv" ? "Kolla min app" : "Check my app", page: "safe" },
     { href: "/fix", label: lang === "sv" ? "Fixa en build" : "Fix a build", page: "fix" },
     { href: "/pricing", label: t("nav.pricing"), page: "pricing" },

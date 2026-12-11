@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { LOG_HANDOFF_KEY } from "@/lib/scan-anything";
 import { useT } from "@/components/lang";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
@@ -26,8 +27,14 @@ export function DiagnoseForm({ hasPass = false }: { hasPass?: boolean }) {
   // Back from Stripe: show the diagnosis again, or the log the paywall stopped, instead of an empty form.
   useEffect(() => {
     const saved = loadDiagnosis();
-    if (!saved) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the saved diagnosis only exists in this browser tab
+    if (!saved) {
+      // A log pasted into "Scan anything" waits in this tab: fill the box, send nothing until the visitor submits.
+      let handed: string | null = null;
+      try { handed = sessionStorage.getItem(LOG_HANDOFF_KEY); sessionStorage.removeItem(LOG_HANDOFF_KEY); } catch { /* storage blocked */ }
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the handed-over log only exists in this browser tab
+      if (handed) setLog(handed.slice(-MAX));
+      return;
+    }
     setLog(saved.log); setResultId(saved.id); setResult(saved.diagnosis);
   }, []);
 
