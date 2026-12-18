@@ -2,6 +2,7 @@
 import { errorPages } from "./error-pages";
 import { consolidatedErrors } from "./seo-routes";
 import { seoGuides } from "./seo-guides";
+import { billGuides } from "./bill-guides";
 
 export type Guide = {
   slug: string;
@@ -11,6 +12,8 @@ export type Guide = {
   /** The report check this guide explains, used for the related-check line. */
   check: string;
   docs?: Array<{ label: string; url: string }>;
+  /** A live check on the reader's own site that answers the guide's question; replaces the repository-scan box. */
+  liveCheck?: { href: string; label: string; heading: string; body: string };
   sections: Array<{ heading: string; body: string[]; code?: string }>;
 };
 
@@ -289,6 +292,7 @@ const baseGuides: Guide[] = [
     ],
   },
   ...seoGuides,
+  ...billGuides,
 ];
 
 /** Consolidate the former short reference into its existing troubleshooting guide. */
