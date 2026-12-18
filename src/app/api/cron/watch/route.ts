@@ -33,7 +33,7 @@ export async function GET(request: Request) {
       const { owner, name } = parseGitHubRepoUrl(repoUrl);
       const repo = await githubRequest<{ private: boolean; pushed_at?: string | null }>(
         `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`, process.env.GITHUB_TOKEN);
-      if (repo.private) throw new GitHubApiError("DeployDoctor only scans public repositories.", 400, "gh.privateOnly");
+      if (repo.private) throw new GitHubApiError("Sitevakt only scans public repositories.", 400, "gh.privateOnly");
       const pushed = repo.pushed_at ? Date.parse(repo.pushed_at) : NaN;
       return Number.isFinite(pushed) ? pushed : null;
     },

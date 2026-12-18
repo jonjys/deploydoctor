@@ -4,7 +4,7 @@ import { LangSwitch } from "@/components/lang";
 import { getT } from "@/lib/lang";
 import styles from "./site-nav.module.css";
 
-export type NavPage = "safe" | "scan" | "scan-anything" | "diagnose" | "fix" | "rescue" | "pricing" | "guides" | "ci" | "account" | "stats";
+export type NavPage = "ceo" | "safe" | "scan" | "scan-anything" | "diagnose" | "fix" | "rescue" | "pricing" | "guides" | "ci" | "account" | "stats";
 
 export function PulseMark() {
   return <span className="logo-mark" aria-hidden="true"><span /><span /></span>;
@@ -16,6 +16,7 @@ export async function SiteNav({ current, note }: { current?: NavPage; note?: Rea
   const sv = lang === "sv";
   const primary = [
     { href: "/", label: t("nav.scan"), page: "scan" },
+    { href: "/ceo", label: lang === "sv" ? "För vd:n" : "For CEOs", page: "ceo" },
     { href: "/scan", label: lang === "sv" ? "Skanna vad som helst" : "Scan anything", page: "scan-anything" },
     { href: "/safe", label: lang === "sv" ? "Kolla min app" : "Check my app", page: "safe" },
     { href: "/fix", label: lang === "sv" ? "Fixa en build" : "Fix a build", page: "fix" },
@@ -38,7 +39,7 @@ export async function SiteNav({ current, note }: { current?: NavPage; note?: Rea
   </>;
   const moreItems = <>{secondary.filter(item => item.href !== "/account").map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</>;
   return <nav className={styles.bar} aria-label={lang === "sv" ? "Huvudnavigation" : "Primary navigation"}>
-    <Link className={styles.brand} href="/" aria-label="DeployDoctor home"><PulseMark /><span>DeployDoctor</span></Link>
+    <Link className={styles.brand} href="/" aria-label="Sitevakt home"><PulseMark /><span>Sitevakt</span></Link>
     <div className={styles.desktop} aria-label="Main destinations">{navItems}
       <details className={styles.more}><summary>{lang === "sv" ? "Mer" : "More"} <span aria-hidden="true">⌄</span></summary><div className={styles.dropdown}>{moreItems}</div></details>
     </div>

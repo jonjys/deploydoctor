@@ -63,7 +63,7 @@ export function planDeployFixes(snapshot: RepositorySnapshot): DeployPlan {
   fixSupabaseLocalhost(working, snapshot, fixes, notes);
 
   if (notes.length && ![...working.keys()].some((file) => working.get(file) !== original.get(file)) && !working.has("deploydoctor-fix.md")) {
-    working.set("deploydoctor-fix.md", `DeployDoctor fix\n\nThese steps are instructions. They do not change the build by themselves.\n\n${notes.map((note) => `- ${note}`).join("\n")}\n`);
+    working.set("deploydoctor-fix.md", `Sitevakt fix\n\nThese steps are instructions. They do not change the build by themselves.\n\n${notes.map((note) => `- ${note}`).join("\n")}\n`);
     fixes.push({ id: "instructions", label: "instructions", file: "deploydoctor-fix.md", summary: "Dashboard steps are written in deploydoctor-fix.md. They are not a code change." });
   }
 

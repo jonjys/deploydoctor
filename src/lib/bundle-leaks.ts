@@ -77,7 +77,7 @@ export async function fetchPublic(start: URL, limit: number, fetcher: Fetcher, r
   let url = start;
   for (let hop = 0; hop <= LIMITS.hops; hop++) {
     await resolve(url.hostname);
-    const response = await fetcher(url.toString(), { redirect: "manual", signal: AbortSignal.timeout(LIMITS.timeoutMs), headers: { "user-agent": "DeployDoctor-LeakCheck/1.0 (+https://deploydoctor.nyttolabs.com/leak-check)", accept: "text/html,application/javascript,*/*;q=0.5" } });
+    const response = await fetcher(url.toString(), { redirect: "manual", signal: AbortSignal.timeout(LIMITS.timeoutMs), headers: { "user-agent": "Sitevakt-LeakCheck/1.0 (+https://deploydoctor.nyttolabs.com/leak-check)", accept: "text/html,application/javascript,*/*;q=0.5" } });
     if (response.status >= 300 && response.status < 400) {
       const location = response.headers.get("location");
       await response.body?.cancel().catch(() => undefined);

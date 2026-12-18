@@ -197,7 +197,7 @@ test("review findings reach Launch Readiness and copied fixes as review items, n
   assert.ok(results.checks.find(c => c.id === "production-safety")!.evaluatedRules!.includes("stripe-idempotency-race"));
 });
 
-/** DeployDoctor's own billing webhook: route → handleBillingEvent → rpc("apply_billing_event") → plpgsql claim on stripe_events. */
+/** Sitevakt's own billing webhook: route → handleBillingEvent → rpc("apply_billing_event") → plpgsql claim on stripe_events. */
 function repoSnapshot(skip: (file: string) => boolean = () => false): RepositorySnapshot {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const files: string[] = [];
@@ -209,7 +209,7 @@ function repoSnapshot(skip: (file: string) => boolean = () => false): Repository
     entries: files.map(p => ({ path: p, type: "blob" as const })), sourceFilesFound: files.length, sourceFilesRead: read.length, partial: read.length < files.length };
 }
 
-test("DeployDoctor's own webhook is followed through its helper into the SQL function claim", () => {
+test("Sitevakt's own webhook is followed through its helper into the SQL function claim", () => {
   const own = (snapshot: RepositorySnapshot) => checkProductionSafety(snapshot).findings?.filter(f => RULES.has(f.ruleId!)) ?? [];
   assert.deepEqual(own(repoSnapshot()), []);
   const [unread] = own(repoSnapshot(file => file.startsWith("supabase/migrations/")));

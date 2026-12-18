@@ -1,6 +1,6 @@
 /** Deterministic, dependency-free test scaffold. It never contains pasted customer source or credentials. */
 export function webhookContract() {
-  return `// DeployDoctor webhook contract. Adapt to an ISOLATED local/test database only.
+  return `// Sitevakt webhook contract. Adapt to an ISOLATED local/test database only.
 // No Stripe SDK, signing secrets, production requests or real payments are used by this file.
 // This is NOT a test of raw-body signature verification or a complete Stripe event fixture.
 // Implement the adapter below before running. Missing setup fails instead of passing/skipping.

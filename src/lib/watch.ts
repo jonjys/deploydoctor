@@ -113,7 +113,7 @@ function problemsOf(results: ReportResults): Map<string, NewFinding> {
 /**
  * Red or yellow findings in the new report that the previous one did not have, by check id, file and problem.
  * A failing check without findings is new when it was green before or went from yellow to red. Checks the
- * previous report did not run are skipped, so a check DeployDoctor adds later never reads as a new break.
+ * previous report did not run are skipped, so a check Sitevakt adds later never reads as a new break.
  */
 export function newFindings(previous: ReportResults, next: ReportResults): NewFinding[] {
   const before = problemsOf(previous);

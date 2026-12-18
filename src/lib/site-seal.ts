@@ -1,5 +1,5 @@
 /**
- * "Security checked by DeployDoctor": a public seal a site owner can show, backed by their own verified check.
+ * "Security checked by Sitevakt": a public seal a site owner can show, backed by their own verified check.
  * Only a verified owner's check can create or change it, and it says nothing about what failed: a stranger
  * looking at another site's badge learns "checked on <date>" or "no current check", never a finding.
  */
@@ -61,5 +61,5 @@ export function sealBadge(seal: SiteSeal | null, now = new Date()): { right: str
 
 /** The HTML a site owner pastes into their footer. */
 export function sealSnippet(host: string, site: string): string {
-  return `<a href="${site}/safe/${host}" target="_blank" rel="noopener"><img src="${site}/badge/site/${host}.svg" alt="Security checked by DeployDoctor" height="20"></a>`;
+  return `<a href="${site}/safe/${host}" target="_blank" rel="noopener"><img src="${site}/badge/site/${host}.svg" alt="Security checked by Sitevakt" height="20"></a>`;
 }

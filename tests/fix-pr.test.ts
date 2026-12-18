@@ -116,7 +116,7 @@ test("the launch counter stops at 50 and a failed build is the refund, not a pen
   assert.deepEqual(claimPromoSlot(claimed), { granted: false, claimed: 50, cap: 50 });
 });
 
-test("only Vercel's status on DeployDoctor's own fix commit decides a refund", () => {
+test("only Vercel's status on Sitevakt's own fix commit decides a refund", () => {
   // Vercel reports deployments as commit statuses; other checks (the buyer's CI, comment bots) never count.
   assert.equal(vercelOutcome([]), "pending");
   assert.equal(vercelOutcome([{ context: "ci/test", state: "failure" }]), "pending");

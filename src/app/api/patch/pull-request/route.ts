@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const api: GitRequest = async <T,>(path: string, method: "GET" | "POST" = "GET", body?: unknown): Promise<T> => {
       // Only service-built repository API paths. Never accept a URL from the browser or follow a redirect with a token.
       const response = await fetch(`https://api.github.com${path}`, { method, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10_000),
-        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "DeployDoctor", Authorization: `Bearer ${githubToken}`, "Content-Type": "application/json" },
+        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Sitevakt", Authorization: `Bearer ${githubToken}`, "Content-Type": "application/json" },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
       if (!response.ok) throw new PullRequestApiError(response.status);
       return JSON.parse(await boundedBody(response, 6_000_000)) as T;

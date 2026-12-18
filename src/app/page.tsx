@@ -17,13 +17,13 @@ import { getT } from "@/lib/lang";
 import { fixPullRequestsEnabled } from "@/lib/fix-pr/github-app";
 import styles from "./home-refresh.module.css";
 
-/** Who runs DeployDoctor and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
+/** Who runs Sitevakt and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const SCHEMA = { "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": "https://nyttolabs.com/#org", name: "Nytto Labs", url: "https://nyttolabs.com", email: "support@nyttolabs.com",
     address: { "@type": "PostalAddress", addressLocality: "Tullinge", addressCountry: "SE" } },
-  { "@type": "SoftwareApplication", name: "DeployDoctor", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
+  { "@type": "SoftwareApplication", name: "Sitevakt", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
     description: "Scans GitHub repositories for common Vercel deployment risks in imports, environment variables, dependencies and build configuration. Source code is read without being executed.",
     publisher: { "@id": "https://nyttolabs.com/#org" }, isPartOf: { "@type": "WebSite", name: "Nytto Labs", url: "https://www.nyttolabs.com/" },
     offers: [

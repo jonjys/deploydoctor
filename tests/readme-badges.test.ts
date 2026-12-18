@@ -14,7 +14,7 @@ const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.ur
 const site = "https://deploydoctor.nyttolabs.com";
 const id = "4e515536-d2b3-474f-884e-b4498baa878f";
 
-test("GET /badge.svg is the Scan with DeployDoctor button: one SVG for everyone, cached for a day, no database", async () => {
+test("GET /badge.svg is the Scan with Sitevakt button: one SVG for everyone, cached for a day, no database", async () => {
   const response = GET();
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), "image/svg+xml; charset=utf-8");
@@ -23,10 +23,10 @@ test("GET /badge.svg is the Scan with DeployDoctor button: one SVG for everyone,
   assert.ok(Number(/max-age=(\d+)/.exec(cache)?.[1]) >= 86_400, cache);
   assert.ok(Number(/s-maxage=(\d+)/.exec(cache)?.[1]) >= 86_400, cache);
   const svg = await response.text();
-  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="20" role="img" aria-label="Scan with DeployDoctor">/);
-  assert.match(svg, /<title>Scan with DeployDoctor<\/title>/);
+  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="20" role="img" aria-label="Scan with Sitevakt">/);
+  assert.match(svg, /<title>Scan with Sitevakt<\/title>/);
   assert.match(svg, />Scan with<\/text>/);
-  assert.match(svg, />DeployDoctor<\/text>/);
+  assert.match(svg, />Sitevakt<\/text>/);
   assert.match(svg, new RegExp(`fill="${BADGE_COLORS.neutral}"`));
   assert.match(svg, new RegExp(`fill="${BADGE_INK}"`));
   // The same bytes on every call: the route reads no report, no database and nothing from the request.
@@ -38,25 +38,25 @@ test("GET /badge.svg is the Scan with DeployDoctor button: one SVG for everyone,
   assert.equal(repoFromPath(["badge.svg", "x"]), null);
 });
 
-test("the report badge keeps its look: DeployDoctor on ink, the headline on the status color, text escaped", () => {
-  const svg = badgeSvg({ left: "DeployDoctor", right: "Ready to deploy", color: BADGE_COLORS.green });
-  assert.match(svg, /aria-label="DeployDoctor: Ready to deploy"/);
-  assert.match(svg, /<title>DeployDoctor: Ready to deploy<\/title>/);
+test("the report badge keeps its look: Sitevakt on ink, the headline on the status color, text escaped", () => {
+  const svg = badgeSvg({ left: "Sitevakt", right: "Ready to deploy", color: BADGE_COLORS.green });
+  assert.match(svg, /aria-label="Sitevakt: Ready to deploy"/);
+  assert.match(svg, /<title>Sitevakt: Ready to deploy<\/title>/);
   assert.match(svg, new RegExp(`<rect width="\\d+" height="20" fill="${BADGE_INK}"/>`));
   assert.match(svg, new RegExp(`<rect x="\\d+" width="\\d+" height="20" fill="${BADGE_COLORS.green}"/>`));
   assert.match(badgeSvg({ left: "a<b", right: "c&d \"e\"", color: "#000" }), /a&lt;b[\s\S]*c&amp;d &quot;e&quot;/);
-  assert.match(read("src/app/r/[id]/badge/route.ts"), /badgeSvg\(\{ left: "DeployDoctor", right: status, color \}\)/);
+  assert.match(read("src/app/r/[id]/badge/route.ts"), /badgeSvg\(\{ left: "Sitevakt", right: status, color \}\)/);
 });
 
 test("a public report offers both README snippets: its own badge and, below it, the scan button of its repository", () => {
-  const button = `[![Scan with DeployDoctor](${site}/badge.svg)](${site}/acme/shop)`;
+  const button = `[![Scan with Sitevakt](${site}/badge.svg)](${site}/acme/shop)`;
   assert.equal(scanButtonMarkdown("acme", "shop"), button);
-  assert.equal(reportBadgeMarkdown(id), `[![DeployDoctor](${site}/r/${id}/badge)](${site}/r/${id})`);
+  assert.equal(reportBadgeMarkdown(id), `[![Sitevakt](${site}/r/${id}/badge)](${site}/r/${id})`);
   const html = renderToStaticMarkup(createElement(ReadmeBadges, { id, owner: "acme", name: "shop", overall: "Ready to deploy", lang: "en" }));
   assert.ok(html.includes(`<code>${button}</code>`), html);
   assert.ok(html.includes(`<code>${reportBadgeMarkdown(id)}</code>`), html);
-  assert.ok(html.includes('<img src="/badge.svg" alt="Scan with DeployDoctor" height="20"/>'), html);
-  assert.ok(html.includes(`<img src="/r/${id}/badge" alt="DeployDoctor: Ready to deploy" height="20"/>`), html);
+  assert.ok(html.includes('<img src="/badge.svg" alt="Scan with Sitevakt" height="20"/>'), html);
+  assert.ok(html.includes(`<img src="/r/${id}/badge" alt="Sitevakt: Ready to deploy" height="20"/>`), html);
   assert.ok(html.indexOf('id="badge-heading"') < html.indexOf('id="scan-button-heading"'), "the badge comes first");
   assert.match(html, /Scan button for your README/);
   assert.match(html, /For templates and starters\. The link points at this repository, so someone who forks it changes the owner\/repo in the link to scan their own copy before the first deploy\./);
@@ -87,7 +87,7 @@ test("the scan button copy exists in both languages without dashes or quotation 
   assert.match(messages.en["report.scanButtonBody"], /someone who forks it changes the owner\/repo in the link to scan their own copy/);
   assert.match(messages.sv["report.scanButtonBody"], /den som forkar byter owner\/repo i länken för att skanna sin egen kopia/);
   const ci = read("src/app/ci/page.tsx");
-  assert.match(ci, /<p>Maintaining a template or starter\? Every public report also offers a Scan with DeployDoctor button for its README\. Forks keep the README text, so a fork changes the owner\/repo in the link to scan its own copy before the first deploy\.<\/p>/);
+  assert.match(ci, /<p>Maintaining a template or starter\? Every public report also offers a Scan with Sitevakt button for its README\. Forks keep the README text, so a fork changes the owner\/repo in the link to scan its own copy before the first deploy\.<\/p>/);
   assert.doesNotMatch(ci, /so people who fork it can check their copy/);
 });
 
@@ -95,14 +95,14 @@ test("a repository whose owner is a reserved first path segment still gets a wor
   // GitHub allows logins such as r, ci and stats, but the instant link route sends those paths to the not-found page.
   for (const owner of ["r", "ci", "stats", "watch", "patch", "social", "api"]) {
     assert.equal(repoFromPath([owner, "demo"]), null, owner);
-    assert.equal(scanButtonMarkdown(owner, "demo"), `[![Scan with DeployDoctor](${site}/badge.svg)](${site}/?repo=${owner}/demo)`, owner);
+    assert.equal(scanButtonMarkdown(owner, "demo"), `[![Scan with Sitevakt](${site}/badge.svg)](${site}/?repo=${owner}/demo)`, owner);
     // The home page starts the scan from ?repo= on arrival, the way the rescan link on the report page does.
     assert.equal(repoUrlFromParam(`${owner}/demo`), `https://github.com/${owner}/demo`, owner);
   }
   const html = renderToStaticMarkup(createElement(ReadmeBadges, { id, owner: "stats", name: "demo", overall: "Ready to deploy", lang: "en" }));
-  assert.ok(html.includes(`<code>[![Scan with DeployDoctor](${site}/badge.svg)](${site}/?repo=stats/demo)</code>`), html);
+  assert.ok(html.includes(`<code>[![Scan with Sitevakt](${site}/badge.svg)](${site}/?repo=stats/demo)</code>`), html);
   assert.ok(!html.includes(`](${site}/stats/demo)`), "no dead instant link");
   assert.ok(html.includes(`<code>${reportBadgeMarkdown(id)}</code>`), html);
   // An ordinary owner keeps the short instant link.
-  assert.equal(scanButtonMarkdown("vercel", "commerce"), `[![Scan with DeployDoctor](${site}/badge.svg)](${site}/vercel/commerce)`);
+  assert.equal(scanButtonMarkdown("vercel", "commerce"), `[![Scan with Sitevakt](${site}/badge.svg)](${site}/vercel/commerce)`);
 });

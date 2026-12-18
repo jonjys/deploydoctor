@@ -7,7 +7,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ hos
   const { host: segment } = await params;
   const host = segment.endsWith(".svg") ? sealHost(segment.slice(0, -4)) : null;
   const headers = { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff" };
-  if (!host) return new Response(badgeSvg({ left: "DeployDoctor security", right: "invalid site", color: BADGE_COLORS.neutral }), { status: 404, headers });
+  if (!host) return new Response(badgeSvg({ left: "Sitevakt security", right: "invalid site", color: BADGE_COLORS.neutral }), { status: 404, headers });
   const { right, color } = sealBadge(await cachedSiteSeal(host));
-  return new Response(badgeSvg({ left: "DeployDoctor security", right, color: BADGE_COLORS[color] }), { headers });
+  return new Response(badgeSvg({ left: "Sitevakt security", right, color: BADGE_COLORS[color] }), { headers });
 }

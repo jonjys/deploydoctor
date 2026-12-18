@@ -14,7 +14,7 @@ const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" 
 
 /** Free and unsaved: secrets are masked in the result, and nothing about the site is stored. */
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return Response.json({ error: "Open the site check from DeployDoctor." }, { status: 403, headers });
+  if (!sameOrigin(request)) return Response.json({ error: "Open the site check from Sitevakt." }, { status: 403, headers });
   let lease: string | null = null;
   try {
     const parsed = z.object({ url: z.string().min(4).max(300) }).safeParse(JSON.parse(await boundedBody(request, 1000)));

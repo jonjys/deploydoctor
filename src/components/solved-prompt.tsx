@@ -19,7 +19,7 @@ function write(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not stored, still works */ }
 }
 
-/** Did DeployDoctor solve it? Shown under a report and under a diagnosis; answering again replaces the answer. */
+/** Did Sitevakt solve it? Shown under a report and under a diagnosis; answering again replaces the answer. */
 export function SolvedPrompt({ kind, target, repo }: { kind: Kind; target: string; repo?: string }) {
   const t = useT();
   const [answer, setAnswer] = useState<boolean | null>(null);

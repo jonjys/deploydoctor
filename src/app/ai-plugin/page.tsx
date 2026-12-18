@@ -6,28 +6,28 @@ import { SITE_URL } from "@/lib/site";
 import { plans } from "@/lib/plans";
 
 export const metadata: Metadata = pageMeta({
-  title: "DeployDoctor MCP plugin — source-backed deployment checks",
+  title: "Sitevakt MCP plugin — source-backed deployment checks",
   description: "Paste a build log in your AI chat: investigate missing modules, npm ERESOLVE and hydration mismatches with official docs and verification steps. Public repo scans also available.",
   path: "/ai-plugin",
 });
 export default function PluginPage() {
   const endpoint = `${SITE_URL}/api/mcp`;
-  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "DeployDoctor",
+  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Sitevakt",
     applicationCategory: "DeveloperApplication", operatingSystem: "Web", url: `${SITE_URL}/ai-plugin`,
     description: "Static deployment checks for public GitHub repositories. No code execution.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "One free scan per day per source IP." } };
   return <main className="site-shell"><SiteNav /><article className="plugin-guide">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <p className="section-kicker">DeployDoctor · MCP plugin</p>
+    <p className="section-kicker">Sitevakt · MCP plugin</p>
     <h1>Stop guessing at the next build fix.</h1>
-    <p>Paste a sanitized error log. DeployDoctor recognizes supported error signatures, tells your assistant what context to inspect, and gives you a way to verify the next change. You can also check a public GitHub repository and save a shareable report.</p>
+    <p>Paste a sanitized error log. Sitevakt recognizes supported error signatures, tells your assistant what context to inspect, and gives you a way to verify the next change. You can also check a public GitHub repository and save a shareable report.</p>
     <h2>Connect your assistant</h2>
     <p>Add this remote Streamable HTTP MCP server in a compatible client. No API key required. Custom-server availability depends on your client and account.</p>
     <pre><code>{endpoint}</code></pre>
     <pre><code>{JSON.stringify({ mcpServers: { deploydoctor: { url: endpoint } } }, null, 2)}</code></pre>
     <p><a href="https://github.com/jonjys/deploydoctor/tree/master/plugins/deploydoctor">Plugin package and documentation</a>. Direct installation is available; no directory listing or endorsement is claimed.</p>
     <h2>When to use it</h2>
-    <ul><li>“AI keeps changing my code, but the same build error returns. Triage this sanitized log.”</li><li>“My public Next.js repository fails to deploy on Vercel. Check it.”</li><li>“It works on my Mac but imports fail on Linux. Find case mismatches.”</li><li>“Find undeclared packages and environment variables missing from .env.example.”</li><li>“Explain this saved DeployDoctor report without running another scan.”</li></ul>
+    <ul><li>“AI keeps changing my code, but the same build error returns. Triage this sanitized log.”</li><li>“My public Next.js repository fails to deploy on Vercel. Check it.”</li><li>“It works on my Mac but imports fail on Linux. Find case mismatches.”</li><li>“Find undeclared packages and environment variables missing from .env.example.”</li><li>“Explain this saved Sitevakt report without running another scan.”</li></ul>
     <h2>What the tools do</h2>
     <dl><dt><code>diagnose_build_log</code></dt><dd>Pattern-based triage for module resolution, npm peer conflicts and React hydration errors. Returns line numbers, possible causes, context needed, verification steps and official docs. Does not fetch a repository or spend scan quota.</dd><dt><code>scan_public_repository</code></dt><dd>Static checks and a saved public report. Supported source and configuration checks for Cloudflare, Netlify, Vercel, Fly.io, Render and containers, with language-specific coverage and explicit limits.</dd><dt><code>get_public_report</code></dt><dd>Read saved findings, file/line evidence and suggested fixes without another scan.</dd><dt><code>check_live_site</code></dt><dd>Reads a live https site like a visitor: leaked secret keys in its JavaScript (masked), privacy, terms, returns and contact pages, the footer VAT number in VIES, AI-crawler blocks and schema.org data. Saves nothing; rate limited.</dd><dt><code>get_deploydoctor_plans</code></dt><dd>Read website prices; no payment action.</dd></dl>
     <p><Link href="/platforms">See exact platform and language coverage →</Link></p>

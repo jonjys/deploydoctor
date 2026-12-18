@@ -20,7 +20,7 @@ export function patchCheckoutParams(token: string, secret: string, origin: strin
     locale: lang,
     expires_at: quote.expiresAt,
     line_items: [{ quantity: 1, price_data: { currency: PATCH_CURRENCY, unit_amount: PATCH_AMOUNT, product_data: {
-      name: sv ? "DeployDoctor: verifierad importpatch" : "DeployDoctor: verified import patch",
+      name: sv ? "Sitevakt: verifierad importpatch" : "Sitevakt: verified import patch",
       description: sv
         ? `En färdig git-patch som rättar ${quote.fixes} import${quote.fixes === 1 ? "" : "er"} med fel versaler. Du granskar och applicerar den själv.`
         : `A ready git patch that fixes ${quote.fixes} import${quote.fixes === 1 ? "" : "s"} with the wrong letter case. You review and apply it yourself.`,

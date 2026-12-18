@@ -17,7 +17,7 @@ const SITE = "https://deploydoctor.nyttolabs.com";
 export function RepoSafetyResult({ report, dependencies }: { report: RepoSafetyReport; dependencies?: DependencyReport | DependencyTeaser | null }) {
   const verdict = VERDICT[report.verdict];
   const page = `${SITE}/is-this-repo-safe/${report.repo}`;
-  const badge = `[![DeployDoctor safety](${SITE}/badge/safe/${report.repo}.svg)](${page})`;
+  const badge = `[![Sitevakt safety](${SITE}/badge/safe/${report.repo}.svg)](${page})`;
   const share = `https://x.com/intent/tweet?text=${encodeURIComponent(`Checked ${report.repo} before running it: ${report.headline.toLowerCase()}.\n\nCheck a GitHub repo before you download it:`)}&url=${encodeURIComponent(page)}`;
   return (
     <section className="safe-result" aria-live="polite">
@@ -44,7 +44,7 @@ export function RepoSafetyResult({ report, dependencies }: { report: RepoSafetyR
         <div className="safe-verify">
           <strong>Maintain this repo? Show it in your README</strong>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <p><img src={`/badge/safe/${report.repo}.svg`} alt="DeployDoctor safety badge" height={20} /></p>
+          <p><img src={`/badge/safe/${report.repo}.svg`} alt="Sitevakt safety badge" height={20} /></p>
           <p className="plugin-line">The badge shows the last check and its date, and links here so people can check again before they download.</p>
           <div className="action-buttons"><CopyTextButton text={badge} label="Copy badge markdown" copiedLabel="Copied" /></div>
         </div>

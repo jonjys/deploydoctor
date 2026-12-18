@@ -12,7 +12,7 @@ type Props = { params: Promise<{ owner: string; repo: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { owner, repo } = await params;
   if (!statusRepository(owner, repo)) return { title: "Repository status" };
-  return { title: `${owner}/${repo}: latest scan | DeployDoctor`, description: "Latest public scan, checked commit and findings. Static checks do not guarantee a successful deployment.",
+  return { title: `${owner}/${repo}: latest scan | Sitevakt`, description: "Latest public scan, checked commit and findings. Static checks do not guarantee a successful deployment.",
     alternates: { canonical: `/score/${owner}/${repo}` }, robots: { index: false, follow: true } };
 }
 
@@ -36,7 +36,7 @@ export default async function RepoScore({ params }: Props) {
       <p><Link className="cta-button" href={`/r/${report.id}`}>{sv ? "Öppna rapport och föreslagna fixar" : "Open report and suggested fixes"} →</Link></p>
       <section className="badge-section"><h2>{sv ? "Aktuell status i din README" : "Keep your README up to date"}</h2>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/badge/${owner}/${repo}.svg`} alt={`DeployDoctor: ${status.label}, ${status.date}, ${status.commit}`} height={20} />
+        <img src={`/badge/${owner}/${repo}.svg`} alt={`Sitevakt: ${status.label}, ${status.date}, ${status.commit}`} height={20} />
         <pre><code>{snippet}</code></pre><CopyTextButton text={snippet} label={sv ? "Kopiera markdown" : "Copy markdown"} copiedLabel={sv ? "Kopierat" : "Copied"} />
       </section>
     </> : <p>{sv ? "Ingen publik skanning finns ännu. Privata rapporter visas aldrig här." : "No public scan yet. Private reports never appear here."}</p>}

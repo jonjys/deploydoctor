@@ -34,7 +34,7 @@ test("Growth HQ shows n/a for a missing number and one kicker label", () => {
   assert.doesNotMatch(page, /[\u2013\u2014]/, "no dash placeholders or dashes in copy");
   assert.equal((page.match(/: "n\/a"\}/g) ?? []).length, 4, "four metric tiles fall back to n/a");
   assert.match(page, /n\/a is not zero/);
-  assert.match(page, /const KICKER = "PRIVATE • DEPLOYDOCTOR";/);
+  assert.match(page, /const KICKER = "PRIVATE • SITEVAKT";/);
   assert.equal((page.match(/className="section-kicker">\{KICKER\}<\/p>/g) ?? []).length, 2);
   assert.doesNotMatch(page, /NYTTOLABS/);
 });
