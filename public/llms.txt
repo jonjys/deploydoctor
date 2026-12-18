@@ -1,4 +1,4 @@
-# DeployDoctor
+# Sitevakt
 
 Static deployment checks for public GitHub repositories. Supported configuration checks for Cloudflare Workers/Pages, Netlify, Vercel, Fly.io, Render, Railway legacy configuration and Docker.
 JavaScript/TypeScript source rules; specific Rust/Cargo, Python and Go configuration rules. Other languages have limited inventory/secret checks; detection is not full language support.

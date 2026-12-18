@@ -68,7 +68,7 @@ export async function fixOrderBySession(sessionId: string): Promise<FixOrder | n
   return rows?.[0] ?? null;
 }
 
-/** Orders whose pull request head is this commit: DeployDoctor's own fix commit. */
+/** Orders whose pull request head is this commit: Sitevakt's own fix commit. */
 export async function fixOrdersByHeadSha(sha: string): Promise<FixOrder[]> {
   if (!/^[a-f0-9]{40}$/.test(sha)) return [];
   return await db<FixOrder[]>(query("fix_orders", { select: ORDER_FIELDS, head_sha: `eq.${sha}`, limit: "5" })) ?? [];

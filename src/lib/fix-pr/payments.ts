@@ -24,7 +24,7 @@ export function fixCheckoutParams(token: string, secret: string, origin: string,
     locale: lang,
     expires_at: quote.expiresAt,
     line_items: [{ quantity: 1, price_data: { currency: FIX_CURRENCY, unit_amount: FIX_AMOUNT, product_data: {
-      name: sv ? "DeployDoctor: fix som pull request" : "DeployDoctor: fix pull request",
+      name: sv ? "Sitevakt: fix som pull request" : "Sitevakt: fix pull request",
       description: sv
         ? "En pull request med den verifierade fixen. Återbetalas om Vercels bygge av fixen fallerar."
         : "A pull request with the verified fix. Refunded if Vercel's build of the fix fails.",

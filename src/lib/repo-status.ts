@@ -40,5 +40,5 @@ export function repoStatus(report: StoredReport | null, now = Date.now()) {
 }
 
 export function liveBadgeMarkdown(owner: string, name: string, site: string) {
-  return `[![DeployDoctor repo status](${site}/badge/${encodeURIComponent(owner)}/${encodeURIComponent(name)}.svg)](${site}/score/${encodeURIComponent(owner)}/${encodeURIComponent(name)})`;
+  return `[![Sitevakt repo status](${site}/badge/${encodeURIComponent(owner)}/${encodeURIComponent(name)}.svg)](${site}/score/${encodeURIComponent(owner)}/${encodeURIComponent(name)})`;
 }

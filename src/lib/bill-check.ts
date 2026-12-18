@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
  * resize and cache images from any address, and the owner pays for every new one (Vercel bills one transformation per
  * cache miss; a Hobby team gets HTTP 402 for every new image once the allowance is gone, its own images included).
  *
- * The check sends GET requests only: the homepage twice, and one /_next/image request for a 1x1 PNG that DeployDoctor
+ * The check sends GET requests only: the homepage twice, and one /_next/image request for a 1x1 PNG that Sitevakt
  * serves itself. No image of anyone else is fetched, nothing is written and nothing is stored.
  */
 
@@ -25,12 +25,12 @@ export type BillReport = {
 };
 export type BillDeps = { fetcher?: Fetcher; resolve?: Resolver; probeImage?: string };
 
-/** A 1x1 PNG on DeployDoctor's own domain: no site has a reason to allow this host, so only a wildcard lets it through. */
+/** A 1x1 PNG on Sitevakt's own domain: no site has a reason to allow this host, so only a wildcard lets it through. */
 export const PROBE_IMAGE = `${SITE_URL}/dd-probe.png`;
 // Widths from Next.js' default imageSizes and deviceSizes; a site with custom sizes refuses some, so a few are tried.
 const PROBE_WIDTHS = [640, 16, 1080] as const;
 const TIMEOUT = 8000;
-const UA = "DeployDoctor-BillCheck/1.0 (+https://deploydoctor.nyttolabs.com/bill-check)";
+const UA = "Sitevakt-BillCheck/1.0 (+https://deploydoctor.nyttolabs.com/bill-check)";
 
 type Probe = { kind: "open" | "quota" | "locked" | "absent" | "upstream" | "unknown"; status: number | null; cache: string | null };
 

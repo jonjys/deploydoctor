@@ -7,14 +7,14 @@ import { plans } from "@/lib/plans";
 import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "DeployDoctor in CI: fail a pull request before Vercel builds it",
+  title: "Sitevakt in CI: fail a pull request before Vercel builds it",
   description: "A GitHub Action that scans a pull request for the mistakes that break a Vercel deploy: case-sensitive imports, missing env variables, undeclared packages, Prisma and Edge runtime mistakes, annotated on the changed files. One free scan a day per public repository to try it, a pass scans every push.",
   alternates: { canonical: "/ci" },
-  twitter: { card: "summary_large_image", title: "Fail the pull request before Vercel builds it", images: ogImage("Fail the pull request before Vercel builds it", "DeployDoctor in CI: the checks that break a deploy, on a pull request.").twitter }, openGraph: { images: ogImage("Fail the pull request before Vercel builds it", "DeployDoctor in CI: the checks that break a deploy, on a pull request.").openGraph, type: "article", siteName: "DeployDoctor", url: "/ci", title: "DeployDoctor in CI: fail a pull request before Vercel builds it",
+  twitter: { card: "summary_large_image", title: "Fail the pull request before Vercel builds it", images: ogImage("Fail the pull request before Vercel builds it", "Sitevakt in CI: the checks that break a deploy, on a pull request.").twitter }, openGraph: { images: ogImage("Fail the pull request before Vercel builds it", "Sitevakt in CI: the checks that break a deploy, on a pull request.").openGraph, type: "article", siteName: "Sitevakt", url: "/ci", title: "Sitevakt in CI: fail a pull request before Vercel builds it",
     description: "Scan a pull request before Vercel builds it. One free scan a day per public repository to try it, a pass scans every push. Findings annotated on the changed files, a report link in the job summary." },
 };
 
-const WORKFLOW = `name: DeployDoctor
+const WORKFLOW = `name: Sitevakt
 on:
   pull_request:
 concurrency:
@@ -42,10 +42,10 @@ const CURL = `curl -s -X POST ${SITE_URL}/api/reports \\
   -d '{"repoUrl":"https://github.com/vercel/commerce","ref":"main"}'`;
 
 export default function CiPage() {
-  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "DeployDoctor GitHub Action",
+  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Sitevakt GitHub Action",
     applicationCategory: "DeveloperApplication", operatingSystem: "GitHub Actions", url: `${SITE_URL}/ci`,
     description: "Scans a pull request for the mistakes that break a Vercel deploy, before Vercel builds it.",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free on public repositories, 1 scan a day per repository. Unlimited and private repositories with any DeployDoctor pass." } };
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free on public repositories, 1 scan a day per repository. Unlimited and private repositories with any Sitevakt pass." } };
   return (
     <main className="site-shell">
       <SiteNav current="ci" />
@@ -62,14 +62,14 @@ export default function CiPage() {
           <h2>1. Add the workflow. Free on public repositories.</h2>
           <p>
             Save this as <code>.github/workflows/deploydoctor.yml</code>. No account, no token, no secret: the <code>id-token: write</code> permission lets
-            GitHub sign a short-lived proof of which repository is asking, and DeployDoctor only scans that repository. Each public repository gets
+            GitHub sign a short-lived proof of which repository is asking, and Sitevakt only scans that repository. Each public repository gets
             1 free scan a day; when it is used, the job warns and passes instead of blocking the pull request.
           </p>
           <pre><code>{WORKFLOW}</code></pre>
           <p className="ci-copy"><CopyTextButton text={WORKFLOW} label="Copy workflow" copiedLabel="Copied" /></p>
           <p>The workflow pins the PR Change Review release to an immutable commit. Existing workflows using an older version must update the Action reference and add <code>pull-requests: write</code> to get comments.</p>
           <p>Also listed on the <a href="https://github.com/marketplace/actions/deploydoctor">GitHub Marketplace</a>.</p>
-          <p>Maintaining a template or starter? Every public report also offers a Scan with DeployDoctor button for its README. Forks keep the README text, so a fork changes the owner/repo in the link to scan its own copy before the first deploy.</p>
+          <p>Maintaining a template or starter? Every public report also offers a Scan with Sitevakt button for its README. Forks keep the README text, so a fork changes the owner/repo in the link to scan its own copy before the first deploy.</p>
         </section>
 
         <section>

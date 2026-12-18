@@ -34,7 +34,7 @@ export function githubApi(token: string): GitRequest {
     const response = await fetch(`https://api.github.com${path}`, {
       method, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(12_000),
       headers: {
-        Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "DeployDoctor",
+        Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Sitevakt",
         Authorization: `Bearer ${token}`, "Content-Type": "application/json",
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -51,7 +51,7 @@ export async function installationAccessToken(installationId: number): Promise<s
     method: "POST", cache: "no-store", signal: AbortSignal.timeout(12_000),
     headers: {
       Authorization: `Bearer ${githubAppJwt(app.appId, app.privateKey)}`, Accept: "application/vnd.github+json",
-      "User-Agent": "DeployDoctor", "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "Sitevakt", "X-GitHub-Api-Version": "2022-11-28",
     },
   });
   if (!response.ok) throw new Error("GitHub installation token was refused.");

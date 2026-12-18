@@ -29,9 +29,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ acti
     return json({ configured: !!app, paid, connected: !!connection, login: connection?.login ?? null, expiresAt: connection?.expiresAt ?? null,
       installUrl: paid && app ? "/api/github/install" : null });
   }
-  if (!paid || !customer || !plan) return json({ error: "An active DeployDoctor pass is required to connect private repositories.", paywall: true }, 402);
+  if (!paid || !customer || !plan) return json({ error: "An active Sitevakt pass is required to connect private repositories.", paywall: true }, 402);
   const app = await githubApp();
-  if (!app && action !== "repositories") return json({ error: "GitHub connection needs one-time activation by the DeployDoctor owner. No personal token is required after activation." }, 503);
+  if (!app && action !== "repositories") return json({ error: "GitHub connection needs one-time activation by the Sitevakt owner. No personal token is required after activation." }, 503);
   const search = new URL(request.url).searchParams;
   if (action === "connect" && app) {
     const repo = repoUrlFromParam(search.get("repo")) || "", state = nonce(), verifier = nonce();
@@ -76,7 +76,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ acti
     const repos = await githubJson("/user/repos?visibility=private&per_page=100&sort=pushed", connection.token);
     if (!Array.isArray(repos)) throw new Error("repos");
     return json({ repositories: repos.filter(r => r.private === true && typeof r.full_name === "string" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r.full_name)).slice(0, 100).map(r => ({ name: r.full_name })), limit: 100 });
-  } catch { return json({ error: "GitHub could not list repositories. Reconnect or check the repositories selected for DeployDoctor on GitHub.", needsGitHub: true }, 403); }
+  } catch { return json({ error: "GitHub could not list repositories. Reconnect or check the repositories selected for Sitevakt on GitHub.", needsGitHub: true }, 403); }
 }
 export async function POST(request: Request, { params }: { params: Promise<{ action: string }> }) {
   if (!sameOrigin(request)) return json({ error: "Forbidden." }, 403);

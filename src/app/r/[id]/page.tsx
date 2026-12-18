@@ -60,7 +60,7 @@ const partialReasonKeys = ["truncated_tree", "file_limit", "file_size", "time_li
 function issueMarkdown(title: string, explanation: string, evidence: string[], fix: string, link: string): string {
   const lines = [`## ${title}`, "", explanation, ""];
   if (evidence.length) lines.push("**Evidence**", "", ...evidence.map((item) => `- ${item}`), "");
-  lines.push("**Suggested fix**", "", fix, "", `Found by DeployDoctor: ${link}`);
+  lines.push("**Suggested fix**", "", fix, "", `Found by Sitevakt: ${link}`);
   return lines.join("\n");
 }
 
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promis
     title,
     description,
     robots: privateNoindex,
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/r/${id}`, title, description },
+    openGraph: { type: "article", siteName: "Sitevakt", url: `/r/${id}`, title, description },
     twitter: { card: "summary_large_image", title, description },
   };
 }

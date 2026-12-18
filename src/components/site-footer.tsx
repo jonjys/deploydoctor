@@ -10,6 +10,7 @@ export async function SiteFooter() {
   const sv = lang === "sv";
   const product = [
     { href: "/", label: t("nav.scan") },
+    { href: "/ceo", label: sv ? "Rapport för vd:n" : "CEO brief" },
     { href: "/scan", label: sv ? "Skanna vad som helst" : "Scan anything" },
     { href: "/bill-check", label: sv ? "Fakturakollen" : "Bill check" },
     { href: "/safe", label: sv ? "Kolla min app" : "Check my app" },
@@ -29,11 +30,11 @@ export async function SiteFooter() {
     <div className="site-shell">
       <div className="ob-footer-grid">
         <div className="ob-footer-about">
-          <Link className="ob-footer-brand" href="/"><PulseMark /><span>DeployDoctor</span></Link>
-          <p>{sv ? "Av NyttoLabs · Läs mer om begränsningarna i varje rapport." : "By NyttoLabs · Each report explains its limitations."}</p>
+          <Link className="ob-footer-brand" href="/"><PulseMark /><span>Sitevakt</span></Link>
+          <p>{sv ? "Hette tidigare DeployDoctor. Av NyttoLabs · Läs mer om begränsningarna i varje rapport." : "Formerly DeployDoctor. By NyttoLabs · Each report explains its limitations."}</p>
         </div>
         <nav aria-label={sv ? "Produkt" : "Product"}>
-          <h2>DeployDoctor</h2>
+          <h2>Sitevakt</h2>
           <ul>{product.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
         </nav>
         <nav aria-label={sv ? "Resurser" : "Resources"}>

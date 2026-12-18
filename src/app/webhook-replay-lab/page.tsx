@@ -5,10 +5,10 @@ import { WebhookReviewForm } from "./webhook-review";
 import { ReplayLab } from "./replay-lab";
 import styles from "./replay-lab.module.css";
 
-const title = "Your webhook. Five failure cases. | DeployDoctor";
+const title = "Your webhook. Five failure cases. | Sitevakt";
 const description = "Review pasted Stripe webhook code with line evidence and download a regression-test scaffold. Explore retries and crash recovery in a free simulation.";
 export const metadata = {
-  title: "Stripe Webhook Code Review & Regression Tests | DeployDoctor",
+  title: "Stripe Webhook Code Review & Regression Tests | Sitevakt",
   description,
   alternates: { canonical: "/webhook-replay-lab" },
   openGraph: { title, description, url: "/webhook-replay-lab", type: "website", images: [{ url: "/webhook-replay-lab/opengraph-image", width: 1200, height: 630 }] },
@@ -27,7 +27,7 @@ export default function ReplayLabPage() {
     <WebhookReviewForm />
     <details className={styles.demo}><summary>Explore the original example: one payment, five deliveries</summary><ReplayLab /></details>
     <section className={styles.offer} aria-labelledby="next-step">
-      <div><p className="section-kicker">NOW LOOK AT YOUR OWN CODE</p><h2 id="next-step">What does your webhook actually do?</h2><p>DeployDoctor reviews visible GitHub source for payment and deployment risks, with evidence to inspect. One free public repo scan a day. Static analysis does not execute your checkout or prove fulfillment works.</p></div>
+      <div><p className="section-kicker">NOW LOOK AT YOUR OWN CODE</p><h2 id="next-step">What does your webhook actually do?</h2><p>Sitevakt reviews visible GitHub source for payment and deployment risks, with evidence to inspect. One free public repo scan a day. Static analysis does not execute your checkout or prove fulfillment works.</p></div>
       <div className={styles.actions}><Link className="cta-button" href="/?utm_source=replay-lab&utm_medium=tool#scan-repository">Scan your repo free →</Link><ScanCheckoutButton plan="day">Private repo? Get 24 hours · $2 →</ScanCheckoutButton><small>One-time payment. No renewal. Public and private scans; capacity and GitHub limits apply.</small><Link href="/pricing">See pass details</Link></div>
     </section>
     <section className={styles.notes} aria-labelledby="real-world">
@@ -35,7 +35,7 @@ export default function ReplayLabPage() {
       <p>Stripe can deliver an event more than once. A process-local event-ID guard can forget after a restart, or claim an event and crash before doing the work. Two distinct event IDs can also refer to the same purchase.</p>
       <p>The third handler models a database transaction that commits a unique purchase key and a database access grant together. Here, the key represents a Checkout Session ID for one access grant. Pick a business key that fits your fulfillment operation. All three examples are simulated in browser memory; restarting the worker only clears the middle example.</p>
       <p>A real integration still needs signature verification using the raw body, paid-status checks, concurrency and failure tests, and durable recovery. A database transaction cannot undo an external email or shipment: use an appropriate outbox and idempotent worker. This demo does not test your application, event ordering or delayed payment methods.</p>
-      <p>Read the primary sources: <a href="https://docs.stripe.com/webhooks#handle-duplicate-events">Stripe on duplicate events</a>{" · "}<a href="https://docs.stripe.com/events/manage-webhook-endpoints#process-undelivered-events">Recovery and retries</a>{" · "}<Link href="/launch-readiness">DeployDoctor launch checks</Link>.</p>
+      <p>Read the primary sources: <a href="https://docs.stripe.com/webhooks#handle-duplicate-events">Stripe on duplicate events</a>{" · "}<a href="https://docs.stripe.com/events/manage-webhook-endpoints#process-undelivered-events">Recovery and retries</a>{" · "}<Link href="/launch-readiness">Sitevakt launch checks</Link>.</p>
     </section>
   </main>;
 }
