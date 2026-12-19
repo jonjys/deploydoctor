@@ -8,7 +8,7 @@ export async function CommunityReviews() {
   return <section className="community-panel" id="reviews" aria-labelledby="reviews-title">
     <div className="community-heading">
       <div><p className="section-kicker">{sv ? "Byggt med din feedback" : "Built with your feedback"}</p>
-        <h2 id="reviews-title">{sv ? "Hur funkade Sitevakt för dig?" : "How did Sitevakt work for you?"}</h2>
+        <h2 id="reviews-title">{sv ? "Hur funkade Guardnote för dig?" : "How did Guardnote work for you?"}</h2>
         <p>{sv ? "Berätta vad som hjälpte, vad vi missade eller vad du vill ha härnäst." : "Tell us what helped, what we missed, or what you want next."}</p></div>
       {summary && summary.count > 0 && summary.average !== null ? <div className="review-score">
         <strong>{summary.average.toLocaleString(sv ? "sv-SE" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}<small> / 5</small></strong>

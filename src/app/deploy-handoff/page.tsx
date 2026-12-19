@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-export const metadata: Metadata = pageMeta({ title:"Deploy Handoff — what must ship with your code? | Sitevakt", description:"Compare a GitHub pull request and get a commit-pinned manual deployment checklist for new environment references, migrations, hosting settings, build commands and endpoint changes.", path:"/deploy-handoff" });
+export const metadata: Metadata = pageMeta({ title:"Deploy Handoff — what must ship with your code? | Guardnote", description:"Compare a GitHub pull request and get a commit-pinned manual deployment checklist for new environment references, migrations, hosting settings, build commands and endpoint changes.", path:"/deploy-handoff" });
 export default function HandoffPage(){
  return <main className="site-shell"><SiteNav /><article className="guide">
   <p className="section-kicker">DEPLOY HANDOFF</p><h1>Your PR merged. Did the production setup move with it?</h1>
-  <p className="guide-lead">A code review can miss the work outside the code. Sitevakt compares the PR merge base and head, then turns supported deployment changes into a checklist you can hand to your teammate or coding assistant.</p>
+  <p className="guide-lead">A code review can miss the work outside the code. Guardnote compares the PR merge base and head, then turns supported deployment changes into a checklist you can hand to your teammate or coding assistant.</p>
   <Link href="/#scan-repository" className="cta-button">Paste your GitHub PR link →</Link>
   <h2>What the checklist covers</h2><ul>
    <li><strong>New environment references:</strong> review whether each name is required or optional and configure the target environment securely.</li>

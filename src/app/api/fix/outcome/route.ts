@@ -15,7 +15,7 @@ const noStore = { "Cache-Control": "no-store" };
 const SESSION = /^cs_(?:live|test)_[A-Za-z0-9]{10,200}$/;
 
 /**
- * "Build failed? Refund me": checks Vercel's status on Sitevakt's own fix commit and refunds a paid order once
+ * "Build failed? Refund me": checks Vercel's status on Guardnote's own fix commit and refunds a paid order once
  * when Vercel failed it. A pull request that could not be opened is refunded automatically when opening fails,
  * and by the daily reconcile job, so there is no self-service "not delivered" refund.
  */

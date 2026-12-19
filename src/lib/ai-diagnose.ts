@@ -28,7 +28,7 @@ export const DiagnosisSchema = z.object({
 export type Diagnosis = z.infer<typeof DiagnosisSchema>;
 
 // Frozen so it caches: nothing per-request belongs here.
-const SYSTEM = `You are Sitevakt's build log doctor. A developer pastes a failing build or deploy log, usually from Vercel and usually a Next.js app, and you explain the real cause and the smallest correct fix.
+const SYSTEM = `You are Guardnote's build log doctor. A developer pastes a failing build or deploy log, usually from Vercel and usually a Next.js app, and you explain the real cause and the smallest correct fix.
 
 How to work:
 - Find the first real error. Later errors are often consequences of it. Warnings are not the cause unless nothing else failed.
@@ -65,7 +65,7 @@ export async function diagnoseWithClaude(rawLog: string, lang: Lang): Promise<{ 
   let hints = "";
   try {
     const triage = diagnoseBuildLog(log);
-    if (triage.diagnoses.length) hints = `Known signatures matched by Sitevakt's rules: ${triage.diagnoses.map((d) => `${d.title} (log lines ${d.evidenceLineNumbers.join(", ")})`).join("; ")}.`;
+    if (triage.diagnoses.length) hints = `Known signatures matched by Guardnote's rules: ${triage.diagnoses.map((d) => `${d.title} (log lines ${d.evidenceLineNumbers.join(", ")})`).join("; ")}.`;
   } catch { /* hints are optional */ }
 
   const response = await anthropic().beta.messages.parse({

@@ -14,11 +14,11 @@ import { fixDiagnostics } from "@/lib/fix-pr/diagnostics";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Private Growth HQ | Sitevakt",
+  title: "Private Growth HQ | Guardnote",
   robots: { index: false, follow: false, noarchive: true },
 };
 
-const KICKER = "PRIVATE • SITEVAKT";
+const KICKER = "PRIVATE • GUARDNOTE";
 
 function num(value: number) { return value.toLocaleString("en-US"); }
 function money(currency: string, minorUnits: number) {
@@ -83,7 +83,7 @@ export default async function GrowthPage({
     <section id="growth-overview" className="growth-metrics" aria-label="Growth metrics">
       <article><span>Unique visitors</span><strong>{report.traffic ? num(report.traffic.visitors) : "n/a"}</strong><small>Vercel Web Analytics · {days} days</small></article>
       <article><span>Complete public scans</span><strong>{scans !== null ? num(scans) : "n/a"}</strong><small>Saved reports · {days} days · includes rescans</small></article>
-      <article><span>Paid checkouts</span><strong>{report.payments ? num(report.payments.paidCheckouts) : "n/a"}</strong><small>Sitevakt Stripe · {days} days{report.payments?.partial ? " · partial data" : ""}</small></article>
+      <article><span>Paid checkouts</span><strong>{report.payments ? num(report.payments.paidCheckouts) : "n/a"}</strong><small>Guardnote Stripe · {days} days{report.payments?.partial ? " · partial data" : ""}</small></article>
       <article><span>Gross paid checkout value</span><strong>{report.payments ? (report.payments.gross.length ? report.payments.gross.map(row => money(row.currency, row.minorUnits)).join(" + ") : "No sales") : "n/a"}</strong><small>Before refunds, fees and taxes</small></article>
     </section>
     <p className="growth-note">These totals are independent measurements, not an attributed conversion funnel. Private scans, partial scans and example reports are excluded from public scan counts. No attribution is inferred between a visitor, scan or payment.</p>
@@ -107,7 +107,7 @@ export default async function GrowthPage({
       <section className="growth-card">
         <h2>Gross paid checkouts</h2>
         {report.payments ? <>
-          {report.payments.gross.length ? report.payments.gross.map((row) => <p key={row.currency} className="growth-money">{money(row.currency, row.minorUnits)}</p>) : <p>No paid Sitevakt Checkout sessions in this period.</p>}
+          {report.payments.gross.length ? report.payments.gross.map((row) => <p key={row.currency} className="growth-money">{money(row.currency, row.minorUnits)}</p>) : <p>No paid Guardnote Checkout sessions in this period.</p>}
           <p className="growth-note">Paid Checkout amounts only; not net revenue. Excludes refunds, fees, tax adjustments, recurring invoices and payments from other Stripe apps. {report.payments.partial ? "Incomplete: pagination cap was reached." : ""}</p>
         </> : <p>Payments not available.</p>}
       </section>
@@ -129,10 +129,10 @@ export default async function GrowthPage({
     </details>
     <details id="growth-experiments" className="growth-card">
       <summary>Launch Campaign Performance</summary>
-      <p>Observed page traffic in the selected {days}-day window. These are Sitevakt visits, not merchant sales or Google organic clicks.</p>
+      <p>Observed page traffic in the selected {days}-day window. These are Guardnote visits, not merchant sales or Google organic clicks.</p>
       {report.traffic ? <ul>{report.traffic.pages.filter(page => page.path === "/launch-readiness" || page.path === "/diagnose" || page.path.startsWith("/guides/")).map(page => <li key={page.path}><Link href={page.path}>{page.path}</Link>: {num(page.visitors)} visitors · {num(page.pageviews)} pageviews</li>)}</ul> : <p>Launch page traffic: n/a. Analytics is unavailable.</p>}
       {report.traffic && !report.traffic.pages.some(page => page.path === "/launch-readiness") && <p>No launch-page row returned in the available analytics window. This does not establish zero visits.</p>}
-      <p>Launch CTA clicks and campaign-attributed reports: not measured. Paid checkout totals above are recorded for Sitevakt only and are not attributed to this campaign.</p>
+      <p>Launch CTA clicks and campaign-attributed reports: not measured. Paid checkout totals above are recorded for Guardnote only and are not attributed to this campaign.</p>
       <p className="growth-note">Use the existing 7/30-day selector to inspect each window. The simulator below is hypothetical gross revenue, never verified merchant revenue.</p>
     </details>
     <div id="growth-projections"><GrowthCalculator observedVisitors={report.traffic?.visitors ?? null} /></div>

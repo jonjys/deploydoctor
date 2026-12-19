@@ -88,7 +88,7 @@ export function createDeployServer(backend: DeployBackend, request: Request, bas
     } catch { return output({ error: "Scan temporarily unavailable. Do not repeatedly retry; no deployment result has been verified." }, true); }
   });
   server.registerTool("get_public_report", {
-    description: "Retrieve a saved PUBLIC Sitevakt report by UUID without spending another scan. Includes file/line findings and suggested fixes. Saved results reflect the scan date; partial scans have limitations. Private reports are never returned.",
+    description: "Retrieve a saved PUBLIC Guardnote report by UUID without spending another scan. Includes file/line findings and suggested fixes. Saved results reflect the scan date; partial scans have limitations. Private reports are never returned.",
     inputSchema: { reportId: z.string().uuid() },
     outputSchema: reportSchema,
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
@@ -124,7 +124,7 @@ export function createDeployServer(backend: DeployBackend, request: Request, bas
     } catch { return output({ error: "Site check temporarily unavailable. Do not repeatedly retry." }, true); }
   });
   server.registerTool("get_deploydoctor_plans", {
-    description: "Read current website scan-pass pricing when a user asks about Sitevakt prices or has used the free scan. Does not purchase, subscribe or charge. Paid browser sessions do not transfer to this unauthenticated MCP connection.",
+    description: "Read current website scan-pass pricing when a user asks about Guardnote prices or has used the free scan. Does not purchase, subscribe or charge. Paid browser sessions do not transfer to this unauthenticated MCP connection.",
     inputSchema: {},
     outputSchema: { freeScansPerDay: z.number(), currency: z.literal("USD"),
       websitePlans: z.array(z.object({ name: z.string(), price: z.string(), localPrice: z.string(), cadence: z.string() })),

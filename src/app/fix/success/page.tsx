@@ -3,7 +3,7 @@ import { FixSuccess } from "@/components/fix-success";
 import { SiteNav } from "@/components/site-nav";
 import { getT } from "@/lib/lang";
 
-export const metadata: Metadata = { title: "Fix pull request | Sitevakt", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Fix pull request | Guardnote", robots: { index: false, follow: false } };
 
 export default async function FixSuccessPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
   const { t } = await getT();

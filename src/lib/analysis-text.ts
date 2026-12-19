@@ -105,7 +105,7 @@ const en: AnalysisText = {
   partialMessage: (read, found, rateLimited) =>
     `We read ${read} of ${found} files; then ${rateLimited ? "GitHub stopped us (rate limit)" : "we reached a file, time or read limit"}.`,
   next: {
-    unreadable: "Sitevakt could not read a valid root package.json, so it could not confirm the Next.js entrypoint.",
+    unreadable: "Guardnote could not read a valid root package.json, so it could not confirm the Next.js entrypoint.",
     unreadableFix: "Commit a valid package.json at the repository root or point deployment tooling at the application root.",
     missingFolder: "Next.js is declared in package.json, but the repository has no app/, pages/, src/app/, or src/pages/ folder.",
     missingFolderFix: "Add an App Router app/ directory with a root layout and page, or restore the Pages Router pages/ directory before deploying.",
@@ -312,7 +312,7 @@ const sv: AnalysisText = {
   partialMessage: (read, found, rateLimited) =>
     `Vi läste ${read} av ${found} filer; sedan ${rateLimited ? "stoppade GitHub oss (rate limit)" : "nådde vi en fil-, tids- eller läsgräns"}.`,
   next: {
-    unreadable: "Sitevakt kunde inte läsa en giltig package.json i roten, så Next.js-startpunkten kunde inte bekräftas.",
+    unreadable: "Guardnote kunde inte läsa en giltig package.json i roten, så Next.js-startpunkten kunde inte bekräftas.",
     unreadableFix: "Committa en giltig package.json i repots rot, eller peka deploy-verktyget på applikationens rotmapp.",
     missingFolder: "Next.js finns i package.json, men repot saknar mapparna app/, pages/, src/app/ och src/pages/.",
     missingFolderFix: "Lägg till en App Router-mapp app/ med root layout och page, eller återställ Pages Router-mappen pages/ innan du deployar.",

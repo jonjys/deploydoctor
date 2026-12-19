@@ -34,7 +34,7 @@ export const seoGuides: Guide[] = [
         "heading": "Verify the fix",
         "body": [
           "Deploy the commit, open a nested URL in a new incognito tab, reload it, and check that the browser gets your app shell. Also request a nonexistent asset under /assets/ and verify you are not silently returning HTML where JavaScript was expected.",
-          "Reference: Vercel documentation, Vite on Vercel, Using Vite to make SPAs. Sitevakt's repository scan can help identify other build and routing configuration risks."
+          "Reference: Vercel documentation, Vite on Vercel, Using Vite to make SPAs. Guardnote's repository scan can help identify other build and routing configuration risks."
         ]
       }
     ]
@@ -72,7 +72,7 @@ export const seoGuides: Guide[] = [
         "heading": "Test both page and endpoint behavior",
         "body": [
           "Open a prerendered page, a page rendered on request, and a +server.ts endpoint. A good homepage alone cannot prove that server features deployed correctly.",
-          "Reference: SvelteKit documentation on adapters and the Vercel SvelteKit deployment guide. Sitevakt checks some adapter and build configuration mismatches; it does not replace requesting the deployed endpoints."
+          "Reference: SvelteKit documentation on adapters and the Vercel SvelteKit deployment guide. Guardnote checks some adapter and build configuration mismatches; it does not replace requesting the deployed endpoints."
         ]
       }
     ]
@@ -109,7 +109,7 @@ export const seoGuides: Guide[] = [
         "heading": "When this is not a build failure",
         "body": [
           "An unconfigured-host error is often a runtime image response, not the cause of the entire deployment failing. Inspect the image request in DevTools separately from build logs.",
-          "Reference: Next.js docs, next/image Un-configured Host. Sitevakt scans repositories for a number of configuration hazards, but browser image requests still need an end-to-end test."
+          "Reference: Next.js docs, next/image Un-configured Host. Guardnote scans repositories for a number of configuration hazards, but browser image requests still need an end-to-end test."
         ]
       }
     ]
@@ -147,7 +147,7 @@ export const seoGuides: Guide[] = [
         "heading": "Confirm the package actually works",
         "body": [
           "Run the normal production build and, if needed, a tiny smoke test that imports the native package in a Linux environment. Some failures only occur when a function starts, not when it bundles.",
-          "Reference: pnpm documentation for approve-builds. Sitevakt can flag pnpm configuration risks; inspect the install log for the actual ignored package list."
+          "Reference: pnpm documentation for approve-builds. Guardnote can flag pnpm configuration risks; inspect the install log for the actual ignored package list."
         ]
       }
     ]
@@ -184,7 +184,7 @@ export const seoGuides: Guide[] = [
         "heading": "How to reproduce the root cause",
         "body": [
           "Run npm run build with output export enabled and read the first unsupported-feature error, not the final stack trace. Identify which route requires request-time behavior before changing the whole project.",
-          "Reference: Next.js Static Exports documentation and its Unsupported Features section. Sitevakt inspects build configuration and source patterns to surface some static export conflicts."
+          "Reference: Next.js Static Exports documentation and its Unsupported Features section. Guardnote inspects build configuration and source patterns to surface some static export conflicts."
         ]
       }
     ]
@@ -222,7 +222,7 @@ export const seoGuides: Guide[] = [
         "heading": "Fix and verify one route",
         "body": [
           "Add controlled error handling where it clarifies the failure, correct the underlying missing dependency or configuration, redeploy, then reissue the request and verify a successful response plus clean logs. Do not just swallow exceptions and return 200.",
-          "Sitevakt's log diagnosis can help interpret build and deployment errors, but it cannot prove that a production database or private upstream service is healthy."
+          "Guardnote's log diagnosis can help interpret build and deployment errors, but it cannot prove that a production database or private upstream service is healthy."
         ]
       }
     ]
@@ -259,7 +259,7 @@ export const seoGuides: Guide[] = [
         "heading": "Verify per-project deployment settings",
         "body": [
           "In one repository with two Vercel projects, a change to apps/web should build the web project and a change to apps/admin should build the admin project. Confirm the deployed output matches the intended sub-app and that the correct Git Production Branch is selected.",
-          "Reference: Vercel documentation for Monorepos and Project Settings. Sitevakt can flag some build configuration problems but cannot read private dashboard-only Root Directory settings from a public repo scan."
+          "Reference: Vercel documentation for Monorepos and Project Settings. Guardnote can flag some build configuration problems but cannot read private dashboard-only Root Directory settings from a public repo scan."
         ]
       }
     ]
@@ -296,7 +296,7 @@ export const seoGuides: Guide[] = [
         "heading": "Verify securely",
         "body": [
           "Test with two different user accounts: each should insert their own row and fail to insert or modify the other's data. Confirm minimum required table grants separately from RLS.",
-          "Reference: Supabase Row Level Security documentation. Sitevakt checks RLS and grants in migration SQL; it does not evaluate the authenticated identity of a live request."
+          "Reference: Supabase Row Level Security documentation. Guardnote checks RLS and grants in migration SQL; it does not evaluate the authenticated identity of a live request."
         ]
       }
     ]
@@ -334,7 +334,7 @@ export const seoGuides: Guide[] = [
         "heading": "Validate then deploy",
         "body": [
           "Check the JSON syntax locally, compare properties against the official schema and run a preview build. If the project has dashboard overrides, inspect those settings too. The safest fix is a narrow correction, not deleting the whole configuration.",
-          "Reference: Vercel Static Configuration with vercel.json documentation. Sitevakt reads vercel.json to identify several configuration hazards."
+          "Reference: Vercel Static Configuration with vercel.json documentation. Guardnote reads vercel.json to identify several configuration hazards."
         ]
       }
     ]
@@ -371,7 +371,7 @@ export const seoGuides: Guide[] = [
         "heading": "Keep testing consistent",
         "body": [
           "Use the same Node major in local development, CI and Vercel. Reinstall dependencies after changing Node versions and verify a clean production build plus smoke-test critical server routes.",
-          "Reference: Vercel Supported Node.js Versions. Sitevakt can flag repository-level engine and build risk, but final runtime configuration should also be checked in the Vercel dashboard."
+          "Reference: Vercel Supported Node.js Versions. Guardnote can flag repository-level engine and build risk, but final runtime configuration should also be checked in the Vercel dashboard."
         ]
       }
     ]

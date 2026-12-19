@@ -79,7 +79,7 @@ test("new findings flow through analyzer, JSON, Launch Readiness and copied fixe
   assert.match(json.launchReadiness.notVerified.join(" "),/transactions were not verified/);
   assert.match(freeFixInstructions({id:"r",repo_url:"https://github.com/fixture/shop",created_at:results.checkedAt,results}),/Duplicate-delivery protection needs review/);
 });
-test("Sitevakt's existing delegated billing webhook is not declared to lack idempotency",()=>{
+test("Guardnote's existing delegated billing webhook is not declared to lack idempotency",()=>{
   const source=readFileSync(new URL("../src/app/api/stripe/webhook/route.ts",import.meta.url),"utf8");
   assert.ok(!checkProductionSafety(snapshot(source)).findings?.some(f=>f.ruleId==="stripe-event-replay"));
 });

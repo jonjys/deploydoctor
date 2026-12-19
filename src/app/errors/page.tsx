@@ -5,10 +5,10 @@ import { SiteNav } from "@/components/site-nav";
 import { activeErrorPages } from "@/lib/error-pages";
 
 export const metadata: Metadata = {
-  title: "Common Vercel deployment errors and fixes | Sitevakt",
+  title: "Common Vercel deployment errors and fixes | Guardnote",
   description: "One short page per common Vercel deployment error, with the fix from the official Vercel and Next.js documentation and a link to the source.",
-  twitter: { card: "summary_large_image", title: "Common Vercel deployment errors and fixes | Sitevakt", description: "One short page per common Vercel deployment error, with the fix from the official Vercel and Next.js documentation and a link to the source.", images: [OG_IMAGE.url] },
-  openGraph: { type: "website", url: "/errors", title: "Common Vercel deployment errors and fixes | Sitevakt", description: "One short page per common Vercel deployment error, with the fix from the official Vercel and Next.js documentation and a link to the source.", images: [OG_IMAGE.url] },
+  twitter: { card: "summary_large_image", title: "Common Vercel deployment errors and fixes | Guardnote", description: "One short page per common Vercel deployment error, with the fix from the official Vercel and Next.js documentation and a link to the source.", images: [OG_IMAGE.url] },
+  openGraph: { type: "website", url: "/errors", title: "Common Vercel deployment errors and fixes | Guardnote", description: "One short page per common Vercel deployment error, with the fix from the official Vercel and Next.js documentation and a link to the source.", images: [OG_IMAGE.url] },
   alternates: { canonical: "/errors" },
 };
 

@@ -55,7 +55,7 @@ export function findImprovements(snapshot: RepositorySnapshot, stack: Stack, nex
     if (dependencies > 0 && !["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "npm-shrinkwrap.json"].some(lock => files.has(lock))) out.push({ id: "lockfile", file: "package-lock.json" });
   }
 
-  // Workflow files are listed in the tree but not read: a workflow named after Sitevakt counts as present.
+  // Workflow files are listed in the tree but not read: a workflow named after Guardnote counts as present.
   if (stack.hasPackageJson && !has(files, /^\.github\/workflows\/[^/]*deploy-?doctor[^/]*\.ya?ml$/i)) out.push({ id: "ci-check", file: ".github/workflows/deploydoctor.yml" });
   if (has(files, /^readme(?:\.md)?$/i)) out.push({ id: "readme-badge", file: [...files].find(file => /^readme(?:\.md)?$/i.test(file))! });
   // Most visible first: the report shows four before "show more".
@@ -103,8 +103,8 @@ export function improvementCopy(item: Improvement, lang: Lang): Copy {
       ? { title: "Checka in en lockfil", why: "Utan lockfil kan Vercel installera andra versioner av dina paket än de du testade med.", how: "Kör npm install (eller pnpm/yarn) och checka in lockfilen som skapas.", docs: DOCS.lock }
       : { title: "Commit a lockfile", why: "Without one, Vercel can install different package versions than the ones you tested.", how: "Run npm install (or pnpm/yarn) and commit the lockfile it creates.", docs: DOCS.lock };
     case "ci-check": return sv
-      ? { title: "Fånga det här på varje pull request", why: "Samma kontroller kan stoppa en PR innan Vercel bygger den, gratis på publika repon.", how: `Lägg till ${item.file} med Sitevakt-Actionen, tre rader YAML.`, docs: "/ci" }
-      : { title: "Catch this on every pull request", why: "The same checks can fail a pull request before Vercel builds it, free on public repositories.", how: `Add ${item.file} with the Sitevakt Action, three lines of YAML.`, docs: "/ci" };
+      ? { title: "Fånga det här på varje pull request", why: "Samma kontroller kan stoppa en PR innan Vercel bygger den, gratis på publika repon.", how: `Lägg till ${item.file} med Guardnote-Actionen, tre rader YAML.`, docs: "/ci" }
+      : { title: "Catch this on every pull request", why: "The same checks can fail a pull request before Vercel builds it, free on public repositories.", how: `Add ${item.file} with the Guardnote Action, three lines of YAML.`, docs: "/ci" };
     case "readme-badge": return sv
       ? { title: "Visa statusen i din README", why: "En badge visar besökare och bidragsgivare att din deploy är kontrollerad och länkar till senaste rapporten.", how: `Kopiera badgen längre ner till ${item.file}.`, docs: "#badge-heading" }
       : { title: "Show the status in your README", why: "A badge tells visitors and contributors your deploy is checked, and links to the latest report.", how: `Copy the badge further down into ${item.file}.`, docs: "#badge-heading" };
@@ -115,7 +115,7 @@ export function improvementCopy(item: Improvement, lang: Lang): Copy {
 export function shareText(repo: string, summary: { red: number; yellow: number }, improvements: number, lang: Lang): string {
   const sv = lang === "sv";
   const more = improvements ? (sv ? ` och ${improvements} förbättring${improvements === 1 ? "" : "ar"}` : `, plus ${improvements} improvement${improvements === 1 ? "" : "s"} to make`) : "";
-  if (!summary.red && !summary.yellow) return sv ? `${repo} klarade Sitevakts Vercel-kontroll ✅${more}. Kolla ditt eget repo innan Vercel gör det:` : `${repo} passed Sitevakt's Vercel preflight ✅${more}. Check your repo before Vercel does:`;
+  if (!summary.red && !summary.yellow) return sv ? `${repo} klarade Guardnotes Vercel-kontroll ✅${more}. Kolla ditt eget repo innan Vercel gör det:` : `${repo} passed Guardnote's Vercel preflight ✅${more}. Check your repo before Vercel does:`;
   const found = sv ? `${summary.red} att fixa, ${summary.yellow} att granska` : `${summary.red} to fix, ${summary.yellow} to review`;
-  return sv ? `Sitevakt skannade ${repo}: ${found}${more}. Hitta felen innan Vercel gör det:` : `Sitevakt scanned ${repo}: ${found}${more}. Find what breaks before Vercel does:`;
+  return sv ? `Guardnote skannade ${repo}: ${found}${more}. Hitta felen innan Vercel gör det:` : `Guardnote scanned ${repo}: ${found}${more}. Find what breaks before Vercel does:`;
 }

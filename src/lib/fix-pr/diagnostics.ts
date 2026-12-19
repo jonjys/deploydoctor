@@ -24,7 +24,7 @@ export async function fixAppIdentity(app: FixAppEnv | null, fetcher: typeof fetc
   let jwt: string;
   try { jwt = githubAppJwt(app.appId, app.privateKey); } catch { return { ok: false, detail: "The private key could not sign a GitHub token. Paste the .pem file again." }; }
   try {
-    const response = await fetcher("https://api.github.com/app", { headers: { Authorization: `Bearer ${jwt}`, Accept: "application/vnd.github+json", "User-Agent": "Sitevakt", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    const response = await fetcher("https://api.github.com/app", { headers: { Authorization: `Bearer ${jwt}`, Accept: "application/vnd.github+json", "User-Agent": "Guardnote", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
     if (!response.ok) return { ok: false, detail: `GitHub refused the key (${response.status}). The private key does not belong to App ID ${app.appId}, or it was revoked.` };
     const body = await response.json() as { slug?: string; id?: number };
     if (String(body.id) !== app.appId) return { ok: false, detail: `GitHub says this key belongs to another app (${body.slug ?? "unknown"}).` };

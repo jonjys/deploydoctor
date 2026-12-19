@@ -29,7 +29,7 @@ const cachedFixes = unstable_cache(
   { revalidate: 300 },
 );
 
-/** Distinct visitors who said Sitevakt solved it. Null when unavailable or below MIN_FIXES_SHOWN. */
+/** Distinct visitors who said Guardnote solved it. Null when unavailable or below MIN_FIXES_SHOWN. */
 export async function fixesConfirmed(): Promise<number | null> {
   try {
     const count = await cachedFixes();

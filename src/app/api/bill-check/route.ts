@@ -18,7 +18,7 @@ const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" 
  * 1x1 image, which is one optimization on the owner's account.
  */
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return Response.json({ error: "Open the bill check from Sitevakt." }, { status: 403, headers });
+  if (!sameOrigin(request)) return Response.json({ error: "Open the bill check from Guardnote." }, { status: 403, headers });
   let lease: string | null = null;
   try {
     const parsed = z.object({ url: z.string().min(4).max(300), consent: z.literal(true) }).safeParse(JSON.parse(await boundedBody(request, 1000)));

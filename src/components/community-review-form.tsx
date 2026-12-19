@@ -32,7 +32,7 @@ export function CommunityReviewForm() {
     <p>{kind === "review" ? (sv ? "Ditt omdöme är sparat och väntar på granskning. Det publiceras inte direkt." : "Your review is saved and waiting for moderation. It is not published immediately.") : (sv ? "Din idé är sparad som privat feedback till oss." : "Your idea is saved as private feedback for us.")}</p>
     <button className="link-button" type="button" onClick={() => setSent(false)}>{sv ? "Ändra min feedback" : "Edit my feedback"}</button></div>;
   return <form className="community-form" onSubmit={submit}>
-    <fieldset disabled={busy}><legend>{sv ? "Gör Sitevakt bättre" : "Help shape Sitevakt"}</legend>
+    <fieldset disabled={busy}><legend>{sv ? "Gör Guardnote bättre" : "Help shape Guardnote"}</legend>
       <div className="review-kind"><label><input type="radio" name="kind" value="review" checked={kind === "review"} onChange={() => setKind("review")} />{sv ? "Lämna omdöme" : "Leave a review"}</label>
         <label><input type="radio" name="kind" value="idea" checked={kind === "idea"} onChange={() => setKind("idea")} />{sv ? "Föreslå förbättring (privat)" : "Suggest an improvement (private)"}</label></div>
       {kind === "review" && <fieldset className="rating-field"><legend>{sv ? "Ditt betyg" : "Your rating"}</legend><div className="rating-choices">{[1, 2, 3, 4, 5].map(value => <label key={value} className={value <= rating ? "is-selected" : ""}>

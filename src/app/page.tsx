@@ -17,13 +17,13 @@ import { getT } from "@/lib/lang";
 import { fixPullRequestsEnabled } from "@/lib/fix-pr/github-app";
 import styles from "./home-refresh.module.css";
 
-/** Who runs Sitevakt and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
+/** Who runs Guardnote and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const SCHEMA = { "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": "https://nyttolabs.com/#org", name: "Nytto Labs", url: "https://nyttolabs.com", email: "support@nyttolabs.com",
     address: { "@type": "PostalAddress", addressLocality: "Tullinge", addressCountry: "SE" } },
-  { "@type": "SoftwareApplication", name: "Sitevakt", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
+  { "@type": "SoftwareApplication", name: "Guardnote", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
     description: "Scans GitHub repositories for common Vercel deployment risks in imports, environment variables, dependencies and build configuration. Source code is read without being executed.",
     publisher: { "@id": "https://nyttolabs.com/#org" }, isPartOf: { "@type": "WebSite", name: "Nytto Labs", url: "https://www.nyttolabs.com/" },
     offers: [
@@ -47,6 +47,7 @@ export default async function Home() {
         <p className="section-kicker">{sv ? "FÖR DIG SOM BYGGER OCH LANSERAR" : "FOR BUILDERS WHO SHIP"}</p>
         <h1 id="hero-title">{sv ? <>Varför misslyckas din <em className="ob-em">Vercel-deploy?</em></> : <>Why your deploy <em className="ob-em">fails on Vercel.</em></>}</h1>
         <p className={styles.intro}>{sv ? "Gratis GitHub-skanning efter vanliga Vercel-fel i importer, miljövariabler och byggkonfiguration. Har builden redan misslyckats? Felsök loggen." : "Free GitHub repo scan for common Vercel build errors: missing modules, environment variables and build configuration. Already have a failed build? Diagnose the log."}</p>
+        <Link className="ceo-entry" href="/ceo">{sv ? <>Inte utvecklare? <strong>Är vår webbplats säker? Rapport på en sida för vd:n →</strong></> : <>Not a developer? <strong>Is our website safe? The one-page CEO brief →</strong></>}</Link>
 
         <div className={styles.scanner} id="scan-repository">
           <div className={styles.scannerHead}>

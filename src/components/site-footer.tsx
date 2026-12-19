@@ -30,11 +30,11 @@ export async function SiteFooter() {
     <div className="site-shell">
       <div className="ob-footer-grid">
         <div className="ob-footer-about">
-          <Link className="ob-footer-brand" href="/"><PulseMark /><span>Sitevakt</span></Link>
+          <Link className="ob-footer-brand" href="/"><PulseMark /><span>Guardnote</span></Link>
           <p>{sv ? "Hette tidigare DeployDoctor. Av NyttoLabs · Läs mer om begränsningarna i varje rapport." : "Formerly DeployDoctor. By NyttoLabs · Each report explains its limitations."}</p>
         </div>
         <nav aria-label={sv ? "Produkt" : "Product"}>
-          <h2>Sitevakt</h2>
+          <h2>Guardnote</h2>
           <ul>{product.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
         </nav>
         <nav aria-label={sv ? "Resurser" : "Resources"}>

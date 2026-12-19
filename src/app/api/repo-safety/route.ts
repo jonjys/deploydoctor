@@ -18,7 +18,7 @@ const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" 
  * the dependency details are not, and only a pass holder sees them.
  */
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return Response.json({ error: "Open the check from Sitevakt." }, { status: 403, headers });
+  if (!sameOrigin(request)) return Response.json({ error: "Open the check from Guardnote." }, { status: 403, headers });
   let lease: string | null = null;
   try {
     const parsed = z.object({ repo: z.string().min(3).max(300) }).safeParse(JSON.parse(await boundedBody(request, 1000)));

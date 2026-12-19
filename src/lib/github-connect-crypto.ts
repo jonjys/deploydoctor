@@ -45,7 +45,7 @@ export function authorizationUrl(app: GitHubAppConfig, origin: string, state: st
   return url.toString();
 }
 export function githubManifest(origin: string) {
-  return { name: "Sitevakt Repository Scanner", url: origin, description: "Read-only repository deployment checks. No code writes or payment access.", public: true,
+  return { name: "Guardnote Repository Scanner", url: origin, description: "Read-only repository deployment checks. No code writes or payment access.", public: true,
     redirect_url: origin + "/growth/github/callback", callback_urls: [origin + "/api/github/callback"], setup_url: origin + "/api/github/installed",
     hook_attributes: { url: origin + "/api/github/events", active: false }, default_permissions: { contents: "read", metadata: "read" }, default_events: [], request_oauth_on_install: false };
 }

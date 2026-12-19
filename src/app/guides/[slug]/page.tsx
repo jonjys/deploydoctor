@@ -16,13 +16,13 @@ type GuideProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: GuideProps): Promise<Metadata> {
   const { slug } = await params;
   const guide = guideBySlug(slug);
-  if (!guide) return { title: "Guide not found | Sitevakt" };
+  if (!guide) return { title: "Guide not found | Guardnote" };
   return {
-    title: `${guide.title} | Sitevakt`,
+    title: `${guide.title} | Guardnote`,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
     twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: [OG_IMAGE.url] },
-    openGraph: { type: "article", siteName: "Sitevakt", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ ...OG_IMAGE, alt: guide.title }] },
+    openGraph: { type: "article", siteName: "Guardnote", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ ...OG_IMAGE, alt: guide.title }] },
   };
 }
 
@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: GuideProps) {
   const schema = {
     "@context": "https://schema.org", "@type": "TechArticle", headline: guide.title, description: guide.description,
     dateModified: guide.updated, url: `${SITE_URL}/guides/${guide.slug}`, citation: guide.docs?.map((doc) => doc.url),
-    author: { "@type": "Organization", name: "Sitevakt" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
+    author: { "@type": "Organization", name: "Guardnote" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
   };
   const others = relatedGuides(guide);
   return (
@@ -55,7 +55,7 @@ export default async function GuidePage({ params }: GuideProps) {
         <aside className="guide-cta">
           <div>
             <h2>Check common deployment risks before you push</h2>
-            <p>Sitevakt scans a GitHub repository for common deployment risks and points to relevant files when it finds them. Not every runtime issue can be found by static analysis. One free scan a day on public repositories; repository code is not executed.</p>
+            <p>Guardnote scans a GitHub repository for common deployment risks and points to relevant files when it finds them. Not every runtime issue can be found by static analysis. One free scan a day on public repositories; repository code is not executed.</p>
           </div>
           <div className="guide-cta-links">
             <Link href="/diagnose">Build already failed? Paste the log →</Link>

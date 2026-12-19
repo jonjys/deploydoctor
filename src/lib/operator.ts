@@ -1,5 +1,5 @@
 /**
- * Who operates Sitevakt, as Nytto Labs states it on its other products (Vatidence, Nytto Checkout).
+ * Who operates Guardnote, as Nytto Labs states it on its other products (Vatidence, Nytto Checkout).
  * Deliberately hard-coded. Public identity only: no personal identity number, VAT ID or residential address.
  */
 export const OPERATOR = {

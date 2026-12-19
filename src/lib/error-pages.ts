@@ -3,7 +3,7 @@ import { consolidatedErrors } from "./seo-routes";
 /**
  * One short reference page per common Vercel deployment error, served at /errors/[slug].
  * Every fix is taken from the official Vercel or Next.js documentation listed in `docs`.
- * `scanNote` says exactly what a Sitevakt repository scan can and cannot see for that error.
+ * `scanNote` says exactly what a Guardnote repository scan can and cannot see for that error.
  */
 export type ErrorDoc = { label: string; url: string };
 
@@ -333,7 +333,7 @@ export const errorPages: ErrorPage[] = [
         code: "{\n  \"engines\": {\n    \"pnpm\": \"^7.5.1\"\n  },\n  \"packageManager\": \"pnpm@7.5.1\"\n}",
       },
     ],
-    scanNote: "The checks Sitevakt documents do not include engines.pnpm. A scan can report a lockfile that is out of step with package.json and more than one lockfile in the repository, which are separate install problems.",
+    scanNote: "The checks Guardnote documents do not include engines.pnpm. A scan can report a lockfile that is out of step with package.json and more than one lockfile in the repository, which are separate install problems.",
     docs: [
       { label: "Vercel documentation: Error List, Pnpm engine unsupported", url: "https://vercel.com/docs/errors/error-list" },
       { label: "Vercel documentation: Configuring a Build, Corepack", url: "https://vercel.com/docs/builds/configure-a-build" },

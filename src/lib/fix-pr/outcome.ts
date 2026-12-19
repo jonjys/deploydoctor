@@ -19,7 +19,7 @@ export function vercelOutcome(statuses: Array<{ context?: string | null; state?:
 export type RefundReason = "build_failed" | "not_delivered";
 
 /**
- * No fix, no pay, judged on Sitevakt's own fix commit: refund a paid, opened order when Vercel failed that
+ * No fix, no pay, judged on Guardnote's own fix commit: refund a paid, opened order when Vercel failed that
  * commit. A commit the buyer pushed on top, a promo order, or an order already passed or refunded is not refunded.
  */
 export function refundForBuild(order: { status: string; promo: boolean; amount_minor: number; head_sha?: string | null; payment_intent_id?: string | null }, sha: string, outcome: BuildOutcome): boolean {

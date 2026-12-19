@@ -4,7 +4,7 @@ import { SiteNav } from "@/components/site-nav";
 import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "The vibe coder's launch manual: from localhost to your first paying customer | Sitevakt",
+  title: "The vibe coder's launch manual: from localhost to your first paying customer | Guardnote",
   description: "Built your app with Cursor, Lovable, Bolt, v0 or Claude Code? The steps that come after 'it works on my machine': deploy, environment variables, Stripe live mode, Supabase RLS, sign-in, legal pages, monitoring and launch day.",
   alternates: { canonical: "/launch-manual" },
   twitter: { card: "summary_large_image", title: "The vibe coder's launch manual", images: ogImage("The vibe coder's launch manual", "From it works on my machine to your first paying customer, in nine steps.").twitter }, openGraph: { images: ogImage("The vibe coder's launch manual", "From it works on my machine to your first paying customer, in nine steps.").openGraph, title: "The vibe coder's launch manual", description: "From 'it works on my machine' to your first paying customer, in nine steps.", url: "/launch-manual", type: "article" },
@@ -55,14 +55,14 @@ export default function LaunchManualPage() {
     <h1>It works on your machine. Now get your first paying customer.</h1>
     <p className="guide-lead">You built it with Cursor, Lovable, Bolt, v0 or Claude Code. These are the nine steps between a working prototype and a product people can pay for, in the order they bite.</p>
     <p><Link href="/#scan-repository" className="cta-button">Get this plan for your own repo →</Link></p>
-    <p>Sitevakt scans your GitHub repository and turns this manual into your plan: the exact environment variable names your code reads, your Stripe webhook URL, the pages you are missing, and one prompt your AI editor can run to do the code changes.</p>
+    <p>Guardnote scans your GitHub repository and turns this manual into your plan: the exact environment variable names your code reads, your Stripe webhook URL, the pages you are missing, and one prompt your AI editor can run to do the code changes.</p>
     {STEPS.map((step, index) => <section key={step.title}>
       <h2>{index + 1}. {step.title}</h2>
       <p><em>{step.why}</em></p>
       <ul>{step.items.map(item => <li key={item}>{item}</li>)}</ul>
     </section>)}
     <h2>Your version, from your code</h2>
-    <p>Paste your GitHub repository into Sitevakt. The scan is free, nothing is installed or run, and the report shows the first part of your launch plan. The full plan, the AI prompt and a downloadable checklist come with the 24-hour pass for $2.</p>
+    <p>Paste your GitHub repository into Guardnote. The scan is free, nothing is installed or run, and the report shows the first part of your launch plan. The full plan, the AI prompt and a downloadable checklist come with the 24-hour pass for $2.</p>
     <p><Link href="/#scan-repository" className="cta-button">Scan my repo →</Link>{" "}<Link href="/pricing">Pricing →</Link></p>
   </article></main>;
 }

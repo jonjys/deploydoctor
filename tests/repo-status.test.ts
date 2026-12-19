@@ -42,5 +42,5 @@ test("private, partial, stale, undated, unpinned, unsupported and empty scans ne
   assert.equal(repoStatus(null, now).label, "not scanned");
 });
 test("the stable badge and score link are distinct from a single immutable report", () => {
-  assert.equal(liveBadgeMarkdown("acme", "demo", "https://example.test"), "[![Sitevakt repo status](https://example.test/badge/acme/demo.svg)](https://example.test/score/acme/demo)");
+  assert.equal(liveBadgeMarkdown("acme", "demo", "https://example.test"), "[![Guardnote repo status](https://example.test/badge/acme/demo.svg)](https://example.test/score/acme/demo)");
 });
