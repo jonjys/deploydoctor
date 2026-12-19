@@ -99,7 +99,7 @@ async function githubResponse(pathname: string, token: string | undefined, userT
   const send = async (credential?: string) => {
     if (serviceToken) await acquireWork(githubRules());
     return fetch(`${GITHUB_API}${pathname}`, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "Sitevakt", "X-GitHub-Api-Version": "2022-11-28", ...(credential ? { Authorization: `Bearer ${credential}` } : {}) },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "Guardnote", "X-GitHub-Api-Version": "2022-11-28", ...(credential ? { Authorization: `Bearer ${credential}` } : {}) },
       cache: "no-store", redirect, signal: AbortSignal.timeout(15_000),
     });
   };
@@ -164,7 +164,7 @@ export async function analyzeGitHubRepository(repoUrl: string, options: { privat
   const userToken = Boolean(options.privateToken);
   const repository = await githubRequest<GitHubRepository>(repoPath, token, userToken);
   if (repository.private && !options.privateToken) {
-    throw new GitHubApiError("Sitevakt only scans public repositories.", 400, "gh.privateOnly");
+    throw new GitHubApiError("Guardnote only scans public repositories.", 400, "gh.privateOnly");
   }
 
   // CI scans the pull request head; the website scans the default branch.
@@ -272,7 +272,7 @@ export async function detectRepositoryStack(repoUrl: string, options: { privateT
   const token = options.privateToken || process.env.GITHUB_TOKEN;
   const repository = await githubRequest<GitHubRepository>(repoPath, token, Boolean(options.privateToken));
   if (repository.private && !options.privateToken) {
-    throw new GitHubApiError("Sitevakt only scans public repositories.", 400, "gh.privateOnly");
+    throw new GitHubApiError("Guardnote only scans public repositories.", 400, "gh.privateOnly");
   }
   const [packageJson, envText] = await Promise.all([
     readRootFile(repoPath, "package.json", token),

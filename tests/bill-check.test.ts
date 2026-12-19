@@ -41,7 +41,7 @@ test("an optimizer that resizes an outside image is reported as open, with a pin
   assert.equal(finding.status, "fail");
   assert.match(finding.snippet ?? "", new RegExp(`hostname: "${REF}\\.supabase\\.co", pathname: "/storage/v1/object/public/\\*\\*"`));
   assert.doesNotMatch(finding.snippet ?? "", /hostname: "\*/);
-  // The probe used the site's own width and quality, and asked only for Sitevakt's own pixel.
+  // The probe used the site's own width and quality, and asked only for Guardnote's own pixel.
   const probes = s.calls.filter(call => call.url.includes("/_next/image"));
   assert.equal(probes.length, 2);
   assert.ok(probes.every(call => call.method === "GET" && call.url.includes("w=828") && call.url.includes("q=80")));

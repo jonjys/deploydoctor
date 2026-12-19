@@ -47,7 +47,7 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
   // The server stored the same seal: a verified owner who passed every check gets a badge for their footer.
   const sealed = report ? sealFromReport(report)?.status === "checked" : false;
   const share = report && report.verdict !== "not-safe"
-    ? `https://x.com/intent/tweet?text=${encodeURIComponent(sealed ? `${report.host} passed every Sitevakt security check: no leaked keys, no open database tables, no public .env.\n\nCheck yours:` : `Ran "Is my app safe?" on my live app: ${report.summary.pass} checks passed, 0 critical issues.\n\nCheck yours:`)}&url=${encodeURIComponent(sealed ? `${SITE}/safe/${report.host}` : `${SITE}/safe`)}`
+    ? `https://x.com/intent/tweet?text=${encodeURIComponent(sealed ? `${report.host} passed every Guardnote security check: no leaked keys, no open database tables, no public .env.\n\nCheck yours:` : `Ran "Is my app safe?" on my live app: ${report.summary.pass} checks passed, 0 critical issues.\n\nCheck yours:`)}&url=${encodeURIComponent(sealed ? `${SITE}/safe/${report.host}` : `${SITE}/safe`)}`
     : null;
 
   return (
@@ -115,7 +115,7 @@ export function SafeForm({ initialUrl = "" }: { initialUrl?: string }) {
               <strong>Show visitors {report.host} is checked</strong>
               <p>Put this in your footer. It links to your public result page and turns grey on its own if 30 days pass without a new check, so it never claims more than was checked.</p>
               {/* eslint-disable-next-line @next/next/no-img-element -- an external-style SVG badge, shown exactly as the owner will embed it */}
-              <img src={`/badge/site/${report.host}.svg?v=${ranAt}`} alt="Security checked by Sitevakt" height={20} />
+              <img src={`/badge/site/${report.host}.svg?v=${ranAt}`} alt="Security checked by Guardnote" height={20} />
               <div className="action-buttons">
                 <CopyTextButton text={sealSnippet(report.host, SITE)} label="Copy the badge HTML" copiedLabel="Copied" />
                 <Link className="cta-button" href={`/safe/${report.host}`}>See your public page</Link>

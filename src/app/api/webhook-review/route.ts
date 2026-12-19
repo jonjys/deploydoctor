@@ -9,7 +9,7 @@ import { findSecrets } from "@/lib/secrets";
 export const maxDuration = 30;
 const headers = { "Cache-Control":"no-store", "Referrer-Policy":"no-referrer" };
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return Response.json({error:"Open this review from Sitevakt."},{status:403,headers});
+  if (!sameOrigin(request)) return Response.json({error:"Open this review from Guardnote."},{status:403,headers});
   let reservation: string | null = null, lease: string | null = null;
   try {
     if (Number(request.headers.get("content-length")||0)>WEBHOOK_INPUT_LIMIT) return Response.json({error:"Code is too large. Paste one handler and optional schema."},{status:413,headers});
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     if (!parsed.success) return Response.json({error:"Choose a supported handler and paste 20–40,000 characters of source. Optional schema: at most 30,000 characters."},{status:400,headers});
     if (findSecrets(parsed.data.source+"\n"+parsed.data.schema).length) return Response.json({error:"Remove credentials before submitting code. Nothing was analyzed."},{status:400,headers});
     const {customer,invalidToken} = await requestCustomer(request);
-    if (invalidToken) return Response.json({error:"Invalid Sitevakt token."},{status:401,headers});
+    if (invalidToken) return Response.json({error:"Invalid Guardnote token."},{status:401,headers});
     const plan = await activePlan(customer), identity = hashRequestIp(request);
     lease = await acquireWork([{key:`webhook-review:${identity}`,limit:3,seconds:60},{key:"webhook-review:site",limit:40,seconds:60}],"webhook-review:active",2,45);
     if (!plan) {

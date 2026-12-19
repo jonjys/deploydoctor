@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-export const metadata: Metadata = pageMeta({ title: "Supported platforms and scan coverage | Sitevakt", description: "Static source and deployment configuration checks for Cloudflare, Netlify, Vercel, Fly.io, Render, Railway legacy configs and Docker. See exactly what is checked and what remains unverified.", path: "/platforms" });
+export const metadata: Metadata = pageMeta({ title: "Supported platforms and scan coverage | Guardnote", description: "Static source and deployment configuration checks for Cloudflare, Netlify, Vercel, Fly.io, Render, Railway legacy configs and Docker. See exactly what is checked and what remains unverified.", path: "/platforms" });
 export default function PlatformsPage() {
   const targets = [
     { name: "Cloudflare Workers and Pages", config: "wrangler.toml, wrangler.json, wrangler.jsonc", checks: "Configuration syntax, recorded compatibility dates, Worker entrypoint paths, source-backed Node compatibility risks, duplicate bindings, mixed Pages/Workers configuration and assets paths.", limit: "Generated entrypoints need build verification. Assets-only Workers do not require main. Node compatibility defaults depend on the recorded date. Dashboard bindings, secrets and deployed behavior are not verified." },
@@ -14,7 +14,7 @@ export default function PlatformsPage() {
   ];
   return <main className="site-shell"><SiteNav /><article className="guide">
     <p className="section-kicker">COVERAGE, WITH EVIDENCE</p><h1>Your code. Your deployment platform.</h1>
-    <p className="guide-lead">Paste a public or authorized private GitHub repository. Sitevakt identifies committed configuration and runs the supported static checks. Every finding needs evidence; unknown behavior stays unknown.</p>
+    <p className="guide-lead">Paste a public or authorized private GitHub repository. Guardnote identifies committed configuration and runs the supported static checks. Every finding needs evidence; unknown behavior stays unknown.</p>
     <Link className="cta-button" href="/">Scan your repository →</Link>
     {targets.map(target => <section key={target.name}><h2>{target.name}</h2><p><strong>Configuration:</strong> <code>{target.config}</code></p><p>{target.checks}</p><p><strong>Not verified:</strong> {target.limit}</p></section>)}
     <section><h2>Language support means different checks</h2><ul>

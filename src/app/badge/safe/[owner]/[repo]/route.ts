@@ -9,7 +9,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ own
   const name = repo.endsWith(".svg") ? repo.slice(0, -4) : "";
   const fullName = name ? githubRepoFromPath([owner, name]) : null;
   const headers = { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff" };
-  if (!fullName) return new Response(badgeSvg({ left: "Sitevakt safety", right: "invalid repository", color: BADGE_COLORS.neutral }), { status: 404, headers });
+  if (!fullName) return new Response(badgeSvg({ left: "Guardnote safety", right: "invalid repository", color: BADGE_COLORS.neutral }), { status: 404, headers });
   const { right, color } = safetyBadge(await cachedRepoSafety(fullName));
-  return new Response(badgeSvg({ left: "Sitevakt safety", right, color: BADGE_COLORS[color] }), { headers });
+  return new Response(badgeSvg({ left: "Guardnote safety", right, color: BADGE_COLORS[color] }), { headers });
 }

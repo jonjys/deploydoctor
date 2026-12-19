@@ -664,7 +664,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 760px) { .pass-strip { grid-template-columns: 1fr; gap: 22px; padding: 26px 22px; } }
 .scan-count strong { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
 
-/* Did Sitevakt solve it? */
+/* Did Guardnote solve it? */
 .solved-prompt { margin: 34px 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .solved-prompt h2 { margin: 0 0 6px; font-size: 20px; }
 .solved-prompt p { margin: 0; color: var(--muted); }
@@ -1126,3 +1126,8 @@ html { scroll-padding-top: 92px; }
   .ceo-risk details { display: none; }
   body { background: #fff; }
 }
+
+/* Owners' way in from the developer-first home hero. */
+.ceo-entry { display: block; margin: 0 0 22px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); text-decoration: none; line-height: 1.45; }
+.ceo-entry strong { color: var(--acid); font-weight: 600; }
+.ceo-entry:hover, .ceo-entry:focus-visible { border-color: var(--acid); }

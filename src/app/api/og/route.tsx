@@ -5,12 +5,12 @@ export const runtime = "nodejs";
 /** 1200x630 link preview with a page's own title. Text only, bounded lengths, cached at the CDN. */
 export function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const title = (params.get("title") ?? "Sitevakt").slice(0, 90);
+  const title = (params.get("title") ?? "Guardnote").slice(0, 90);
   const sub = (params.get("sub") ?? "").slice(0, 140);
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 76px", background: "#10231c", color: "#f4f2eb" }}>
       <div style={{ display: "flex", alignItems: "center", fontSize: 28, letterSpacing: 4, color: "#b9f227" }}>
-        <div style={{ width: 20, height: 20, borderRadius: 10, background: "#b9f227", marginRight: 16 }} />SITEVAKT
+        <div style={{ width: 20, height: 20, borderRadius: 10, background: "#b9f227", marginRight: 16 }} />GUARDNOTE
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: title.length > 40 ? 64 : 80, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>

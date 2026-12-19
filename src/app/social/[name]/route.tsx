@@ -22,7 +22,7 @@ function Overview() {
   const items = ["Next.js entrypoint", "Broken imports", "Vercel-incompatible server code", "Build config and dependencies",
     "Env vars and hardcoded secrets", "Supabase and Prisma boundaries"];
   return (
-    <Frame kicker="SITEVAKT">
+    <Frame kicker="GUARDNOTE">
       <div style={{ display: "flex", flexDirection: "column", fontSize: 112, fontWeight: 700, lineHeight: 1.12, marginTop: 50 }}>
         <span>Works locally,</span><span>breaks on</span><span>Vercel?</span>
       </div>
@@ -41,7 +41,7 @@ function Overview() {
 
 function Prisma() {
   return (
-    <Frame kicker="SITEVAKT · VERCEL ERROR OF THE DAY">
+    <Frame kicker="GUARDNOTE · VERCEL ERROR OF THE DAY">
       <div style={{ display: "flex", flexDirection: "column", fontSize: 100, fontWeight: 700, lineHeight: 1.15, marginTop: 40 }}>
         <span>Build is green.</span><span>Prisma still</span><span>crashes.</span>
       </div>

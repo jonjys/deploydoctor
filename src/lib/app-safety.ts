@@ -178,7 +178,7 @@ export async function checkAppSafety(input: string, deps: SafetyDeps = {}): Prom
     }
     partial ||= probe.partial;
     for (const table of probe.exposed) findings.push({ id: `db-${table.table}`, area: "database", status: "fail", title: `Anyone can read ${table.table}: ${table.rows.toLocaleString("en-US")} rows`,
-      detail: "No sign-in needed: the public key in your JavaScript is enough. Sitevakt counted the rows and read none of them.",
+      detail: "No sign-in needed: the public key in your JavaScript is enough. Guardnote counted the rows and read none of them.",
       fix: `In Supabase, Table Editor, ${table.table}: enable Row Level Security, then add a policy such as "users can read their own rows" (auth.uid() = user_id).` });
     if (!probe.exposed.length) findings.push({ id: "db-clean", area: "database", status: probe.checked ? "pass" : "info", title: probe.checked ? `None of ${probe.checked} tables can be read without signing in` : "No tables could be checked",
       detail: probe.checked ? "The public key returned no rows from any table it was tried on." : "Supabase did not answer clearly for any table, or the project did not list its tables and none were named in the site's code." });

@@ -6,7 +6,7 @@ import { listRescueWall } from "@/lib/fix-pr/store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return pageMeta({ title: `${t("fix.wallTitle")} | Sitevakt`, description: t("fix.wallLead"), path: "/rescue" });
+  return pageMeta({ title: `${t("fix.wallTitle")} | Guardnote`, description: t("fix.wallLead"), path: "/rescue" });
 }
 
 export default async function RescuePage() {

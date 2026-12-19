@@ -112,9 +112,9 @@ export async function openPatchPullRequest(order: PrOrder, branchKey: string, ap
   await assertBase();
   const pr = await api<Pull>(`${root}/pulls`, "POST", {
     title: text?.title ?? "Fix verified import casing", head: branch, base: repository.default_branch, draft: text?.draft ?? true,
-    body: text?.body ?? `## Verified import casing fix\n\nCorrects import paths in ${changes.length} file(s), using the patch purchased from Sitevakt.\n\nScanned commit: ${order.commitSha}\n\nOnly import letter case is changed. The patch was checked against the original source; repository code was never executed. Review the diff and run your tests and build before merging. This does not guarantee a successful deployment.\n\nReport: https://deploydoctor.nyttolabs.com/r/${order.reportId}`,
+    body: text?.body ?? `## Verified import casing fix\n\nCorrects import paths in ${changes.length} file(s), using the patch purchased from Guardnote.\n\nScanned commit: ${order.commitSha}\n\nOnly import letter case is changed. The patch was checked against the original source; repository code was never executed. Review the diff and run your tests and build before merging. This does not guarantee a successful deployment.\n\nReport: https://deploydoctor.nyttolabs.com/r/${order.reportId}`,
   });
-  // The commit Sitevakt made. Build outcomes and refunds are judged on this commit only.
+  // The commit Guardnote made. Build outcomes and refunds are judged on this commit only.
   return { ...checkedPull(pr, order.repoUrl), reused: false, headSha, isPrivate: repository.private };
 }
 

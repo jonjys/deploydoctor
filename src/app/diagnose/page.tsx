@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("diag.title"),
     description,
     alternates: { canonical: "/diagnose" },
-    twitter: { card: "summary_large_image", title: "Why did my Vercel build fail?", images: ogImage("Why did my Vercel build fail?", "Paste the build log. Free diagnosis with the first real error and the fix.").twitter }, openGraph: { images: ogImage("Why did my Vercel build fail?", "Paste the build log. Free diagnosis with the first real error and the fix.").openGraph, siteName: "Sitevakt", url: "/diagnose", title: t("diag.title"), description },
+    twitter: { card: "summary_large_image", title: "Why did my Vercel build fail?", images: ogImage("Why did my Vercel build fail?", "Paste the build log. Free diagnosis with the first real error and the fix.").twitter }, openGraph: { images: ogImage("Why did my Vercel build fail?", "Paste the build log. Free diagnosis with the first real error and the fix.").openGraph, siteName: "Guardnote", url: "/diagnose", title: t("diag.title"), description },
   };
 }
 

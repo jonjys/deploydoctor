@@ -5,8 +5,8 @@ import { LeakCheckForm } from "./leak-check-form";
 import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Leak check: is your API key in your live JavaScript? | Sitevakt",
-  description: "Paste your live site. Sitevakt reads the JavaScript every visitor downloads and finds Stripe, Supabase service_role, OpenAI and Anthropic keys baked in by NEXT_PUBLIC_ or VITE_ variables. GitHub secret scanning cannot see these.",
+  title: "Leak check: is your API key in your live JavaScript? | Guardnote",
+  description: "Paste your live site. Guardnote reads the JavaScript every visitor downloads and finds Stripe, Supabase service_role, OpenAI and Anthropic keys baked in by NEXT_PUBLIC_ or VITE_ variables. GitHub secret scanning cannot see these.",
   alternates: { canonical: "/leak-check" },
   twitter: { card: "summary_large_image", title: "Is your API key in your live JavaScript?", images: ogImage("Is your API key in your live JavaScript?", "The leak GitHub secret scanning cannot see. Free check, values masked.").twitter }, openGraph: { images: ogImage("Is your API key in your live JavaScript?", "The leak GitHub secret scanning cannot see. Free check, values masked.").openGraph, title: "Is your API key in your live JavaScript?", description: "The leak GitHub secret scanning cannot see. Free check, values masked, nothing saved.", url: "/leak-check", type: "website" },
 };
@@ -26,7 +26,7 @@ export default function LeakCheckPage() {
     </ul>
     <p>Public keys such as Stripe <code>pk_live_</code> and the Supabase anon key are listed as fine: they are meant to be in the browser.</p>
     <h2>How it works</h2>
-    <p>Sitevakt fetches your page over https and the JavaScript files on the same site, the same files a browser loads. It does not log in, click, submit forms or call your APIs. Found values are masked to their type and last four characters, and nothing about the site is saved.</p>
+    <p>Guardnote fetches your page over https and the JavaScript files on the same site, the same files a browser loads. It does not log in, click, submit forms or call your APIs. Found values are masked to their type and last four characters, and nothing about the site is saved.</p>
     <p>Want the rest too? The <Link href="/site-check">live site check</Link> runs this leak check plus privacy, terms, returns and contact pages, your VAT number in VIES, and whether AI search can read you.</p>
     <p>Building the next launch? <Link href="/launch-manual">The vibe coder&apos;s launch manual</Link> covers environment variables, Stripe live mode and Supabase RLS step by step.</p>
   </article></main>;

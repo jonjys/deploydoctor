@@ -3,7 +3,7 @@ import { getReport } from "@/lib/reports";
 import { findingSummary, neutralReport, reportLabel, overallOf } from "@/lib/report-summary";
 import { isPartialPlaceholder } from "@/lib/report-insights";
 
-export const alt = "Sitevakt report";
+export const alt = "Guardnote report";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const overall = results && !neutralReport(results) && !(results.scan.partial && !summary.red && !summary.yellow) ? overallOf(summary) : "neutral";
   const headline = results ? reportLabel(results) : "Saved report";
   const coverage = results?.checks.filter(isPartialPlaceholder).length ?? 0;
-  const repo = results ? `${results.repository.owner}/${results.repository.name}` : "Sitevakt";
+  const repo = results ? `${results.repository.owner}/${results.repository.name}` : "Guardnote";
   const total = results ? results.checks.length : 0;
 
   return new ImageResponse(
@@ -30,7 +30,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             <div style={{ width: 34, height: 34, borderRadius: 17, border: "3px solid #b9f227", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div style={{ width: 12, height: 12, borderRadius: 6, background: "#b9f227" }} />
             </div>
-            <div style={{ fontSize: 30, fontWeight: 700 }}>Sitevakt</div>
+            <div style={{ fontSize: 30, fontWeight: 700 }}>Guardnote</div>
           </div>
           <div style={{ fontSize: 20, color: "#b7c2bd", letterSpacing: 2 }}>DEPLOYMENT PREFLIGHT REPORT</div>
         </div>

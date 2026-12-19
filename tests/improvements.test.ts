@@ -83,10 +83,10 @@ test("copy exists in both languages and links to official docs or this site", ()
 });
 
 test("the X post says what was found and never overstates a clean scan", () => {
-  assert.equal(shareText("acme/shop", { red: 2, yellow: 1 }, 3, "en"), "Sitevakt scanned acme/shop: 2 to fix, 1 to review, plus 3 improvements to make. Find what breaks before Vercel does:");
-  assert.equal(shareText("acme/shop", { red: 0, yellow: 0 }, 1, "en"), "acme/shop passed Sitevakt's Vercel preflight ✅, plus 1 improvement to make. Check your repo before Vercel does:");
-  assert.equal(shareText("acme/shop", { red: 0, yellow: 0 }, 0, "en"), "acme/shop passed Sitevakt's Vercel preflight ✅. Check your repo before Vercel does:");
-  assert.match(shareText("acme/shop", { red: 1, yellow: 0 }, 2, "sv"), /^Sitevakt skannade acme\/shop: 1 att fixa, 0 att granska och 2 förbättringar\. Hitta felen innan Vercel gör det:$/);
+  assert.equal(shareText("acme/shop", { red: 2, yellow: 1 }, 3, "en"), "Guardnote scanned acme/shop: 2 to fix, 1 to review, plus 3 improvements to make. Find what breaks before Vercel does:");
+  assert.equal(shareText("acme/shop", { red: 0, yellow: 0 }, 1, "en"), "acme/shop passed Guardnote's Vercel preflight ✅, plus 1 improvement to make. Check your repo before Vercel does:");
+  assert.equal(shareText("acme/shop", { red: 0, yellow: 0 }, 0, "en"), "acme/shop passed Guardnote's Vercel preflight ✅. Check your repo before Vercel does:");
+  assert.match(shareText("acme/shop", { red: 1, yellow: 0 }, 2, "sv"), /^Guardnote skannade acme\/shop: 1 att fixa, 0 att granska och 2 förbättringar\. Hitta felen innan Vercel gör det:$/);
   // GitHub's longest owner (39) and repository (100) names, plus the 23 characters X counts for any link.
   for (const lang of ["en", "sv"] as const) assert.ok(shareText("a".repeat(39) + "/" + "b".repeat(100), { red: 99, yellow: 99 }, 9, lang).length + 24 <= 280, lang);
 });

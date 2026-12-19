@@ -15,7 +15,7 @@ import type { CheckResult, CheckStatus, Finding, ReportResults, StoredReport } f
 
 process.env.SESSION_SECRET ||= "test-session-secret-that-is-long-enough-123";
 
-const ENV = { RESEND_API_KEY: "re_test", WATCH_FROM_EMAIL: "Sitevakt <watch@example.com>" };
+const ENV = { RESEND_API_KEY: "re_test", WATCH_FROM_EMAIL: "Guardnote <watch@example.com>" };
 
 function check(id: CheckResult["id"], status: CheckStatus, findings?: Array<Partial<Finding>>, lang: "en" | "sv" = "en"): CheckResult {
   const titles = analysisText(lang).titles;
@@ -88,7 +88,7 @@ test("the feature is off unless both Resend variables are set", () => {
   assert.equal(watchConfig({ WATCH_FROM_EMAIL: "watch@example.com" }), null);
   assert.equal(watchConfig({ RESEND_API_KEY: " ", WATCH_FROM_EMAIL: "watch@example.com" }), null);
   assert.equal(watchEnabled({}), false);
-  assert.deepEqual(watchConfig(ENV), { apiKey: "re_test", from: "Sitevakt <watch@example.com>" });
+  assert.deepEqual(watchConfig(ENV), { apiKey: "re_test", from: "Guardnote <watch@example.com>" });
   assert.equal(watchEnabled(ENV), true);
 });
 
@@ -376,7 +376,7 @@ test("vercel.json runs the watch job once a day, which the Hobby plan allows, wi
 test("the watch tables have RLS on and are granted to the service role only", () => {
   const files = readdirSync("supabase/migrations").filter((name) => name.endsWith(".sql")).sort()
     .map((name) => ({ file: `supabase/migrations/${name}`, source: readFileSync(`supabase/migrations/${name}`, "utf8") }));
-  // Sitevakt's own Supabase check: RLS on, and a grant so the server's service role can reach the table.
+  // Guardnote's own Supabase check: RLS on, and a grant so the server's service role can reach the table.
   const tables = Object.fromEntries(auditMigrations(files).tables.map((table) => [table.name, table]));
   for (const name of ["repo_watches", "watch_request_limits"]) {
     assert.ok(tables[name], name);

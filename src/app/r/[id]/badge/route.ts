@@ -7,7 +7,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const report = await getReport(id);
   const results = report && !report.is_private ? report.results : null;
   const { label: status, color } = badgeStatus(results);
-  return new Response(badgeSvg({ left: "Sitevakt", right: status, color }), {
+  return new Response(badgeSvg({ left: "Guardnote", right: status, color }), {
     status: results ? 200 : 404,
     headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=3600" },
   });

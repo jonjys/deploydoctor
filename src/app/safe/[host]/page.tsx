@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!host) return {};
   const seal = await cachedSiteSeal(host).catch(() => null);
   const current = sealCurrent(seal);
-  const title = current ? `${host}: security checked by Sitevakt` : `Is ${host} safe?`;
+  const title = current ? `${host}: security checked by Guardnote` : `Is ${host} safe?`;
   const sub = current ? `Checked ${sealDate(seal.checkedAt)}: no secret keys, no open database tables, no public .env or .git.` : "Check any live app for leaked keys, open Supabase tables and public .env files.";
   const image = ogImage(title, sub);
   return {
-    title: `${title} | Sitevakt`,
+    title: `${title} | Guardnote`,
     description: sub,
     alternates: { canonical: `/safe/${host}` },
     // Only a current seal is worth a search result; everything else is a page for the owner.
@@ -52,7 +52,7 @@ export default async function SiteSealPage({ params }: Params) {
       <p className="plugin-line">A check reads what the live site serves on that day. It is not an audit of the code or the servers behind it.</p>
     </> : <>
       <h1>Is {host} safe?</h1>
-      <p className="guide-lead">{lapsed ? `The last check of ${host} is older than ${SEAL_DAYS} days, so it no longer counts.` : `${host} has no current Sitevakt check.`} Only the site&apos;s owner can earn the badge, by proving they run the site and passing every check.</p>
+      <p className="guide-lead">{lapsed ? `The last check of ${host} is older than ${SEAL_DAYS} days, so it no longer counts.` : `${host} has no current Guardnote check.`} Only the site&apos;s owner can earn the badge, by proving they run the site and passing every check.</p>
       <p><Link className="cta-button" href={`/safe?url=${encodeURIComponent(host)}`}>Run the public checks on {host} →</Link></p>
     </>}
     <h2>Is your app safe?</h2>

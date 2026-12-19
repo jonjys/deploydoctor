@@ -28,9 +28,9 @@ export function GitHubConnect({ repoUrl, onSelect }: { repoUrl: string; onSelect
   const href = "/api/github/connect?repo=" + encodeURIComponent(repoUrl);
   return <div className="github-connect">
     {!status && !error && <p>{sv ? "Kontrollerar GitHub-anslutning…" : "Checking GitHub connection…"}</p>}
-    {status && !status.configured && !status.connected && <p role="status">{sv ? "GitHub-anslutningen behöver aktiveras en gång av Sitevakts ägare. Du ska inte behöva skapa en personlig token. Ditt pass gäller fortfarande." : "GitHub connection needs one-time activation by the Sitevakt owner. You should not need a personal token. Your pass remains valid."}</p>}
+    {status && !status.configured && !status.connected && <p role="status">{sv ? "GitHub-anslutningen behöver aktiveras en gång av Guardnotes ägare. Du ska inte behöva skapa en personlig token. Ditt pass gäller fortfarande." : "GitHub connection needs one-time activation by the Guardnote owner. You should not need a personal token. Your pass remains valid."}</p>}
     {status && (status.configured || status.connected) && <>
-      <p>{status.connected ? (sv ? `Ansluten som ${status.login}.` : `Connected as ${status.login}.`) : (sv ? "Anslut GitHub och välj vilka repon Sitevakt får läsa. Inga personliga tokens att skapa." : "Connect GitHub and choose which repositories Sitevakt may read. No personal tokens to create.")}</p>
+      <p>{status.connected ? (sv ? `Ansluten som ${status.login}.` : `Connected as ${status.login}.`) : (sv ? "Anslut GitHub och välj vilka repon Guardnote får läsa. Inga personliga tokens att skapa." : "Connect GitHub and choose which repositories Guardnote may read. No personal tokens to create.")}</p>
       <div className="github-connect-actions">{status.configured && <a className="cta-button" href={href}>{status.connected ? (sv ? "Anslut GitHub igen" : "Reconnect GitHub") : (sv ? "Anslut GitHub" : "Connect GitHub")}</a>}
         {status.connected && <button type="button" onClick={list} disabled={busy}>{sv ? "Välj privat repo" : "Choose private repository"}</button>}
         {status.installUrl && <a href={status.installUrl + "?repo=" + encodeURIComponent(repoUrl)}>{sv ? "Välj tillåtna repon på GitHub" : "Select allowed repositories on GitHub"} ↗</a>}

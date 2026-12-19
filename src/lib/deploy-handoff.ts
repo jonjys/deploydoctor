@@ -111,5 +111,5 @@ export function createDeployHandoff(base: ReportResults, head: ReportResults, re
 }
 
 export function handoffMarkdown(handoff: DeployHandoff, reportUrl: string): string {
-  return ["# Sitevakt — Deploy Handoff",`Report: ${reportUrl}`,`Base: ${handoff.baseCommitSha}`,`Head: ${handoff.headCommitSha}`,"Manual checklist. No task is automatically complete.",...handoff.tasks.map(task=>`\n- [ ] ${task.title} (${task.change}; ${task.confidence})\n  Source: ${task.file}:${task.line} at ${task.side === "base" ? handoff.baseCommitSha : handoff.headCommitSha}\n  Action: ${task.action}\n  Verify: ${task.verification}`),"\n## Manual release checks",...handoff.manualChecks.map(check=>`- [ ] ${check}`),"\n## Limits",...handoff.limitations.map(note=>`- ${note}`)].join("\n");
+  return ["# Guardnote — Deploy Handoff",`Report: ${reportUrl}`,`Base: ${handoff.baseCommitSha}`,`Head: ${handoff.headCommitSha}`,"Manual checklist. No task is automatically complete.",...handoff.tasks.map(task=>`\n- [ ] ${task.title} (${task.change}; ${task.confidence})\n  Source: ${task.file}:${task.line} at ${task.side === "base" ? handoff.baseCommitSha : handoff.headCommitSha}\n  Action: ${task.action}\n  Verify: ${task.verification}`),"\n## Manual release checks",...handoff.manualChecks.map(check=>`- [ ] ${check}`),"\n## Limits",...handoff.limitations.map(note=>`- ${note}`)].join("\n");
 }

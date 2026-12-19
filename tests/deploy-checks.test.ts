@@ -450,7 +450,7 @@ test("the new copy exists in English and Swedish, and the new guides use no dash
     const guide = guideBySlug(slug);
     assert.ok(guide, slug);
     assert.equal(guide.check, "Build configuration");
-    assert.equal(guide.sections.at(-1)?.heading, "How Sitevakt catches it");
+    assert.equal(guide.sections.at(-1)?.heading, "How Guardnote catches it");
     for (const text of [guide.title, guide.description, ...guide.sections.flatMap((section) => [section.heading, ...section.body])]) {
       assert.doesNotMatch(text, /[\u2013\u2014"\u201c\u201d\u201e]/, text);
     }

@@ -1,7 +1,7 @@
 import { BADGE_COLORS, BADGE_INK, badgeSvg } from "@/lib/report-badge";
 
-/** The one badge that never changes: the Scan with Sitevakt button a README links to its repository's instant scan. */
-const SVG = badgeSvg({ left: "Scan with", right: "Sitevakt", leftColor: BADGE_COLORS.neutral, color: BADGE_INK, label: "Scan with Sitevakt" });
+/** The one badge that never changes: the Scan with Guardnote button a README links to its repository's instant scan. */
+const SVG = badgeSvg({ left: "Scan with", right: "Guardnote", leftColor: BADGE_COLORS.neutral, color: BADGE_INK, label: "Scan with Guardnote" });
 
 /** GET /badge.svg: no database and no request data, the same bytes for everyone, so browsers and GitHub's image proxy keep it for a day. */
 export function GET() {

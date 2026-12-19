@@ -12,7 +12,7 @@ import { requestBodyError } from "@/lib/bounded-body";
  * Here the proof is two things only the buyer has together: the Checkout
  * Session ID (the cs_… reference on the payment in Stripe, or in the success
  * page address) and the email used at checkout. Both must match a completed,
- * paid Sitevakt checkout. Wrong combinations get one generic answer.
+ * paid Guardnote checkout. Wrong combinations get one generic answer.
  */
 export async function POST(request: Request) {
   const lang = langFromRequest(request);

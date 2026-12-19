@@ -8,7 +8,7 @@ const TITLE = "Is our website safe? The one-page CEO brief";
 const SUB = "A grade, what could hurt the business, what it can cost, and a ready-written message for your developer. 30 seconds, no account.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Sitevakt`,
+  title: `${TITLE} | Guardnote`,
   description: "For CEOs and owners who did not build their own website. Enter the address and get a plain-language brief: leaked keys, open customer data, hosting bill risks, missing legal pages and search visibility, what each can cost, and a message your developer can act on.",
   alternates: { canonical: "/ceo" },
   openGraph: { title: TITLE, description: SUB, url: "/ceo", type: "website", images: ogImage(TITLE, SUB).openGraph },

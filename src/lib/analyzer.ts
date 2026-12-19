@@ -481,7 +481,7 @@ const HOBBY_MAX_DURATION = 300;
 
 /**
  * crons and functions settings in vercel.json that fail on the Hobby plan, break Vercel's cron format or are ignored.
- * Sitevakt cannot see the plan, so these stay warnings and say when only Hobby is affected.
+ * Guardnote cannot see the plan, so these stay warnings and say when only Hobby is affected.
  */
 function vercelJsonFindings(raw: string, x: AnalysisText): Finding[] {
   let config: { crons?: unknown; functions?: unknown; fluid?: unknown } | null;

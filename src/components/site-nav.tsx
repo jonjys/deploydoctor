@@ -39,7 +39,7 @@ export async function SiteNav({ current, note }: { current?: NavPage; note?: Rea
   </>;
   const moreItems = <>{secondary.filter(item => item.href !== "/account").map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</>;
   return <nav className={styles.bar} aria-label={lang === "sv" ? "Huvudnavigation" : "Primary navigation"}>
-    <Link className={styles.brand} href="/" aria-label="Sitevakt home"><PulseMark /><span>Sitevakt</span></Link>
+    <Link className={styles.brand} href="/" aria-label="Guardnote home"><PulseMark /><span>Guardnote</span></Link>
     <div className={styles.desktop} aria-label="Main destinations">{navItems}
       <details className={styles.more}><summary>{lang === "sv" ? "Mer" : "More"} <span aria-hidden="true">⌄</span></summary><div className={styles.dropdown}>{moreItems}</div></details>
     </div>

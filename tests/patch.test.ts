@@ -142,9 +142,9 @@ test("checkout is one $5 payment that carries the quote and returns to the patch
   assert.deepEqual(params.adaptive_pricing, { enabled: false });
   assert.equal(params.expires_at, quote.expiresAt);
   assert.equal(params.locale, "sv");
-  // The internal id is frozen: open sessions and paid orders are matched on it. Buyers see the Sitevakt name.
+  // The internal id is frozen: open sessions and paid orders are matched on it. Buyers see the Guardnote name.
   assert.equal(params.metadata?.app, "patchjouren");
-  assert.equal(params.line_items?.[0].price_data?.product_data?.name, "Sitevakt: verifierad importpatch");
+  assert.equal(params.line_items?.[0].price_data?.product_data?.name, "Guardnote: verifierad importpatch");
   assert.equal(params.metadata?.report_id, reportId);
   assert.equal(params.success_url, "https://deploydoctor.example/patch/success?session_id={CHECKOUT_SESSION_ID}");
   assert.equal(params.cancel_url, `https://deploydoctor.example/r/${reportId}#check-imports`);

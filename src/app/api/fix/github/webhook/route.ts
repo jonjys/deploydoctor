@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * GitHub reports a commit status. Only Vercel's status on Sitevakt's own fix commit counts: a failure refunds
+ * GitHub reports a commit status. Only Vercel's status on Guardnote's own fix commit counts: a failure refunds
  * the $5 once, a success can put an opted-in public app on the Rescue Wall. Anything else is ignored.
  */
 export async function POST(request: Request) {

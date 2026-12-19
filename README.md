@@ -1,12 +1,12 @@
-<p align="center"><a href="https://deploydoctor.nyttolabs.com"><img src="docs/screenshot.jpg" alt="Sitevakt home page: scan a GitHub repo for what will break a Vercel deploy" width="900"></a></p>
+<p align="center"><a href="https://deploydoctor.nyttolabs.com"><img src="docs/screenshot.jpg" alt="Guardnote home page: scan a GitHub repo for what will break a Vercel deploy" width="900"></a></p>
 
-# Sitevakt
+# Guardnote
 
 **Find what will break your Vercel deploy before Vercel does.**
 
 **Live:** [deploydoctor.nyttolabs.com](https://deploydoctor.nyttolabs.com) · License: BSL 1.1 · Part of [Nytto Labs](https://www.nyttolabs.com/)
 
-Sitevakt scans a public GitHub repository for the mistakes that most often break a Vercel deploy and saves a shareable report. It reads the repository through the GitHub REST API. It does not clone, install, build, or execute the code it scans.
+Guardnote scans a public GitHub repository for the mistakes that most often break a Vercel deploy and saves a shareable report. It reads the repository through the GitHub REST API. It does not clone, install, build, or execute the code it scans.
 
 ## Features
 
@@ -88,7 +88,7 @@ The tests in [`tests/`](tests) cover the analyzer, the dependency, gitignore, No
 
 ## Part of Nytto Labs
 
-Sitevakt is one of the small, focused tools by [Nytto Labs](https://www.nyttolabs.com/). Nytto Labs, operated by Fredrik Kornelind (Tullinge, Sweden). Questions: support@nyttolabs.com.
+Guardnote is one of the small, focused tools by [Nytto Labs](https://www.nyttolabs.com/). Nytto Labs, operated by Fredrik Kornelind (Tullinge, Sweden). Questions: support@nyttolabs.com.
 
 ---
 
@@ -115,7 +115,7 @@ lets GitHub prove which repository is asking, and when the day's free scan is us
 warns and passes instead of blocking the pull request. With a pass the Action scans every push.
 
 ```yaml
-name: Sitevakt
+name: Guardnote
 on: pull_request
 jobs:
   deploydoctor:
@@ -188,7 +188,7 @@ Diagnosis of a pasted build log, and the repository diagnosis behind a fix, does
 
 `/fix` accepts a GitHub repository URL, a Vercel build log, or a `*.vercel.app` address (that last one still needs the GitHub repo). When the scanner can prove a repair, the diff and the pull request stay behind a $5 Stripe Checkout payment. Verified repairs cover import letter case, client `NEXT_PUBLIC_` / `VITE_` prefixes, `.env.example` placeholders, a Node 22 pin, Next/Vite settings on Vercel, and a missing dependency when no lockfile is committed. Supabase localhost site URLs and lockfile installs stay labeled instructions. A change that fails its own check is not sold. The first 50 fixes are free. The counter lives in `fix_promo`. The Stripe webhook validates `checkout.session.completed` and `checkout.session.async_payment_succeeded` before a fix is treated as paid. The buyer then opens the pull request from the success page; that request reads the Checkout Session again, so an unpaid or refunded session cannot open it. If Vercel's build of the fix commit fails, or no pull request could be opened, the charge is refunded.
 
-The pull request is opened by a separate GitHub App from the read-only private-scan app. That Fix app needs Contents write, Pull requests write, Commit statuses read and the `status` webhook event: Vercel reports each deployment as a commit status, and only Vercel's status on Sitevakt's own fix commit decides a refund. Until the app id, slug, private key and webhook secret are all set, the diagnosis stays free and nothing is offered or charged. A daily cron (`/api/cron/fix-reconcile`, `CRON_SECRET`) refunds paid fixes that never got a pull request. Set `GITHUB_FIX_APP_ID`, `GITHUB_FIX_APP_PRIVATE_KEY`, `GITHUB_FIX_APP_SLUG`, `GITHUB_FIX_APP_CLIENT_ID`, `GITHUB_FIX_APP_CLIENT_SECRET`, and `GITHUB_FIX_WEBHOOK_SECRET`. The webhook URL is `/api/fix/github/webhook`. The setup URL is `/api/fix/github/installed`. The OAuth callback is `/api/fix/github/callback`. Apply `supabase/migrations/20261103070000_fix_pr.sql`.
+The pull request is opened by a separate GitHub App from the read-only private-scan app. That Fix app needs Contents write, Pull requests write, Commit statuses read and the `status` webhook event: Vercel reports each deployment as a commit status, and only Vercel's status on Guardnote's own fix commit decides a refund. Until the app id, slug, private key and webhook secret are all set, the diagnosis stays free and nothing is offered or charged. A daily cron (`/api/cron/fix-reconcile`, `CRON_SECRET`) refunds paid fixes that never got a pull request. Set `GITHUB_FIX_APP_ID`, `GITHUB_FIX_APP_PRIVATE_KEY`, `GITHUB_FIX_APP_SLUG`, `GITHUB_FIX_APP_CLIENT_ID`, `GITHUB_FIX_APP_CLIENT_SECRET`, and `GITHUB_FIX_WEBHOOK_SECRET`. The webhook URL is `/api/fix/github/webhook`. The setup URL is `/api/fix/github/installed`. The OAuth callback is `/api/fix/github/callback`. Apply `supabase/migrations/20261103070000_fix_pr.sql`.
 
 `/rescue` lists a fixed app only when the owner opted in and the build passed. It shows the error summary and the live URL, not source.
 
@@ -197,7 +197,7 @@ The pull request is opened by a separate GitHub App from the read-only private-s
 Every public report offers a permanent repository badge and status page:
 
 ```md
-[![Sitevakt repo status](https://deploydoctor.nyttolabs.com/badge/OWNER/REPO.svg)](https://deploydoctor.nyttolabs.com/score/OWNER/REPO)
+[![Guardnote repo status](https://deploydoctor.nyttolabs.com/badge/OWNER/REPO.svg)](https://deploydoctor.nyttolabs.com/score/OWNER/REPO)
 ```
 
 The status uses the latest saved public scan of the default branch. It shows its date and commit,
@@ -224,7 +224,7 @@ Add the variables from `.env.example` to the Vercel project (Production and Prev
 
 ## License
 
-Sitevakt is source-available under the [Business Source License 1.1](LICENSE). You may read, fork, run it locally for private use and contribute. You may not offer it as a commercial hosted service that competes with [deploydoctor.nyttolabs.com](https://deploydoctor.nyttolabs.com). On 2029-09-27 the license changes to MIT.
+Guardnote is source-available under the [Business Source License 1.1](LICENSE). You may read, fork, run it locally for private use and contribute. You may not offer it as a commercial hosted service that competes with [deploydoctor.nyttolabs.com](https://deploydoctor.nyttolabs.com). On 2029-09-27 the license changes to MIT.
 
 ### Launch Readiness and production safety
 
@@ -243,7 +243,7 @@ Saved reports include Launch Readiness: blockers, review findings, evidence, nex
 
 ### PR Change Review
 
-Paste a same-repository GitHub PR URL into the scanner. Sitevakt compares the PR head with its merge base using the existing static checks: newly detected findings first, already-present findings separately, and observations no longer detected. Both commits and source locations are pinned. Partial scans and unmatched coverage go to review, not a new/fixed verdict. One comparison uses one existing scan allowance; private PRs retain paid owner authorization. It does not build or simulate the merged app. [Contract and accuracy rules](docs/pr-change-review.md).
+Paste a same-repository GitHub PR URL into the scanner. Guardnote compares the PR head with its merge base using the existing static checks: newly detected findings first, already-present findings separately, and observations no longer detected. Both commits and source locations are pinned. Partial scans and unmatched coverage go to review, not a new/fixed verdict. One comparison uses one existing scan allowance; private PRs retain paid owner authorization. It does not build or simulate the merged app. [Contract and accuracy rules](docs/pr-change-review.md).
 
 ### Multi-platform deployment analysis
 

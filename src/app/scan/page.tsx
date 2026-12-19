@@ -8,8 +8,8 @@ const TITLE = "Scan anything before you ship";
 const SUB = "Paste a repo, a live app, a build log or your .env. Leaked keys, open databases, bill leaks and broken builds, in one box.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Sitevakt`,
-  description: "One box for everything that can go wrong at launch. Paste a GitHub repo, a live app, a failed build log, a next.config, a SQL migration or an .env: Sitevakt runs every check that fits. Code and .env text is scanned in your browser and never uploaded.",
+  title: `${TITLE} | Guardnote`,
+  description: "One box for everything that can go wrong at launch. Paste a GitHub repo, a live app, a failed build log, a next.config, a SQL migration or an .env: Guardnote runs every check that fits. Code and .env text is scanned in your browser and never uploaded.",
   alternates: { canonical: "/scan" },
   openGraph: { title: TITLE, description: SUB, url: "/scan", type: "website", images: ogImage(TITLE, SUB).openGraph },
   twitter: { card: "summary_large_image", title: TITLE, images: ogImage(TITLE, SUB).twitter },
@@ -32,6 +32,6 @@ export default function ScanAnythingPage() {
       <li><strong>Fake payments</strong>: a Stripe webhook that never checks its signature.</li>
     </ul>
     <h2>Where it goes</h2>
-    <p>Pasted code, config, SQL and .env text is checked by JavaScript on this page: it is not sent to Sitevakt or anyone else. A repo name or a site address goes to the matching check (<Link href="/is-this-repo-safe">repo safety</Link>, <Link href="/safe">Is my app safe?</Link>, <Link href="/bill-check">bill check</Link>), which reads only what is public. A build log stays in this tab until you ask for <Link href="/diagnose">the AI diagnosis</Link>.</p>
+    <p>Pasted code, config, SQL and .env text is checked by JavaScript on this page: it is not sent to Guardnote or anyone else. A repo name or a site address goes to the matching check (<Link href="/is-this-repo-safe">repo safety</Link>, <Link href="/safe">Is my app safe?</Link>, <Link href="/bill-check">bill check</Link>), which reads only what is public. A build log stays in this tab until you ask for <Link href="/diagnose">the AI diagnosis</Link>.</p>
   </article></main>;
 }

@@ -7,7 +7,7 @@ import { langFromRequest, t } from "@/lib/i18n";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Did Sitevakt solve it? One answer per visitor per report or diagnosis; answering again replaces the answer.
+ * Did Guardnote solve it? One answer per visitor per report or diagnosis; answering again replaces the answer.
  * A report answer needs a report the visitor can open, so the counter cannot be filled with made-up ids.
  */
 export async function POST(request: Request) {
