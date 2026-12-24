@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!host) return {};
   const seal = await cachedSiteSeal(host).catch(() => null);
   const current = sealCurrent(seal);
-  const title = current ? `${host}: security checked by Guardnote` : `Is ${host} safe?`;
+  const title = current ? `${host}: security checked by DeployDoctor` : `Is ${host} safe?`;
   const sub = current ? `Checked ${sealDate(seal.checkedAt)}: no secret keys, no open database tables, no public .env or .git.` : "Check any live app for leaked keys, open Supabase tables and public .env files.";
   const image = ogImage(title, sub);
   return {
-    title: `${title} | Guardnote`,
+    title: `${title} | DeployDoctor`,
     description: sub,
     alternates: { canonical: `/safe/${host}` },
     // Only a current seal is worth a search result; everything else is a page for the owner.

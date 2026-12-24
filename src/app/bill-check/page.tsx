@@ -8,7 +8,7 @@ const TITLE = "Can strangers run up your Vercel bill?";
 const LINE = "One wildcard in next.config turns your image optimizer into a free image service for the whole internet. Check yours.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} Free live check | Guardnote`,
+  title: `${TITLE} Free live check | DeployDoctor`,
   description: "Paste your live Next.js app. Guardnote checks if anyone can use your /_next/image optimizer on your bill, and if every homepage visit runs a paid server function. Read-only, nothing saved.",
   alternates: { canonical: "/bill-check" },
   twitter: { card: "summary_large_image", title: TITLE, images: ogImage(TITLE, LINE).twitter },

@@ -1131,3 +1131,11 @@ html { scroll-padding-top: 92px; }
 .ceo-entry { display: block; margin: 0 0 22px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); text-decoration: none; line-height: 1.45; }
 .ceo-entry strong { color: var(--acid); font-weight: 600; }
 .ceo-entry:hover, .ceo-entry:focus-visible { border-color: var(--acid); }
+
+/* Deploy Rescue (EUR 49) on scan results, diagnoses and error pages. */
+.deploy-rescue-cta { margin: 28px 0; padding: 22px 24px; border: 1px solid var(--acid); border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.01) 60%), var(--panel, transparent); display: grid; gap: 10px; }
+.deploy-rescue-cta h2 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+.deploy-rescue-cta p { margin: 0; color: var(--muted); line-height: 1.55; }
+.deploy-rescue-cta ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
+.deploy-rescue-cta .cta-button { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--acid); color: #07120f; }
+.deploy-rescue-cta small { color: var(--muted); font-size: 12px; }

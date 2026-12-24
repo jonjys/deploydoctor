@@ -14,7 +14,7 @@ import { fixDiagnostics } from "@/lib/fix-pr/diagnostics";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Private Growth HQ | Guardnote",
+  title: "Private Growth HQ | DeployDoctor",
   robots: { index: false, follow: false, noarchive: true },
 };
 

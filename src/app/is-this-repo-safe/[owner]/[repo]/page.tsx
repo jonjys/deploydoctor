@@ -17,7 +17,7 @@ async function named({ params }: Params) {
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const name = await named(props);
   if (!name) return {};
-  const title = `Is ${name} safe to run? Malware check | Guardnote`;
+  const title = `Is ${name} safe to run? Malware check | DeployDoctor`;
   const image = `/api/repo-safety-card?repo=${encodeURIComponent(name)}`;
   return {
     title,

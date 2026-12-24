@@ -5,10 +5,10 @@ import { WebhookReviewForm } from "./webhook-review";
 import { ReplayLab } from "./replay-lab";
 import styles from "./replay-lab.module.css";
 
-const title = "Your webhook. Five failure cases. | Guardnote";
+const title = "Your webhook. Five failure cases. | DeployDoctor";
 const description = "Review pasted Stripe webhook code with line evidence and download a regression-test scaffold. Explore retries and crash recovery in a free simulation.";
 export const metadata = {
-  title: "Stripe Webhook Code Review & Regression Tests | Guardnote",
+  title: "Stripe Webhook Code Review & Regression Tests | DeployDoctor",
   description,
   alternates: { canonical: "/webhook-replay-lab" },
   openGraph: { title, description, url: "/webhook-replay-lab", type: "website", images: [{ url: "/webhook-replay-lab/opengraph-image", width: 1200, height: 630 }] },

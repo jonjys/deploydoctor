@@ -12,7 +12,7 @@ type Props = { params: Promise<{ owner: string; repo: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { owner, repo } = await params;
   if (!statusRepository(owner, repo)) return { title: "Repository status" };
-  return { title: `${owner}/${repo}: latest scan | Guardnote`, description: "Latest public scan, checked commit and findings. Static checks do not guarantee a successful deployment.",
+  return { title: `${owner}/${repo}: latest scan | DeployDoctor`, description: "Latest public scan, checked commit and findings. Static checks do not guarantee a successful deployment.",
     alternates: { canonical: `/score/${owner}/${repo}` }, robots: { index: false, follow: true } };
 }
 

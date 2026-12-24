@@ -7,6 +7,7 @@ import { useT } from "@/components/lang";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
 import { SolvedPrompt } from "@/components/solved-prompt";
+import { DeployRescueCta } from "@/components/deploy-rescue-cta";
 import { clearDiagnosis, loadDiagnosis, saveDiagnosis, type Diagnosis } from "@/lib/saved-diagnosis";
 import { clonedRepo } from "@/lib/vercel-log";
 
@@ -109,6 +110,7 @@ export function DiagnoseForm({ hasPass = false }: { hasPass?: boolean }) {
           <p>{t("diag.rescue.body")}</p>
           <ScanCheckoutButton plan="day">{t("diag.rescue.cta")}</ScanCheckoutButton>
         </div>}
+        {result.verdict === "diagnosed" && <DeployRescueCta context="diagnosis" />}
         <div className="diag-actions">
           <button className="cta-button" type="button" onClick={() => { clearDiagnosis(); setResult(null); setLog(""); }}>{t("diag.again")}</button>
           {!repo && <Link href="/">{t("diag.scanCta")} →</Link>}

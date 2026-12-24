@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Guardnote: why your deploy fails on Vercel";
+export const alt = "DeployDoctor: why your deploy fails on Vercel";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

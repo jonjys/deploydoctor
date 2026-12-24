@@ -5,7 +5,7 @@ import { SiteCheckForm } from "./site-check-form";
 import { ogImage } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Live site check: leaked keys, EU rules, VAT number, AI search | Guardnote",
+  title: "Live site check: leaked keys, EU rules, VAT number, AI search | DeployDoctor",
   description: "Paste your live site. Guardnote finds secret keys in the JavaScript every visitor downloads, checks the privacy, terms, returns and contact pages EU buyers expect, verifies your VAT number in VIES and tells you whether ChatGPT, Claude and Perplexity can read you.",
   alternates: { canonical: "/site-check" },
   twitter: { card: "summary_large_image", title: "Is your live site ready for buyers?", images: ogImage("Is your live site ready for buyers?", "Leaked keys, EU rules, VAT number and AI search in one free check.").twitter }, openGraph: { images: ogImage("Is your live site ready for buyers?", "Leaked keys, EU rules, VAT number and AI search in one free check.").openGraph, title: "Is your live site ready for buyers?", description: "Leaked keys, EU rules, VAT number and AI search in one free check. Values masked, nothing saved.", url: "/site-check", type: "website" },

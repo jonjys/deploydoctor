@@ -4,7 +4,7 @@ import { PRODUCTION_RULES } from "@/lib/production-rules";
 import { ogImage } from "@/lib/og";
 
 export const metadata = {
-  title: "Black Friday deployment checklist | Launch Readiness | Guardnote",
+  title: "Black Friday deployment checklist | Launch Readiness | DeployDoctor",
   description: "Check your GitHub repository for Vercel build, Stripe webhook and production configuration risks before launch. Static preflight with source evidence and next steps.",
   alternates: { canonical: "/launch-readiness" },
   openGraph: { images: ogImage("Check your deployment before the traffic arrives", "Build, payment and production configuration risks, with evidence.").openGraph, title: "Check your deployment before the traffic arrives", description: "Source-backed build, payment integration and production configuration risks. Static preflight, with clear limits.", url: "/launch-readiness", type: "website" },
