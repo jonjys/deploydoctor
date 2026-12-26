@@ -22,13 +22,13 @@ export async function generateMetadata({ params }: ErrorPageProps): Promise<Meta
   const { slug } = await params;
   if (consolidatedGuide(slug)) permanentRedirect(errorPagePath(slug));
   const page = errorPageBySlug(slug);
-  if (!page) return { title: "Error page not found | DeployDoctor" };
+  if (!page) return { title: "Error page not found | Guardnote" };
   return {
-    title: `${page.title} | DeployDoctor`,
+    title: `${page.title} | Guardnote`,
     description: page.description,
     alternates: { canonical: `/errors/${page.slug}` },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [OG_IMAGE.url] },
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ ...OG_IMAGE, alt: page.title }] },
+    openGraph: { type: "article", siteName: "Guardnote", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ ...OG_IMAGE, alt: page.title }] },
   };
 }
 
@@ -40,7 +40,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
   const schema = {
     "@context": "https://schema.org", "@type": "TechArticle", headline: page.title, description: page.description,
     dateModified: page.updated, url: `${SITE_URL}/errors/${page.slug}`, citation: page.docs.map((doc) => doc.url),
-    author: { "@type": "Organization", name: "DeployDoctor" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
+    author: { "@type": "Organization", name: "Guardnote" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
   };
   const deeper = page.relatedGuides.flatMap((guideSlug) => { const guide = guideBySlug(guideSlug); return guide ? [guide] : []; });
   return (

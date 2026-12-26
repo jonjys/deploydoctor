@@ -6,13 +6,13 @@ import { SITE_URL } from "@/lib/site";
 import { plans } from "@/lib/plans";
 
 export const metadata: Metadata = pageMeta({
-  title: "DeployDoctor MCP plugin — source-backed deployment checks",
+  title: "Guardnote MCP plugin — source-backed deployment checks",
   description: "Paste a build log in your AI chat: investigate missing modules, npm ERESOLVE and hydration mismatches with official docs and verification steps. Public repo scans also available.",
   path: "/ai-plugin",
 });
 export default function PluginPage() {
   const endpoint = `${SITE_URL}/api/mcp`;
-  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "DeployDoctor",
+  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Guardnote",
     applicationCategory: "DeveloperApplication", operatingSystem: "Web", url: `${SITE_URL}/ai-plugin`,
     description: "Static deployment checks for public GitHub repositories. No code execution.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "One free scan per day per source IP." } };

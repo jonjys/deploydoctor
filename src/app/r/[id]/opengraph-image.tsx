@@ -3,7 +3,7 @@ import { getReport } from "@/lib/reports";
 import { findingSummary, neutralReport, reportLabel, overallOf } from "@/lib/report-summary";
 import { isPartialPlaceholder } from "@/lib/report-insights";
 
-export const alt = "DeployDoctor report";
+export const alt = "Guardnote report";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

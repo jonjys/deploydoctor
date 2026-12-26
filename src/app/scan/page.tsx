@@ -8,7 +8,7 @@ const TITLE = "Scan anything before you ship";
 const SUB = "Paste a repo, a live app, a build log or your .env. Leaked keys, open databases, bill leaks and broken builds, in one box.";
 
 export const metadata: Metadata = {
-  title: `${TITLE} | DeployDoctor`,
+  title: `${TITLE} | Guardnote`,
   description: "One box for everything that can go wrong at launch. Paste a GitHub repo, a live app, a failed build log, a next.config, a SQL migration or an .env: Guardnote runs every check that fits. Code and .env text is scanned in your browser and never uploaded.",
   alternates: { canonical: "/scan" },
   openGraph: { title: TITLE, description: SUB, url: "/scan", type: "website", images: ogImage(TITLE, SUB).openGraph },

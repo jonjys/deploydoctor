@@ -23,16 +23,18 @@ function sourceFiles(dir: string): string[] {
 /** Lines that define page metadata: titles, Open Graph site names, app names and preview alt text. */
 const METADATA_LINE = /title|siteName|applicationName|export const alt|ogImage\(/;
 
-test("no page title or metadata field carries the Guardnote brand", () => {
+// Guardnote is the intentional brand (PR #125). Metadata titles keep it; the old
+// name only survives in the footer's "Formerly DeployDoctor" note.
+test("page titles and metadata fields keep the Guardnote brand", () => {
   const leaks: string[] = [];
   for (const file of sourceFiles(join(root, "src"))) {
     readFileSync(file, "utf8").split("\n").forEach((line, index) => {
-      if (/guardnote/i.test(line) && METADATA_LINE.test(line)
-        // In-page headings and badge alt text are the visible Guardnote UI, not search metadata.
-        && !/reviews-title|solved\.title|badge/i.test(line)
-        // Improvement and launch-plan items are report content, not page metadata.
-        && !/growth\/github\//.test(file)
-        && !/lib\/(improvements|launch-plan|ai-diagnose|deploy-handoff)\.ts$/.test(file)) {
+      if (/deploydoctor/i.test(line) && METADATA_LINE.test(line)
+        && !/formerly deploydoctor|hette tidigare deploydoctor/i.test(line)
+        // Legal pages kept the old name before PR #125; not part of this change.
+        && !/src\/app\/(privacy|refunds|terms)\/page\.tsx$/.test(file)
+        // Third-party badge link whose URL slug contains the old product name.
+        && !/launchbuff\.com/.test(line)) {
         leaks.push(file.slice(root.length) + ":" + (index + 1) + " " + line.trim().slice(0, 120));
       }
     });
@@ -40,12 +42,12 @@ test("no page title or metadata field carries the Guardnote brand", () => {
   assert.deepEqual(leaks, []);
 });
 
-test("the home page search title keeps its query wording and ends in DeployDoctor", () => {
+test("the home page search title keeps its query wording and ends in Guardnote", () => {
   const i18n = read("src/lib/i18n.ts");
-  assert.match(i18n, /"meta\.title": "Vercel deploy failed\? Free GitHub repo scan \| DeployDoctor"/);
-  assert.match(i18n, /"meta\.title": "Vercel-deploy misslyckas\? Gratis GitHub-skanning \| DeployDoctor"/);
-  assert.match(read("src/app/layout.tsx"), /applicationName: "DeployDoctor"/);
-  assert.match(read("src/lib/seo.ts"), /siteName: "DeployDoctor"/);
+  assert.match(i18n, /"meta\.title": "Vercel deploy failed\? Free GitHub repo scan \| Guardnote"/);
+  assert.match(i18n, /"meta\.title": "Vercel-deploy misslyckas\? Gratis GitHub-skanning \| Guardnote"/);
+  assert.match(read("src/app/layout.tsx"), /applicationName: "Guardnote"/);
+  assert.match(read("src/lib/seo.ts"), /siteName: "Guardnote"/);
 });
 
 test("the Deploy Rescue CTA links to the same Stripe Payment Link the home page already uses", () => {

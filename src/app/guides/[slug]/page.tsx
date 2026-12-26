@@ -16,13 +16,13 @@ type GuideProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: GuideProps): Promise<Metadata> {
   const { slug } = await params;
   const guide = guideBySlug(slug);
-  if (!guide) return { title: "Guide not found | DeployDoctor" };
+  if (!guide) return { title: "Guide not found | Guardnote" };
   return {
-    title: `${guide.title} | DeployDoctor`,
+    title: `${guide.title} | Guardnote`,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
     twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: [OG_IMAGE.url] },
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ ...OG_IMAGE, alt: guide.title }] },
+    openGraph: { type: "article", siteName: "Guardnote", url: `/guides/${guide.slug}`, title: guide.title, description: guide.description, images: [{ ...OG_IMAGE, alt: guide.title }] },
   };
 }
 
@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: GuideProps) {
   const schema = {
     "@context": "https://schema.org", "@type": "TechArticle", headline: guide.title, description: guide.description,
     dateModified: guide.updated, url: `${SITE_URL}/guides/${guide.slug}`, citation: guide.docs?.map((doc) => doc.url),
-    author: { "@type": "Organization", name: "DeployDoctor" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
+    author: { "@type": "Organization", name: "Guardnote" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
   };
   const others = relatedGuides(guide);
   return (

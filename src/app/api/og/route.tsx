@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 /** 1200x630 link preview with a page's own title. Text only, bounded lengths, cached at the CDN. */
 export function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const title = (params.get("title") ?? "DeployDoctor").slice(0, 90);
+  const title = (params.get("title") ?? "Guardnote").slice(0, 90);
   const sub = (params.get("sub") ?? "").slice(0, 140);
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 76px", background: "#10231c", color: "#f4f2eb" }}>

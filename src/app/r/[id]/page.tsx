@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promis
     title,
     description,
     robots: privateNoindex,
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/r/${id}`, title, description },
+    openGraph: { type: "article", siteName: "Guardnote", url: `/r/${id}`, title, description },
     twitter: { card: "summary_large_image", title, description },
   };
 }

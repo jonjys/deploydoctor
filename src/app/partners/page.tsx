@@ -8,7 +8,7 @@ import { ogImage } from "@/lib/og";
 
 const copy = {
   en: {
-    title: "Agency partners | DeployDoctor",
+    title: "Agency partners | Guardnote",
     description: "How an agency slug is added to an audit payment link with client_reference_id. This page does not publish a price.",
     kicker: "AGENCY PARTNERS",
     h1: "Send clients whose Vercel deploys break.",
@@ -48,7 +48,7 @@ const copy = {
     } satisfies PartnerDeskLabels,
   },
   sv: {
-    title: "Byråpartner | DeployDoctor",
+    title: "Byråpartner | Guardnote",
     description: "Hur en byrås slug läggs till på en granskningslänk med client_reference_id. Sidan publicerar inget pris.",
     kicker: "BYRÅPARTNER",
     h1: "Skicka kunder vars Vercel-deploys går sönder.",
@@ -96,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: text.title,
     description: text.description,
     alternates: { canonical: "/partners" },
-    twitter: { card: "summary_large_image", title: "DeployDoctor for agencies", images: ogImage("DeployDoctor for agencies", "Deployment checks for every client repository you ship.").twitter }, openGraph: { images: ogImage("DeployDoctor for agencies", "Deployment checks for every client repository you ship.").openGraph, title: text.title, description: text.description, url: "/partners", type: "website" },
+    twitter: { card: "summary_large_image", title: "Guardnote for agencies", images: ogImage("Guardnote for agencies", "Deployment checks for every client repository you ship.").twitter }, openGraph: { images: ogImage("Guardnote for agencies", "Deployment checks for every client repository you ship.").openGraph, title: text.title, description: text.description, url: "/partners", type: "website" },
   };
 }
 

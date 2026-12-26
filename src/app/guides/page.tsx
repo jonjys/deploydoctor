@@ -5,10 +5,10 @@ import { SiteNav } from "@/components/site-nav";
 import { guides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Vercel deployment troubleshooting guides | DeployDoctor",
+  title: "Vercel deployment troubleshooting guides | Guardnote",
   description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.",
-  twitter: { card: "summary_large_image", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
-  openGraph: { type: "website", url: "/guides", title: "Vercel deployment troubleshooting guides | DeployDoctor", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
+  twitter: { card: "summary_large_image", title: "Vercel deployment troubleshooting guides | Guardnote", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
+  openGraph: { type: "website", url: "/guides", title: "Vercel deployment troubleshooting guides | Guardnote", description: "Fix Vercel deployment issues with practical guides for Next.js, Vite, SvelteKit, pnpm, Supabase, build configuration and runtime errors.", images: [OG_IMAGE.url] },
   alternates: { canonical: "/guides" },
 };
 
