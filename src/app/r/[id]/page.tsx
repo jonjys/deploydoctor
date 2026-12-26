@@ -22,6 +22,7 @@ import { SolvedPrompt } from "@/components/solved-prompt";
 import { WatchBox } from "@/components/watch-box";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
 import { ScanPassCta } from "@/components/scan-pass-cta";
+import { DeployRescueCta } from "@/components/deploy-rescue-cta";
 import { PatchOffer } from "@/components/patch-offer";
 import { privateNoindex } from "@/lib/indexing";
 import { SITE_URL } from "@/lib/site";
@@ -270,6 +271,9 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
       {launchPlan && <LaunchPlanSection plan={launchPlan} unlocked={Boolean(plan)} lang={lang} reportId={id} repoUrl={report.repo_url} />}
 
       {!plan && !launchPlan && <ScanPassCta t={t} repoUrl={report.repo_url} />}
+
+      {/* Deploy Rescue (EUR 49) when the scan found something to act on. */}
+      {actionable.length > 0 && <DeployRescueCta context="report" />}
 
       <ReportImprovements items={improvements} lang={lang} isPrivate={Boolean(report.is_private)} share={share} />
 

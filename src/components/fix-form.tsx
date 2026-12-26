@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useT } from "@/components/lang";
+import { DeployRescueCta } from "@/components/deploy-rescue-cta";
 
 type Item = { title: string; status: string; file?: string; line?: number; problem: string };
 type Offer = {
@@ -94,6 +95,7 @@ export function FixForm({ initialTarget, github, purchasesEnabled }: { initialTa
           {offer.fixAvailable === false && <p>{t("fix.soon")}</p>}
           {offer.fixAvailable !== false && offer.eligible === false && !offer.isPrivate && <p>{t("fix.none")}</p>}
           {prUrl && <p><a href={prUrl}>Pull request</a></p>}
+          {(offer.items ?? []).length > 0 && <DeployRescueCta context="fix" />}
         </section>
       )}
     </>

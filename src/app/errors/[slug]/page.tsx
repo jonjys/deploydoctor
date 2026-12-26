@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
 import { GuideText } from "@/components/guide-text";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
+import { DeployRescueCta } from "@/components/deploy-rescue-cta";
 import { errorPageBySlug, activeErrorPages, otherErrorPages } from "@/lib/error-pages";
 import { guideBySlug } from "@/lib/guides";
 import { plans } from "@/lib/plans";
@@ -79,6 +80,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
             <Link href="/diagnose">Build already failed? Paste the log →</Link>
           </div>
         </aside>
+        <DeployRescueCta context="error" />
         {deeper.length > 0 && (
           <nav className="guide-more" aria-label="Longer guides on this topic">
             <strong>Longer guides on this topic</strong>
