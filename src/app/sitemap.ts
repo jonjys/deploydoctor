@@ -6,6 +6,7 @@ import { activeErrorPages } from "@/lib/error-pages";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/evidence-check.html`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/site-check`, lastModified: "2026-11-06", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/privacy`, lastModified: "2026-11-06", changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: "2026-11-06", changeFrequency: "yearly", priority: 0.3 },
