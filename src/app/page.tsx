@@ -80,6 +80,11 @@ export default async function Home() {
           <span className={styles.pathTitle}>{sv ? "Skanna vad som helst" : "Scan anything"} <span aria-hidden="true">↗</span></span>
           <span className={styles.pathCopy}>{sv ? "Ett repo, en liveapp, en bygglogg, din .env eller next.config. Läckta nycklar, öppna databaser, fakturaläckor och trasiga builds i en och samma ruta. Kod skannas i din webbläsare och laddas aldrig upp." : "A repo, a live app, a build log, your .env or next.config. Leaked keys, open databases, bill leaks and broken builds, in one box. Code is scanned in your browser and never uploaded."}</span>
         </Link>
+        <a href="/evidence-check.html" className={styles.path}>
+          <span className={styles.step}>{sv ? "NYTT / KONTROLLERA AI:S ARBETE" : "NEW / VERIFY AI WORK"}</span>
+          <span className={styles.pathTitle}>{sv ? "Sa din AI att jobbet var klart?" : "Your AI said the job was done?"} <span aria-hidden="true">↗</span></span>
+          <span className={styles.pathCopy}>{sv ? "Gör om färdigrapporten till en bevischecklista och en uppföljningsprompt. Gratis, lokal kontroll på engelska, utan konto." : "Turn a completion report into an evidence checklist and a follow-up prompt. Free, runs locally, no account."}</span>
+        </a>
         <Link href="/bill-check" className={styles.path}>
           <span className={styles.step}>{sv ? "DIN VERCEL-FAKTURA" : "YOUR VERCEL BILL"}</span>
           <span className={styles.pathTitle}>{sv ? "Kan främlingar driva upp din Vercel-faktura?" : "Can strangers run up your Vercel bill?"} <span aria-hidden="true">↗</span></span>
