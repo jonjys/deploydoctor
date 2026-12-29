@@ -107,7 +107,7 @@ test("cli: prints one table row per check with the first finding, the report lin
   assert.match(stdout, /^Fail\s+Broken imports\s+src\/app\/page\.tsx:12$/m);
   assert.match(stdout, /^Review\s+Environment variables\s+src\/lib\/db\.ts:3$/m);
   assert.match(stdout, /^Pass\s+Vercel-incompatible server code$/m);
-  assert.match(stdout, /^DeployDoctor: acme\/web @ main 01234567$/m);
+  assert.match(stdout, /^Guardnote: acme\/web @ main 01234567$/m);
   assert.match(stdout, /1 failed, 1 to review, 1 passed\./);
   assert.match(stdout, new RegExp(`^Report: ${SITE}/r/${ID}$`, "m"));
   assert.match(stdout, /Free scans: 1 a day per IP\. Nothing was cloned or executed on this machine\./);
@@ -186,7 +186,7 @@ test("cli: 402 for a private repository, API errors and a non-JSON answer all ex
   assert.doesNotMatch(lapsed.stderr, /[–—"]/);
   const broken = await run(["acme/broken", "--api", api]);
   assert.equal(broken.code, 2);
-  assert.match(broken.stderr, /DeployDoctor returned 500: Could not save the report\./);
+  assert.match(broken.stderr, /Guardnote returned 500: Could not save the report\./);
   const missing = await run(["acme/missing", "--api", api]);
   assert.equal(missing.code, 2);
   assert.match(missing.stderr, /404: Repository not found/);
@@ -195,7 +195,7 @@ test("cli: 402 for a private repository, API errors and a non-JSON answer all ex
   assert.match(html.stderr, /returned 502 with an unexpected answer/);
   const offline = await run(["acme/web", "--api", "http://127.0.0.1:1"]);
   assert.equal(offline.code, 2);
-  assert.match(offline.stderr, /DeployDoctor did not answer at http:\/\/127\.0\.0\.1:1/);
+  assert.match(offline.stderr, /Guardnote did not answer at http:\/\/127\.0\.0\.1:1/);
 });
 
 test("cli: resolves the repository from the git origin, otherwise prints a one-line hint and exits 2", { skip: !hasGit && "git is not installed" }, async () => {

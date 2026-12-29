@@ -84,7 +84,7 @@ test("the validator itself catches the mistakes the registry would reject", () =
 
 test("server.json lists the live remote server under the GitHub namespace, in step with the plugin files", () => {
   assert.equal(server.name, "io.github.jonjys/deploydoctor");
-  assert.equal(server.title, "DeployDoctor");
+  assert.equal(server.title, "Guardnote");
   // GitHub login publishes io.github.<owner>/*, so the owner is the repository's.
   const repository = server.repository as { url: string; source: string; id: string };
   const owner = /^https:\/\/github\.com\/([^/]+)\/[^/]+$/.exec(repository.url)?.[1];
@@ -107,7 +107,7 @@ test("server.json lists the live remote server under the GitHub namespace, in st
 
 test("the plugin README tells the owner how to publish the listing and where else to submit it", () => {
   const readme = read("plugins/deploydoctor/README.md");
-  const section = readme.slice(readme.indexOf("## Listing DeployDoctor in MCP directories"));
+  const section = readme.slice(readme.indexOf("## Listing Guardnote in MCP directories"));
   assert.ok(section.length > 200, "section exists");
   assert.match(section, /mcp-publisher login github/);
   assert.match(section, /mcp-publisher publish/);

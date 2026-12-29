@@ -17,7 +17,7 @@ npx deploydoctor
 One row per check with the first file and line, then the summary and a link to the saved report, which anyone with the link can read.
 
 ```
-DeployDoctor: vercel/commerce @ main 1a2b3c4d
+Guardnote: vercel/commerce @ main 1a2b3c4d
 
 Status  Check                               Where
 Fail    Broken imports                      src/app/page.tsx:12
@@ -38,7 +38,7 @@ Exit codes: 0 when no check is red, 1 when a check is red (so it works as a pre-
 | `owner/repo` or a github.com URL | The repository to scan. Without it, the git origin of the current folder. |
 | `--checks next,vercel,env,supabase,prisma` | Run only these categories. The detected stack decides when left out. |
 | `--json` | Print the report as JSON, the same shape as `GET /api/reports/<id>`, also for errors. |
-| `--api <url>` | Another DeployDoctor instance, for self-hosting or tests. |
+| `--api <url>` | Another Guardnote instance, for self-hosting or tests. |
 | `DEPLOYDOCTOR_TOKEN` | An API token from My scans. With one, scans are never subject to the free daily limit. |
 
 ## Free allowance
@@ -51,7 +51,7 @@ DEPLOYDOCTOR_TOKEN=ddt_... npx deploydoctor
 
 ## What it does and does not do
 
-The CLI sends only the repository URL and your chosen checks to DeployDoctor. The server reads the repository through the GitHub API: nothing is cloned, installed, built or executed, on your machine or on the server. The nine checks are static: case-sensitive imports that only resolve on macOS, packages that are used but not declared, `process.env` reads without a fallback that no `.env.example` documents, Node-only modules on the Edge runtime, Prisma without `prisma generate`, live secrets in source, and more. A green result means those checks passed, not that the deploy will succeed; it does not run your build or your tests.
+The CLI sends only the repository URL and your chosen checks to Guardnote. The server reads the repository through the GitHub API: nothing is cloned, installed, built or executed, on your machine or on the server. The nine checks are static: case-sensitive imports that only resolve on macOS, packages that are used but not declared, `process.env` reads without a fallback that no `.env.example` documents, Node-only modules on the Edge runtime, Prisma without `prisma generate`, live secrets in source, and more. A green result means those checks passed, not that the deploy will succeed; it does not run your build or your tests.
 
 The CLI scans public repositories. For a private repository use the website with a pass, or the [GitHub Action](https://deploydoctor.nyttolabs.com/ci) with `github-token`.
 
@@ -74,4 +74,4 @@ npm publish --access public
 
 ## License
 
-Business Source License 1.1, like DeployDoctor itself. See LICENSE.
+Business Source License 1.1, like Guardnote itself. See LICENSE.

@@ -44,7 +44,7 @@ test("a used free scan is written to the job summary with the pricing link", () 
   writeFileSync(summaryFile, "");
   const result = run(429, { paywall: true, error: "One free scan used" }, false, { GITHUB_STEP_SUMMARY: summaryFile });
   assert.equal(result.status, 0, result.stderr);
-  const sentence = "DeployDoctor: today's free scan for acme/site is used (One free scan used). Unlimited scans: https://deploydoctor.example/pricing";
+  const sentence = "Guardnote: today's free scan for acme/site is used (One free scan used). Unlimited scans: https://deploydoctor.example/pricing";
   assert.equal(readFileSync(summaryFile, "utf8"), `${sentence}\n`);
   assert.ok(result.stdout.includes(`::warning::${sentence}`), result.stdout);
 });
@@ -52,7 +52,7 @@ test("a used free scan is written to the job summary with the pricing link", () 
 test("quota-exhausted: fail turns a used free scan into a failed job, and other values are rejected", () => {
   const failed = run(429, { paywall: true, error: "One free scan used" }, false, { DD_QUOTA_EXHAUSTED: "fail" });
   assert.equal(failed.status, 1, failed.stderr);
-  assert.match(failed.stdout, /::error::DeployDoctor: today's free scan for acme\/site is used/);
+  assert.match(failed.stdout, /::error::Guardnote: today's free scan for acme\/site is used/);
   assert.doesNotMatch(failed.stdout, /::warning::/);
   // Spelled out as warn, the default behaviour stays.
   assert.equal(run(429, { paywall: true }, false, { DD_QUOTA_EXHAUSTED: "WARN" }).status, 0);
@@ -81,7 +81,7 @@ test("GitHub rate limiting and capacity failures are not mistaken for a free quo
   for (const data of [{ error: "GitHub rate limit" }, { paywall: false, error: "Scanner busy" }]) {
     const result = run(429, data);
     assert.equal(result.status, 1, result.stderr);
-    assert.match(result.stdout, /::error::DeployDoctor returned 429/);
+    assert.match(result.stdout, /::error::Guardnote returned 429/);
     assert.doesNotMatch(result.stdout, /::warning::/);
   }
 });
@@ -90,7 +90,7 @@ test("paid requests cannot silently skip payment or capacity failures", () => {
   for (const status of [401, 402, 429]) {
     const result = run(status, { paywall: true, error: "Rejected" }, true);
     assert.equal(result.status, 1, result.stderr);
-    assert.match(result.stdout, new RegExp(`::error::DeployDoctor returned ${status}`));
+    assert.match(result.stdout, new RegExp(`::error::Guardnote returned ${status}`));
   }
 });
 

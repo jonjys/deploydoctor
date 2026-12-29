@@ -13,7 +13,7 @@ test("privacy, terms and refund pages exist, are in the sitemap and are never re
   }
 });
 
-test("the shared footer and pricing carry the legal links, and DeployDoctor passes its own site check", () => {
+test("the shared footer and pricing carry the legal links, and Guardnote passes its own site check", () => {
   // Every page, the homepage included, gets the shared footer from the root layout.
   assert.match(read("src/components/site-footer.tsx"), /<LegalLinks \/>/);
   assert.match(read("src/app/layout.tsx"), /<SiteFooter \/>/);
@@ -38,7 +38,7 @@ test("the legal pages name the operator the way Nytto Labs does elsewhere and pu
 test("the refund policy states the 14-day withdrawal right and matches the fix refund rules in code", () => {
   const refunds = read("src/app/refunds/page.tsx");
   assert.match(refunds, /14 days/);
-  assert.match(refunds, /Vercel reports that its build of the commit DeployDoctor made has failed/);
+  assert.match(refunds, /Vercel reports that its build of the commit Guardnote made has failed/);
   assert.match(refunds, /Only Vercel&apos;s result on that commit counts/);
   assert.match(read("src/lib/fix-pr/outcome.ts").concat(read("src/lib/fix-pr/refund.ts")), /Vercel/);
 });

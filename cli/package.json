@@ -1,7 +1,7 @@
 {
   "name": "deploydoctor",
   "version": "0.1.0",
-  "description": "Scan a public GitHub repository for the mistakes that break a Vercel deploy, from the terminal. Static analysis on DeployDoctor's server: nothing is cloned or executed on your machine.",
+  "description": "Scan a public GitHub repository for the mistakes that break a Vercel deploy, from the terminal. Static analysis on Guardnote's server: nothing is cloned or executed on your machine.",
   "type": "module",
   "bin": {
     "deploydoctor": "./bin.mjs"

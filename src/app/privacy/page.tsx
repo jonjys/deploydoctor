@@ -5,8 +5,8 @@ import { SiteNav } from "@/components/site-nav";
 import { LEGAL_UPDATED, OPERATOR, OPERATOR_LINE } from "@/lib/operator";
 
 export const metadata: Metadata = pageMeta({
-  title: "Privacy policy | DeployDoctor",
-  description: "What DeployDoctor stores, who else receives it, how long it is kept and how to have it deleted.",
+  title: "Privacy policy | Guardnote",
+  description: "What Guardnote stores, who else receives it, how long it is kept and how to have it deleted.",
   path: "/privacy",
 });
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return <main className="site-shell"><SiteNav /><article className="guide legal-page">
     <p className="section-kicker">LEGAL</p>
     <h1>Privacy policy</h1>
-    <p className="guide-lead">What DeployDoctor stores, who else receives it, how long it is kept and how to have it deleted. Last updated {LEGAL_UPDATED}.</p>
+    <p className="guide-lead">What Guardnote stores, who else receives it, how long it is kept and how to have it deleted. Last updated {LEGAL_UPDATED}.</p>
 
     <h2>Who is responsible</h2>
     <p>{OPERATOR_LINE} {OPERATOR.operatedBy}, a Swedish sole trader trading as {OPERATOR.name}, is the controller for the personal data described here. Write to {privacy} about anything on this page.</p>
@@ -30,31 +30,31 @@ export default function PrivacyPage() {
 
     <h2>GitHub access</h2>
     <ul>
-      <li>A read-only GitHub token you paste, or a GitHub sign-in you approve for scanning, is kept only in an encrypted cookie in your browser for at most 8 hours and is never written to our database. If you select repositories on GitHub for private scans, the read-only DeployDoctor GitHub App stays installed on your account until you uninstall it there; we can read those repositories only while that sign-in cookie is valid.</li>
+      <li>A read-only GitHub token you paste, or a GitHub sign-in you approve for scanning, is kept only in an encrypted cookie in your browser for at most 8 hours and is never written to our database. If you select repositories on GitHub for private scans, the read-only Guardnote GitHub App stays installed on your account until you uninstall it there; we can read those repositories only while that sign-in cookie is valid.</li>
       <li>A GitHub sign-in you approve for a fix is kept only in an encrypted cookie in your browser for at most 8 hours and is never written to our database. It can write to the repositories where the Fix app is installed, and we use it only to check that the fix can be delivered and to open the fix pull request. A token you paste to open a patch pull request is used for that one request and not kept.</li>
-      <li>If you install the DeployDoctor Fix GitHub App, it stays installed on your GitHub account until you uninstall it. While it is installed, DeployDoctor can create short-lived tokens with write access to the repositories you selected, the installation ID is stored with the Stripe checkout of a paid fix, and GitHub sends us commit status events for those repositories. We use those events only to see whether a fix commit&apos;s build passed. The app writes only the branch, commit and pull request it describes. Uninstall it on GitHub to end this access.</li>
+      <li>If you install the DeployDoctor Fix GitHub App, it stays installed on your GitHub account until you uninstall it. While it is installed, Guardnote can create short-lived tokens with write access to the repositories you selected, the installation ID is stored with the Stripe checkout of a paid fix, and GitHub sends us commit status events for those repositories. We use those events only to see whether a fix commit&apos;s build passed. The app writes only the branch, commit and pull request it describes. Uninstall it on GitHub to end this access.</li>
     </ul>
 
     <h2>Purchases</h2>
-    <p>Payments are processed by Stripe; DeployDoctor never sees your card details. After you buy a pass or subscription we store your email address, your Stripe customer ID, the plan, its status and when it ends. If you bought a &quot;Fix this one&quot; or &quot;Fix all&quot; repair (no longer sold), we also store your email address, Stripe customer ID, the report and failed check it was for, the plan, its status, anything you typed in the checkout field and the patch we delivered; these orders are listed under My scans in a browser that holds your purchase cookie. Stripe keeps the checkout details, which include the repository you were scanning when you bought (a private repository&apos;s name too) and anything you typed in the optional checkout field. For a patch or a fix pull request, Stripe also keeps the report ID and an encrypted copy of the patch, and for a fix any live site address, error summary, Rescue Wall choice and GitHub installation ID.</p>
+    <p>Payments are processed by Stripe; Guardnote never sees your card details. After you buy a pass or subscription we store your email address, your Stripe customer ID, the plan, its status and when it ends. If you bought a &quot;Fix this one&quot; or &quot;Fix all&quot; repair (no longer sold), we also store your email address, Stripe customer ID, the report and failed check it was for, the plan, its status, anything you typed in the checkout field and the patch we delivered; these orders are listed under My scans in a browser that holds your purchase cookie. Stripe keeps the checkout details, which include the repository you were scanning when you bought (a private repository&apos;s name too) and anything you typed in the optional checkout field. For a patch or a fix pull request, Stripe also keeps the report ID and an encrypted copy of the patch, and for a fix any live site address, error summary, Rescue Wall choice and GitHub installation ID.</p>
     <p>For a fix pull request we store the repository, the diagnosed commit, our fix commit, the pull request address, whether the repository is private, the amount, the Stripe checkout and payment IDs and any refund ID. We also store a short error summary taken from our diagnosis, which also appears in the pull request description. If you give them, we store your live site address and whether you agreed to the public Rescue Wall. The wall shows the repository name, error summary, live address and pull request only for public repositories, and only when the person who ordered the fix ticked the Rescue Wall box, gave a live address, and Vercel reported that the fix commit built successfully.</p>
 
     <h2>What you type in</h2>
     <ul>
-      <li><strong>AI build-log diagnosis.</strong> The log you paste is sent to Anthropic&apos;s Claude for analysis. Before it leaves our server, these formats are masked: Stripe secret, restricted, test and webhook keys (publishable keys are not), OpenAI and Anthropic API keys, AWS access key IDs (not AWS secret keys), GitHub personal access tokens (ghp_ and github_pat_), Supabase secret keys, JWTs (Supabase keys included) and private keys. Passwords in database URLs, other tokens and personal data such as names and email addresses are not masked, so remove them before you paste. DeployDoctor does not store the log; your browser keeps the log, exactly as you pasted it, and its diagnosis until you close the tab.</li>
+      <li><strong>AI build-log diagnosis.</strong> The log you paste is sent to Anthropic&apos;s Claude for analysis. Before it leaves our server, these formats are masked: Stripe secret, restricted, test and webhook keys (publishable keys are not), OpenAI and Anthropic API keys, AWS access key IDs (not AWS secret keys), GitHub personal access tokens (ghp_ and github_pat_), Supabase secret keys, JWTs (Supabase keys included) and private keys. Passwords in database URLs, other tokens and personal data such as names and email addresses are not masked, so remove them before you paste. Guardnote does not store the log; your browser keeps the log, exactly as you pasted it, and its diagnosis until you close the tab.</li>
       <li><strong>Watch this repo.</strong> We store your email address and the repository, send a confirmation email and then an alert only when new problems appear. While a watch is confirmed, we rescan the repository once a day after it gets new commits, and each rescan is saved as a new public report of that repository (see Public repositories above). Unconfirmed sign-ups are deleted by a daily job once their latest confirmation link is 7 days old. After you unsubscribe no more email is sent, and the address stays on record, marked unsubscribed, until you ask us to delete it.</li>
       <li><strong>Reviews and ideas.</strong> We store the name, text and rating you submit. A review is shown publicly (name, text, rating and date) only if you agreed and it has been approved. Ideas are never published.</li>
       <li><strong>&quot;Did this solve it?&quot;</strong> Your answer is stored with the report or diagnosis ID and the keyed hash of your IP address described below, so one visitor counts once. Only the total is shown.</li>
     </ul>
 
     <h2>Live site check and leak check</h2>
-    <p>We fetch the site you enter from our server, identifying as DeployDoctor. We read its homepage, the JavaScript files it loads from the same host, robots.txt, a few usual policy addresses and two made-up addresses that show whether the site answers every address. We do not run its JavaScript, and nothing about the site is saved. If its footer shows an EU VAT number next to a VAT label (or, on a page without a footer, the end of the page does), that number alone is sent once to the European Commission&apos;s VIES service to check it.</p>
+    <p>We fetch the site you enter from our server, identifying as Guardnote. We read its homepage, the JavaScript files it loads from the same host, robots.txt, a few usual policy addresses and two made-up addresses that show whether the site answers every address. We do not run its JavaScript, and nothing about the site is saved. If its footer shows an EU VAT number next to a VAT label (or, on a page without a footer, the end of the page does), that number alone is sent once to the European Commission&apos;s VIES service to check it.</p>
 
     <h2>IP addresses</h2>
-    <p>DeployDoctor never writes your IP address to its database. A keyed hash of it, which stays the same from day to day, is used to enforce daily limits and stop abuse; that hash is kept in the daily usage counters and with any &quot;did this solve it&quot; answer. Our host, Vercel, receives your IP address with every request and may keep it briefly in its request logs.</p>
+    <p>Guardnote never writes your IP address to its database. A keyed hash of it, which stays the same from day to day, is used to enforce daily limits and stop abuse; that hash is kept in the daily usage counters and with any &quot;did this solve it&quot; answer. Our host, Vercel, receives your IP address with every request and may keep it briefly in its request logs.</p>
 
     <h2>Cookies and browser storage</h2>
-    <p>DeployDoctor sets no advertising or tracking cookies. Every cookie below is needed for something you asked for, or remembers a choice you made.</p>
+    <p>Guardnote sets no advertising or tracking cookies. Every cookie below is needed for something you asked for, or remembers a choice you made.</p>
     <ul>
       <li><code>dd_customer</code>: your email address and Stripe customer ID, signed so they cannot be changed (not encrypted). It lets this browser use a purchase you made or restored, for 90 days.</li>
       <li><code>dd_checkout</code>: ties a checkout to the browser that started it, for 24 hours.</li>
