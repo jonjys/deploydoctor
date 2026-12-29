@@ -25,10 +25,10 @@ test("public snapshots recover repository, commit and archive 404s from a scoped
  try{const result=await analyzeGitHubRepository("https://github.com/fixture/public");assert.equal(result.results.repository.commitSha,sha);assert.equal(result.isPrivate,false);assert.equal(calls.length,7);assert.equal(budget,6);assert.ok(calls.filter(c=>c.url.includes('codeload')).every(c=>!c.auth));}
  finally{globalThis.fetch=previousFetch;if(previousToken===undefined)delete process.env.GITHUB_TOKEN;else process.env.GITHUB_TOKEN=previousToken;if(previousSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=previousSecret;}
 });
-test("public recovery never retries buyer tokens, unauthorized/rate-limited responses, or a failed anonymous read",async()=>{
+test("public recovery never retries buyer tokens, forbidden/rate-limited responses, or a failed anonymous read",async()=>{
  const {githubRequest,GitHubApiError}=await import("../src/lib/github");const previousFetch=globalThis.fetch,previousToken=process.env.GITHUB_TOKEN;process.env.GITHUB_TOKEN="fixture-service";
  try{
-  for(const scenario of [{status:404,user:true,headers:{}},{status:401,user:false,headers:{}},{status:403,user:false,headers:{}},{status:429,user:false,headers:{}},{status:404,user:false,headers:{"x-ratelimit-remaining":"0"}},{status:404,user:false,headers:{"retry-after":"30"}}]){
+  for(const scenario of [{status:404,user:true,headers:{}},{status:401,user:true,headers:{}},{status:403,user:false,headers:{}},{status:429,user:false,headers:{}},{status:404,user:false,headers:{"x-ratelimit-remaining":"0"}},{status:404,user:false,headers:{"retry-after":"30"}}]){
    let calls=0;globalThis.fetch=async()=>{calls++;return new Response('{}',{status:scenario.status,headers:scenario.headers as Record<string,string>});};
    await assert.rejects(()=>githubRequest('/repos/fixture/private',"fixture-service",scenario.user),GitHubApiError);assert.equal(calls,1);
   }
@@ -37,7 +37,14 @@ test("public recovery never retries buyer tokens, unauthorized/rate-limited resp
   const seen:boolean[]=[];globalThis.fetch=async(_input,init)=>{const auth=new Headers(init?.headers).has("authorization");seen.push(auth);return auth?new Response('{}',{status:502}):Response.json({sha:"d".repeat(40)});};
   const quiet=console.error;console.error=()=>{};
   try{assert.deepEqual(await githubRequest('/repos/fixture/public/commits/main',"fixture-service"),{sha:"d".repeat(40)});assert.deepEqual(seen,[true,false]);
-   seen.length=0;await assert.rejects(()=>githubRequest('/repos/fixture/public/commits/main',"fixture-service",true),GitHubApiError);assert.deepEqual(seen,[true]);}
+   seen.length=0;await assert.rejects(()=>githubRequest('/repos/fixture/public/commits/main',"fixture-service",true),GitHubApiError);assert.deepEqual(seen,[true]);
+   // A rejected service token (expired or revoked) still lets public repositories be read.
+   seen.length=0;globalThis.fetch=async(_input,init)=>{const auth=new Headers(init?.headers).has("authorization");seen.push(auth);return auth?new Response('{}',{status:401}):Response.json({sha:"e".repeat(40)});};
+   assert.deepEqual(await githubRequest('/repos/fixture/public/commits/main',"fixture-service"),{sha:"e".repeat(40)});assert.deepEqual(seen,[true,false]);
+   // The visitor sees GitHub's own status, not the 502 this app answers with.
+   globalThis.fetch=async()=>new Response('{}',{status:418});
+   const error=await githubRequest('/repos/fixture/public',undefined).catch((e:unknown)=>e) as InstanceType<typeof GitHubApiError>;
+   assert.equal(error.status,502);assert.match(error.localized("en"),/unexpected 418 response/);}
   finally{console.error=quiet;}
  }finally{globalThis.fetch=previousFetch;if(previousToken===undefined)delete process.env.GITHUB_TOKEN;else process.env.GITHUB_TOKEN=previousToken;}
 });
