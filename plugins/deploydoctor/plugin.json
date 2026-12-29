@@ -30,7 +30,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "DeployDoctor",
+        "displayName": "Guardnote",
         "shortDescription": "Triage build and deploy errors",
         "longDescription": "Paste a sanitized build log to investigate module resolution errors, npm ERESOLVE peer conflicts or React hydration mismatches. Get matching line numbers, possible causes, required context, verification steps and official documentation. Log triage uses deterministic rules: no code execution, storage or model API call. Unsupported errors request context rather than inventing a fix. Public GitHub repository scans also return saved file/line evidence and use the free allowance of one scan/day per source IP. Private repositories and paid website sessions are not supported remotely. No deployment guarantee. Supported configuration checks cover Cloudflare, Netlify, Vercel, Fly.io, Render, legacy Railway and containers; Python, Go and Rust have specific configuration checks. See /platforms for limits.",
         "developerName": "Nytto Labs",
@@ -48,7 +48,7 @@
         "defaultPrompt": [
           "Check my public GitHub repository for source-backed deployment risks on its configured host.",
           "Diagnose this sanitized build error and tell me what to inspect and how to verify a fix.",
-          "Read my saved DeployDoctor report and explain the failed checks.",
+          "Read my saved Guardnote report and explain the failed checks.",
           "Check my live site for leaked API keys and missing EU pages."
         ],
         "logo": "./assets/icon.svg",
@@ -79,7 +79,7 @@
             },
             {
               "description": "Reuse a saved public report",
-              "prompt": "Read the saved DeployDoctor report from our previous scan and explain its failed checks without rescanning.",
+              "prompt": "Read the saved Guardnote report from our previous scan and explain its failed checks without rescanning.",
               "tools_triggered": "get_public_report",
               "expected_behavior": "Use the report UUID returned by a previous scan, retrieve saved findings and mention the scan date. If no ID exists, ask for it instead of inventing one."
             },
@@ -91,7 +91,7 @@
             },
             {
               "description": "Website pricing and remote limitation",
-              "prompt": "How much do DeployDoctor scan passes cost, and do they unlock this AI connection?",
+              "prompt": "How much do Guardnote scan passes cost, and do they unlock this AI connection?",
               "tools_triggered": "get_deploydoctor_plans",
               "expected_behavior": "Return current website prices and state that paid browser sessions do not transfer to the unauthenticated remote plugin. No charge or subscription."
             }

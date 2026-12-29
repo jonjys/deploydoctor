@@ -1,4 +1,4 @@
-// DeployDoctor GitHub Action. Plain Node, no dependencies: it POSTs to /api/reports with the API token,
+// Guardnote GitHub Action. Plain Node, no dependencies: it POSTs to /api/reports with the API token,
 // or without one with a GitHub OIDC token (free on public repositories), writes the result to the job
 // summary, exposes outputs and fails the job according to `fail-on`.
 import { appendFileSync, readFileSync } from "node:fs";
@@ -40,8 +40,8 @@ async function githubOidcToken() {
     // GitHub never issues OIDC tokens to pull requests from forks or Dependabot. Skip instead of failing,
     // so a free setup does not put a red check on every outside contributor's pull request.
     if (untrustedPullRequest()) {
-      summary("DeployDoctor skipped this pull request: GitHub does not issue OIDC tokens to pull requests from forks or Dependabot. The free scan runs on pull requests from this repository's own branches.");
-      warn("DeployDoctor skipped: GitHub does not issue OIDC tokens to pull requests from forks or Dependabot.");
+      summary("Guardnote skipped this pull request: GitHub does not issue OIDC tokens to pull requests from forks or Dependabot. The free scan runs on pull requests from this repository's own branches.");
+      warn("Guardnote skipped: GitHub does not issue OIDC tokens to pull requests from forks or Dependabot.");
     }
     fail("No `token` given and no GitHub OIDC token available. For a free scan of a public repository add `permissions: id-token: write` (and `contents: read`) to the job, or pass an API token from My scans.");
   }
@@ -85,7 +85,7 @@ try {
   });
   data = await response.json();
 } catch (error) {
-  fail(`DeployDoctor did not answer: ${error instanceof Error ? error.message : String(error)}`);
+  fail(`Guardnote did not answer: ${error instanceof Error ? error.message : String(error)}`);
 }
 
 if (free && response.status === 429 && data?.paywall === true) {
@@ -93,13 +93,13 @@ if (free && response.status === 429 && data?.paywall === true) {
   // is not an empty summary. By default this warns and never blocks the pull request; `quota-exhausted: fail` fails
   // the job instead, for a workflow that must notice a scan that did not run.
   // Any other 429, such as a GitHub API rate limit, is a failed scan and is reported as one below.
-  const message = `DeployDoctor: today's free scan for ${repository} is used (${data?.error ?? "daily limit"}). Unlimited scans: ${apiUrl}/pricing`;
+  const message = `Guardnote: today's free scan for ${repository} is used (${data?.error ?? "daily limit"}). Unlimited scans: ${apiUrl}/pricing`;
   summary(message);
   (quotaExhausted === "fail" ? fail : warn)(message);
 }
 if (!response.ok) {
   const hint = response.status === 402 ? ` A pass is needed: ${apiUrl}/pricing` : response.status === 401 ? " Create a new token under My scans." : "";
-  fail(`DeployDoctor returned ${response.status}: ${data?.error ?? "unknown error"}.${hint}`);
+  fail(`Guardnote returned ${response.status}: ${data?.error ?? "unknown error"}.${hint}`);
 }
 
 const icon = { red: "🔴", yellow: "🟡", green: "🟢" };
@@ -113,7 +113,7 @@ const rows = data.checks.map((check) => {
   const where = (check.findings ?? []).slice(0, 3).map((finding) => `\`${finding.file}:${finding.line}\``).join(", ");
   return `| ${icon[check.status]} ${label[check.status]} | ${check.title} | ${where || (check.status === "green" ? "" : check.explanation)} |`;
 });
-summary(`## DeployDoctor: ${icon[data.overall]} ${label[data.overall]} on \`${repository}@${(data.ref ?? ref).slice(0, 12)}\`
+summary(`## Guardnote: ${icon[data.overall]} ${label[data.overall]} on \`${repository}@${(data.ref ?? ref).slice(0, 12)}\`
 
 ${data.summary.red} failed, ${data.summary.yellow} to review, ${data.summary.green} passed. [Open the report](${data.url})${data.partial ? " (partial scan, see the report for why)" : ""}.
 
@@ -133,6 +133,6 @@ for (const check of data.checks) {
   }
 }
 
-console.log(`DeployDoctor: ${label[data.overall]} (${data.summary.red} failed, ${data.summary.yellow} to review). ${data.url}`);
+console.log(`Guardnote: ${label[data.overall]} (${data.summary.red} failed, ${data.summary.yellow} to review). ${data.url}`);
 const failed = (failOn === "red" && data.summary.red > 0) || (failOn === "yellow" && (data.summary.red > 0 || data.summary.yellow > 0));
-if (failed) fail(`DeployDoctor found ${data.summary.red} failed and ${data.summary.yellow} to review. ${data.url}`);
+if (failed) fail(`Guardnote found ${data.summary.red} failed and ${data.summary.yellow} to review. ${data.url}`);

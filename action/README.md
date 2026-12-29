@@ -1,4 +1,4 @@
-# DeployDoctor GitHub Action
+# Guardnote GitHub Action
 
 > Published as [`jonjys/deploydoctor-action`](https://github.com/jonjys/deploydoctor-action) on the [GitHub Marketplace](https://github.com/marketplace/actions/deploydoctor). This folder is the copy this repository runs on its own pull requests; change both together.
 
@@ -7,7 +7,7 @@ Scans a pull request for the mistakes that break a Vercel deploy, before Vercel 
 **Free on public repositories**: no account, no token, 1 scan a day per repository.
 
 ```yaml
-name: DeployDoctor
+name: Guardnote
 on:
   pull_request:
 jobs:
