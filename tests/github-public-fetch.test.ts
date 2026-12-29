@@ -33,5 +33,11 @@ test("public recovery never retries buyer tokens, unauthorized/rate-limited resp
    await assert.rejects(()=>githubRequest('/repos/fixture/private',"fixture-service",scenario.user),GitHubApiError);assert.equal(calls,1);
   }
   let calls=0;globalThis.fetch=async()=>{calls++;return new Response('{}',{status:404});};await assert.rejects(()=>githubRequest('/repos/fixture/private',"fixture-service"),GitHubApiError);assert.equal(calls,2);
+  // A GitHub server error on the service token is read again anonymously; buyer tokens never are.
+  const seen:boolean[]=[];globalThis.fetch=async(_input,init)=>{const auth=new Headers(init?.headers).has("authorization");seen.push(auth);return auth?new Response('{}',{status:502}):Response.json({sha:"d".repeat(40)});};
+  const quiet=console.error;console.error=()=>{};
+  try{assert.deepEqual(await githubRequest('/repos/fixture/public/commits/main',"fixture-service"),{sha:"d".repeat(40)});assert.deepEqual(seen,[true,false]);
+   seen.length=0;await assert.rejects(()=>githubRequest('/repos/fixture/public/commits/main',"fixture-service",true),GitHubApiError);assert.deepEqual(seen,[true]);}
+  finally{console.error=quiet;}
  }finally{globalThis.fetch=previousFetch;if(previousToken===undefined)delete process.env.GITHUB_TOKEN;else process.env.GITHUB_TOKEN=previousToken;}
 });
