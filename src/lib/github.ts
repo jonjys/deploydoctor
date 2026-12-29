@@ -104,11 +104,14 @@ async function githubResponse(pathname: string, token: string | undefined, userT
     });
   };
   let response = await send(token);
-  // Only a service-token 404 may be retried. A successful anonymous response proves that exact
-  // resource is public. Never fall back for buyer tokens, authorization errors or any rate limit.
-  if (serviceToken && !userToken && response.status === 404 && response.headers.get("x-ratelimit-remaining") !== "0" && !response.headers.has("retry-after")) {
+  // Only a service-token 404 or server error may be retried. A successful anonymous response proves
+  // that exact resource is public. Never fall back for buyer tokens, authorization errors or any rate limit.
+  const serverError = response.status >= 500;
+  if (serverError) console.error(`GitHub answered ${response.status} for ${pathname.split("?")[0]}${serviceToken ? " with the service token" : ""}`);
+  if (serviceToken && !userToken && (response.status === 404 || serverError) && response.headers.get("x-ratelimit-remaining") !== "0" && !response.headers.has("retry-after")) {
     await response.body?.cancel().catch(() => {});
     response = await send();
+    if (serverError && response.status >= 500) console.error(`GitHub answered ${response.status} for ${pathname.split("?")[0]} without a token too`);
   }
   return response;
 }
