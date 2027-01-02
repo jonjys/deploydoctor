@@ -52,6 +52,18 @@ export default async function GuidePage({ params }: GuideProps) {
           </section>
         ))}
         {guide.docs && <section><h2>Sources</h2><ul>{guide.docs.map((doc) => <li key={doc.url}><a href={doc.url} rel="noopener noreferrer">{doc.label}</a></li>)}</ul></section>}
+        {guide.liveCheck ? (
+          <aside className="guide-cta">
+            <div>
+              <h2>{guide.liveCheck.heading}</h2>
+              <p>{guide.liveCheck.body}</p>
+            </div>
+            <div className="guide-cta-links">
+              <Link href="/">Scan a repository instead →</Link>
+              <Link className="cta-button" href={guide.liveCheck.href}>{guide.liveCheck.label}</Link>
+            </div>
+          </aside>
+        ) : (
         <aside className="guide-cta">
           <div>
             <h2>Check common deployment risks before you push</h2>
@@ -62,6 +74,7 @@ export default async function GuidePage({ params }: GuideProps) {
             <Link className="cta-button" href="/">Scan a repository →</Link>
           </div>
         </aside>
+        )}
         <p className="guide-updated">Updated {guide.updated}</p>
         <nav className="guide-more" aria-label="More guides">
           <strong>More guides</strong>

@@ -51,7 +51,7 @@ export function LeakCheckForm() {
             <h2 className="leak-bad">{critical.length} secret {critical.length === 1 ? "key is" : "keys are"} public on your live site</h2>
           ) : (
             <>
-              <h2 className="leak-good">Nothing found. That's the win.</h2>
+              <h2 className="leak-good">Nothing found. That&apos;s the win.</h2>
               <p className="plugin-line">Most tools celebrate findings. This one celebrates the quiet screen. Your live JavaScript is clean right now.</p>
             </>
           )}
