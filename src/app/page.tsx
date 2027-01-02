@@ -17,13 +17,13 @@ import { getT } from "@/lib/lang";
 import { fixPullRequestsEnabled } from "@/lib/fix-pr/github-app";
 import styles from "./home-refresh.module.css";
 
-/** Who runs DeployDoctor and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
+/** Who runs Guardnote and what it is, for Google and AI assistants. No prices, so it cannot go stale. */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const SCHEMA = { "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": "https://nyttolabs.com/#org", name: "Nytto Labs", url: "https://nyttolabs.com", email: "support@nyttolabs.com",
     address: { "@type": "PostalAddress", addressLocality: "Tullinge", addressCountry: "SE" } },
-  { "@type": "SoftwareApplication", name: "DeployDoctor", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
+  { "@type": "SoftwareApplication", name: "Guardnote", url: SITE_URL, applicationCategory: "DeveloperApplication", operatingSystem: "Web",
     description: "Scans GitHub repositories for common Vercel deployment risks in imports, environment variables, dependencies and build configuration. Source code is read without being executed.",
     publisher: { "@id": "https://nyttolabs.com/#org" }, isPartOf: { "@type": "WebSite", name: "Nytto Labs", url: "https://www.nyttolabs.com/" },
     offers: [
@@ -47,6 +47,7 @@ export default async function Home() {
         <p className="section-kicker">{sv ? "FÖR DIG SOM BYGGER OCH LANSERAR" : "FOR BUILDERS WHO SHIP"}</p>
         <h1 id="hero-title">{sv ? <>Varför misslyckas din <em className="ob-em">Vercel-deploy?</em></> : <>Why your deploy <em className="ob-em">fails on Vercel.</em></>}</h1>
         <p className={styles.intro}>{sv ? "Gratis GitHub-skanning efter vanliga Vercel-fel i importer, miljövariabler och byggkonfiguration. Har builden redan misslyckats? Felsök loggen." : "Free GitHub repo scan for common Vercel build errors: missing modules, environment variables and build configuration. Already have a failed build? Diagnose the log."}</p>
+        <Link className="ceo-entry" href="/ceo">{sv ? <>Inte utvecklare? <strong>Är vår webbplats säker? Rapport på en sida för vd:n →</strong></> : <>Not a developer? <strong>Is our website safe? The one-page CEO brief →</strong></>}</Link>
 
         <div className={styles.scanner} id="scan-repository">
           <div className={styles.scannerHead}>
@@ -79,6 +80,11 @@ export default async function Home() {
           <span className={styles.pathTitle}>{sv ? "Skanna vad som helst" : "Scan anything"} <span aria-hidden="true">↗</span></span>
           <span className={styles.pathCopy}>{sv ? "Ett repo, en liveapp, en bygglogg, din .env eller next.config. Läckta nycklar, öppna databaser, fakturaläckor och trasiga builds i en och samma ruta. Kod skannas i din webbläsare och laddas aldrig upp." : "A repo, a live app, a build log, your .env or next.config. Leaked keys, open databases, bill leaks and broken builds, in one box. Code is scanned in your browser and never uploaded."}</span>
         </Link>
+        <a href="/evidence-check.html" className={styles.path}>
+          <span className={styles.step}>{sv ? "NYTT / KONTROLLERA AI:S ARBETE" : "NEW / VERIFY AI WORK"}</span>
+          <span className={styles.pathTitle}>{sv ? "Sa din AI att jobbet var klart?" : "Your AI said the job was done?"} <span aria-hidden="true">↗</span></span>
+          <span className={styles.pathCopy}>{sv ? "Gör om färdigrapporten till en bevischecklista och en uppföljningsprompt. Gratis, lokal kontroll på engelska, utan konto." : "Turn a completion report into an evidence checklist and a follow-up prompt. Free, runs locally, no account."}</span>
+        </a>
         <Link href="/bill-check" className={styles.path}>
           <span className={styles.step}>{sv ? "DIN VERCEL-FAKTURA" : "YOUR VERCEL BILL"}</span>
           <span className={styles.pathTitle}>{sv ? "Kan främlingar driva upp din Vercel-faktura?" : "Can strangers run up your Vercel bill?"} <span aria-hidden="true">↗</span></span>

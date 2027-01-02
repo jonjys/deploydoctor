@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { SiteNav } from "@/components/site-nav";
 import { GuideText } from "@/components/guide-text";
 import { ScanCheckoutButton } from "@/components/scan-checkout-button";
+import { DeployRescueCta } from "@/components/deploy-rescue-cta";
 import { errorPageBySlug, activeErrorPages, otherErrorPages } from "@/lib/error-pages";
 import { guideBySlug } from "@/lib/guides";
 import { plans } from "@/lib/plans";
@@ -21,13 +22,13 @@ export async function generateMetadata({ params }: ErrorPageProps): Promise<Meta
   const { slug } = await params;
   if (consolidatedGuide(slug)) permanentRedirect(errorPagePath(slug));
   const page = errorPageBySlug(slug);
-  if (!page) return { title: "Error page not found | DeployDoctor" };
+  if (!page) return { title: "Error page not found | Guardnote" };
   return {
-    title: `${page.title} | DeployDoctor`,
+    title: `${page.title} | Guardnote`,
     description: page.description,
     alternates: { canonical: `/errors/${page.slug}` },
     twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [OG_IMAGE.url] },
-    openGraph: { type: "article", siteName: "DeployDoctor", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ ...OG_IMAGE, alt: page.title }] },
+    openGraph: { type: "article", siteName: "Guardnote", url: `/errors/${page.slug}`, title: page.title, description: page.description, images: [{ ...OG_IMAGE, alt: page.title }] },
   };
 }
 
@@ -39,7 +40,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
   const schema = {
     "@context": "https://schema.org", "@type": "TechArticle", headline: page.title, description: page.description,
     dateModified: page.updated, url: `${SITE_URL}/errors/${page.slug}`, citation: page.docs.map((doc) => doc.url),
-    author: { "@type": "Organization", name: "DeployDoctor" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
+    author: { "@type": "Organization", name: "Guardnote" }, publisher: { "@type": "Organization", name: "Nytto Labs" },
   };
   const deeper = page.relatedGuides.flatMap((guideSlug) => { const guide = guideBySlug(guideSlug); return guide ? [guide] : []; });
   return (
@@ -60,7 +61,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
           </section>
         ))}
         <section>
-          <h2>What a DeployDoctor scan can check</h2>
+          <h2>What a Guardnote scan can check</h2>
           <p><GuideText text={page.scanNote} /></p>
         </section>
         <section>
@@ -71,7 +72,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
         <aside className="guide-cta">
           <div>
             <h2>Check the repository before the next push</h2>
-            <p>DeployDoctor scans a GitHub repository for common deployment risks and points to the file and line when it finds one. Repository code is not executed, so a scan cannot confirm runtime behavior. One free scan a day on public repositories. The 24-hour pass is {plans.day.usd} one-time and covers unlimited scans of public and private repositories for 24 hours.</p>
+            <p>Guardnote scans a GitHub repository for common deployment risks and points to the file and line when it finds one. Repository code is not executed, so a scan cannot confirm runtime behavior. One free scan a day on public repositories. The 24-hour pass is {plans.day.usd} one-time and covers unlimited scans of public and private repositories for 24 hours.</p>
           </div>
           <div className="guide-cta-links">
             <ScanCheckoutButton plan="day">Get the 24-hour pass, {plans.day.usd} →</ScanCheckoutButton>
@@ -79,6 +80,7 @@ export default async function ErrorReferencePage({ params }: ErrorPageProps) {
             <Link href="/diagnose">Build already failed? Paste the log →</Link>
           </div>
         </aside>
+        <DeployRescueCta context="error" />
         {deeper.length > 0 && (
           <nav className="guide-more" aria-label="Longer guides on this topic">
             <strong>Longer guides on this topic</strong>

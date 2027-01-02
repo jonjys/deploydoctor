@@ -42,8 +42,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    applicationName: "DeployDoctor",
-    openGraph: { type: "website", siteName: "DeployDoctor", url: "/", title, description, images: [OG_IMAGE] },
+    applicationName: "Guardnote",
+    openGraph: { type: "website", siteName: "Guardnote", url: "/", title, description, images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
     // Production is indexable. Preview deployments (VERCEL_ENV !== "production") are noindex.
     // A page that sets its own robots replaces this, which is how private pages stay noindex.

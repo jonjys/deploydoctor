@@ -1,4 +1,4 @@
-# DeployDoctor plugin
+# Guardnote plugin
 
 Remote Streamable HTTP: https://deploydoctor.nyttolabs.com/api/mcp
 
@@ -42,7 +42,7 @@ No new schema, cron, paid service or model API is added by this integration.
 
 Setup, limits, privacy and support: https://deploydoctor.nyttolabs.com/ai-plugin
 
-## Listing DeployDoctor in MCP directories
+## Listing Guardnote in MCP directories
 
 The repository root holds server.json, the listing for the official MCP registry at
 registry.modelcontextprotocol.io. It describes the remote server above under the name

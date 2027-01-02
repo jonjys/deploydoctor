@@ -1,5 +1,5 @@
 /**
- * Who operates DeployDoctor, as Nytto Labs states it on its other products (Vatidence, Nytto Checkout).
+ * Who operates Guardnote, as Nytto Labs states it on its other products (Vatidence, Nytto Checkout).
  * Deliberately hard-coded. Public identity only: no personal identity number, VAT ID or residential address.
  */
 export const OPERATOR = {
@@ -18,4 +18,4 @@ export const OPERATOR = {
 export const OPERATOR_LINE = `${OPERATOR.name}, operated by ${OPERATOR.operatedBy} (${OPERATOR.city}, ${OPERATOR.country}). ${OPERATOR.legalForm}. ${OPERATOR.taxStatus}`;
 
 /** Date the privacy policy, terms and refund policy were last changed. */
-export const LEGAL_UPDATED = "6 November 2026";
+export const LEGAL_UPDATED = "29 December 2026";

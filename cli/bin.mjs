@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// DeployDoctor CLI. Plain Node, no dependencies: it resolves the GitHub repository from the argument or the
+// Guardnote CLI. Plain Node, no dependencies: it resolves the GitHub repository from the argument or the
 // folder's git origin, POSTs it to /api/reports and prints one table row per check. Nothing is cloned,
 // installed or executed on this machine; the server reads the repository through the GitHub API.
 import { execFileSync } from "node:child_process";
@@ -63,7 +63,7 @@ function originRepo() {
 function resolveRepo(argument) {
   if (argument) {
     const repo = githubRepo(argument);
-    if (!repo) fail(`DeployDoctor scans public GitHub repositories: pass owner/repo or a github.com URL, not ${argument}.`);
+    if (!repo) fail(`Guardnote scans public GitHub repositories: pass owner/repo or a github.com URL, not ${argument}.`);
     return repo;
   }
   const repo = originRepo();
@@ -106,13 +106,13 @@ async function main() {
     response = await fetch(`${options.api}/api/reports`, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(90_000) });
     text = await response.text();
   } catch (error) {
-    fail(`DeployDoctor did not answer at ${options.api}: ${error instanceof Error ? (error.cause instanceof Error ? error.cause.message : error.message) : String(error)}`);
+    fail(`Guardnote did not answer at ${options.api}: ${error instanceof Error ? (error.cause instanceof Error ? error.cause.message : error.message) : String(error)}`);
   }
   let data;
   try {
     data = JSON.parse(text);
   } catch {
-    fail(`DeployDoctor returned ${response.status} with an unexpected answer. Try again in a minute.`);
+    fail(`Guardnote returned ${response.status} with an unexpected answer. Try again in a minute.`);
   }
   // The body is written once and the exit code is left to Node: process.exit right after a write drops whatever did not fit
   // the pipe buffer (64 KB on Linux), which would cut a large --json report in half.
@@ -121,7 +121,7 @@ async function main() {
   const pricing = typeof data.pricingUrl === "string" ? data.pricingUrl : `${options.api}/pricing`;
   if (!response.ok) {
     if (options.json) { process.exitCode = 2; return; }
-    const message = typeof data.error === "string" ? data.error : `DeployDoctor returned ${response.status}.`;
+    const message = typeof data.error === "string" ? data.error : `Guardnote returned ${response.status}.`;
     if (response.status === 429 && data.paywall === true) {
       fail(`${message}\nFree scans: 1 a day per IP, no account. Unlimited scans: ${pricing}, then create an API token under My scans and set DEPLOYDOCTOR_TOKEN.`);
     }
@@ -129,7 +129,7 @@ async function main() {
     if (data.privateRepo === true) fail(`${message}\nPrivate repositories need a pass: ${pricing}`);
     if (response.status === 402) fail(`${message}\nNo active pass for DEPLOYDOCTOR_TOKEN. Get one: ${pricing}, then the token works again, or create a new one under My scans in the browser you paid in.`);
     if (response.status === 401) fail(`${message}\nDEPLOYDOCTOR_TOKEN is not valid. Create a new token under My scans.`);
-    fail(`DeployDoctor returned ${response.status}: ${message}`);
+    fail(`Guardnote returned ${response.status}: ${message}`);
   }
 
   const checks = Array.isArray(data.checks) ? data.checks : [];
@@ -137,7 +137,7 @@ async function main() {
   if (!options.json) {
     const repo = repoUrl.replace("https://github.com/", "");
     const at = data.ref ? ` @ ${data.ref}${data.commitSha ? ` ${String(data.commitSha).slice(0, 8)}` : ""}` : "";
-    console.log(bold(`DeployDoctor: ${repo}${at}`));
+    console.log(bold(`Guardnote: ${repo}${at}`));
     console.log("");
     console.log(table(checks));
     console.log("");
@@ -151,4 +151,4 @@ async function main() {
   process.exitCode = red ? 1 : 0;
 }
 
-main().catch((error) => fail(`DeployDoctor CLI failed: ${error instanceof Error ? error.message : String(error)}`));
+main().catch((error) => fail(`Guardnote CLI failed: ${error instanceof Error ? error.message : String(error)}`));

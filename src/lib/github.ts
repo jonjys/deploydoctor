@@ -51,6 +51,8 @@ export class GitHubApiError extends Error {
     message: string,
     public readonly status: number,
     public readonly key?: MessageKey,
+    /** GitHub's own status when it differs from the one this app answers with. */
+    public readonly upstream?: number,
   ) {
     super(message);
     this.name = "GitHubApiError";
@@ -58,7 +60,7 @@ export class GitHubApiError extends Error {
 
   /** The message in the visitor's language; the English `message` stays for logs. */
   localized(lang: Lang) {
-    return this.key ? t(lang, this.key, { status: this.status }) : this.message;
+    return this.key ? t(lang, this.key, { status: this.upstream ?? this.status }) : this.message;
   }
 }
 
@@ -99,16 +101,21 @@ async function githubResponse(pathname: string, token: string | undefined, userT
   const send = async (credential?: string) => {
     if (serviceToken) await acquireWork(githubRules());
     return fetch(`${GITHUB_API}${pathname}`, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "DeployDoctor", "X-GitHub-Api-Version": "2022-11-28", ...(credential ? { Authorization: `Bearer ${credential}` } : {}) },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "Guardnote", "X-GitHub-Api-Version": "2022-11-28", ...(credential ? { Authorization: `Bearer ${credential}` } : {}) },
       cache: "no-store", redirect, signal: AbortSignal.timeout(15_000),
     });
   };
   let response = await send(token);
-  // Only a service-token 404 may be retried. A successful anonymous response proves that exact
-  // resource is public. Never fall back for buyer tokens, authorization errors or any rate limit.
-  if (serviceToken && !userToken && response.status === 404 && response.headers.get("x-ratelimit-remaining") !== "0" && !response.headers.has("retry-after")) {
+  // Only a service-token 404, a rejected service token (401) or a server error may be retried. A successful
+  // anonymous response proves that exact resource is public. Never fall back for buyer tokens, a 403 or any rate limit.
+  const serverError = response.status >= 500;
+  const tokenRejected = serviceToken && response.status === 401;
+  if (serverError) console.error(`GitHub answered ${response.status} for ${pathname.split("?")[0]}${serviceToken ? " with the service token" : ""}`);
+  if (tokenRejected && !userToken) console.error("GitHub rejected GITHUB_TOKEN (401): renew it in Vercel. Reading public data without it.");
+  if (serviceToken && !userToken && (response.status === 404 || tokenRejected || serverError) && response.headers.get("x-ratelimit-remaining") !== "0" && !response.headers.has("retry-after")) {
     await response.body?.cancel().catch(() => {});
     response = await send();
+    if (serverError && response.status >= 500) console.error(`GitHub answered ${response.status} for ${pathname.split("?")[0]} without a token too`);
   }
   return response;
 }
@@ -120,7 +127,7 @@ export async function githubRequest<T>(pathname: string, token?: string, userTok
     // GitHub also answers 403 for primary (remaining 0) and secondary (Retry-After) rate limits.
     const rateLimited = response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after");
     const failure = githubFailure(response.status, { userToken, rateLimited });
-    throw new GitHubApiError(failure.message, failure.status, failure.key);
+    throw new GitHubApiError(failure.message, failure.status, failure.key, response.status);
   }
 
   try {
@@ -164,7 +171,7 @@ export async function analyzeGitHubRepository(repoUrl: string, options: { privat
   const userToken = Boolean(options.privateToken);
   const repository = await githubRequest<GitHubRepository>(repoPath, token, userToken);
   if (repository.private && !options.privateToken) {
-    throw new GitHubApiError("DeployDoctor only scans public repositories.", 400, "gh.privateOnly");
+    throw new GitHubApiError("Guardnote only scans public repositories.", 400, "gh.privateOnly");
   }
 
   // CI scans the pull request head; the website scans the default branch.
@@ -234,7 +241,7 @@ export async function downloadRepositoryArchive(repoPath: string, commitSha: str
       if (ref && redirect.status === 404) throw new GitHubApiError(`Branch or commit "${ref}" was not found in the repository.`, 404, "gh.refNotFound");
       const rateLimited = redirect.headers.get("x-ratelimit-remaining") === "0" || redirect.headers.has("retry-after");
       const failure = githubFailure(redirect.status, { userToken, rateLimited });
-      throw new GitHubApiError(failure.message, failure.status, failure.key);
+      throw new GitHubApiError(failure.message, failure.status, failure.key, redirect.status);
     }
     const location = new URL(redirect.headers.get("location") ?? "");
     if (location.protocol !== "https:" || location.hostname !== "codeload.github.com" || location.username || location.password || location.port) {
@@ -272,7 +279,7 @@ export async function detectRepositoryStack(repoUrl: string, options: { privateT
   const token = options.privateToken || process.env.GITHUB_TOKEN;
   const repository = await githubRequest<GitHubRepository>(repoPath, token, Boolean(options.privateToken));
   if (repository.private && !options.privateToken) {
-    throw new GitHubApiError("DeployDoctor only scans public repositories.", 400, "gh.privateOnly");
+    throw new GitHubApiError("Guardnote only scans public repositories.", 400, "gh.privateOnly");
   }
   const [packageJson, envText] = await Promise.all([
     readRootFile(repoPath, "package.json", token),
